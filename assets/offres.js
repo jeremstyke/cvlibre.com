@@ -12,7 +12,7 @@
     d.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-5n+c2-23-51+w1" data-ad-client="ca-pub-8638687738606649" data-ad-slot="6195574268"></ins>';
     list.appendChild(d); try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
   }
-  var cur = { q: "", ville: "", contrat: "", page: 0 }, shown = 0, total = 0, offres = {};
+  var cur = { q: "", ville: "", contrat: "", temps: "", page: 0 }, shown = 0, total = 0, offres = {};
   function stat(e, x) { try { window.CVSTAT && window.CVSTAT(e, x); } catch (er) {} }
   function el(tag, cls, txt) { var d = document.createElement(tag); if (cls) d.className = cls; if (txt != null) d.textContent = txt; return d; }
   function ago(iso) {
@@ -77,6 +77,8 @@
     var ct = { CDI: "CDI", CDD: "CDD", MIS: "Intérim", SAI: "Saisonnier", ALT: "Alternance" }[cur.contrat];
     return list.filter(function (o) {
       if (ct && o.contrat !== ct) return false;
+      if (cur.temps === "f" && !/plein|complet/.test(fold(o.duree))) return false;
+      if ((cur.temps === "p" || cur.temps === "m") && !/partiel|mi-temps|mi temps/.test(fold(o.duree))) return false;
       if (ws.length && !ws.some(function (w) { return fold(o.titre + " " + o.desc).indexOf(w) > -1; })) return false;
       if (v && fold(o.lieu).replace(/[^a-z0-9]/g, "").indexOf(v) === -1) return false;
       return true;
@@ -106,15 +108,16 @@
           msg.textContent = "Indiquez un métier et une ville, ou touchez « Autour de moi », pour trouver celles qui vous correspondent.";
         }
         else msg.textContent = shown ? total.toLocaleString("fr-FR") + " offre" + (total > 1 ? "s" : "") + (cur.q ? " pour « " + cur.q + " »" : "") + (j.lieu ? " autour de " + j.lieu : "") + "." : "Aucune offre trouvée. Essayez un autre mot-clé, ou une ville plus grande.";
+        if (j.repli === "p" && shown) msg.textContent = "Aucune offre marquée mi-temps : voici les offres à temps partiel. " + msg.textContent;
         more.hidden = !(shown < total && cur.page < 9);
         if (reset && !cur.recent) stat("job_search", (cur.q || "") .slice(0, 40));
       });
   }
   $("#jb-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    cur.recent = 0; if ($("#jb-count")) $("#jb-count").hidden = true; cur.q = $("#jb-q").value.trim(); cur.ville = $("#jb-ville").value.trim(); cur.contrat = $("#jb-contrat").value;
+    cur.recent = 0; if ($("#jb-count")) $("#jb-count").hidden = true; cur.q = $("#jb-q").value.trim(); cur.ville = $("#jb-ville").value.trim(); cur.contrat = $("#jb-contrat").value; cur.temps = $("#jb-temps") ? $("#jb-temps").value : "";
     if (!cur.q && !cur.ville) { msg.textContent = "Indiquez un métier ou une ville."; return; }
-    try { localStorage.setItem(LAST, JSON.stringify({ q: cur.q, ville: cur.ville, contrat: cur.contrat })); } catch (er) {}
+    try { localStorage.setItem(LAST, JSON.stringify({ q: cur.q, ville: cur.ville, contrat: cur.contrat, temps: cur.temps })); } catch (er) {}
     try { history.replaceState(null, "", "?" + new URLSearchParams({ q: cur.q, ville: cur.ville }).toString()); } catch (er) {}
     run(true);
   });
@@ -123,7 +126,7 @@
   var p = new URLSearchParams(location.search), pre = {};
   try { pre = JSON.parse(localStorage.getItem(LAST) || "{}") || {}; } catch (e) {}
   if (!pre.q && !pre.ville) { try { var cvd = JSON.parse(localStorage.getItem("cvlibre.v1") || "{}") || {}; pre = { q: cvd.title || "", ville: cvd.city || "" }; } catch (e) {} }
-  $("#jb-q").value = p.get("q") || pre.q || ""; $("#jb-ville").value = p.get("ville") || pre.ville || ""; if (pre.contrat && !p.get("q")) $("#jb-contrat").value = pre.contrat;
+  $("#jb-q").value = p.get("q") || pre.q || ""; $("#jb-ville").value = p.get("ville") || pre.ville || ""; if (pre.contrat && !p.get("q")) $("#jb-contrat").value = pre.contrat; if (pre.temps && !p.get("q") && $("#jb-temps")) $("#jb-temps").value = pre.temps;
   /* Toujours des offres à l'arrivée : la recherche pré-remplie, sinon les dernières offres en France. */
   if ($("#jb-q").value.trim() || $("#jb-ville").value.trim()) $("#jb-form").dispatchEvent(new Event("submit", { cancelable: true }));
   else { cur = { q: "", ville: "", contrat: "", page: 0, recent: 1 }; run(true); }

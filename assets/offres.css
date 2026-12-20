@@ -1,5 +1,5 @@
 .jb-form{display:grid;gap:12px;grid-template-columns:1fr;margin:20px 0 8px}
-@media(min-width:760px){.jb-form{grid-template-columns:2fr 1.5fr 1fr auto;align-items:end}.jb-form .fld{margin:0}}
+@media(min-width:760px){.jb-form{grid-template-columns:2fr 1.5fr 1fr auto;align-items:end}.jb-form:has(#jb-temps){grid-template-columns:2fr 1.5fr 1fr 1fr auto}.jb-form .fld{margin:0}}
 .jb-list{display:grid;gap:14px;margin:14px 0}
 .jb-card{padding:18px}
 .jb-t{font-size:1.15rem;margin:0 0 4px;line-height:1.3}

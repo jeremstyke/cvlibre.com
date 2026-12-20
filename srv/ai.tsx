@@ -1095,6 +1095,13 @@ ${qPages}`;
           if (!r) throw new Error("jobs");
           return out(r);
         }
+        // 20 dec 2026 (Jeremy) : temps de travail (f temps plein, p temps partiel, m mi-temps), passe a careerjet_search apres ":". Mi-temps : temps partiel + mot-cle, et si rien, les offres a temps partiel.
+        const tps = ["f", "p", "m"].includes(String(b.temps || "")) ? String(b.temps) : "";
+        if (ct !== "ALT" && CJS && tps) {
+          let r: any = await careerjet(q, ville, ct + ":" + tps, pg, ip, ua);
+          if (tps === "m" && (!r.offres || !r.offres.length)) { r = { ...(await careerjet(q, ville, ct + ":p", pg, ip, ua)), repli: "p" }; }
+          return out(r);
+        }
         return out(ct === "ALT" && LBA ? await lba(q, ville, pg) : CJS ? await careerjet(q, ville, ct, pg, ip, ua) : JKEY ? await jooble(q, ville, ct, pg) : await jobs(q, ville, ct, pg));
       }
       catch (e) { console.log("jobs err", String(e)); return out({ error: "api" }, 502); }
