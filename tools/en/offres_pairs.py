@@ -2,7 +2,7 @@
 OFFRES = [
     ("/* Offres d'emploi (Careerjet, et La bonne alternance pour l'alternance, via le serveur CVLibre) + passage vers l'adaptation du CV et la lettre. */", "/* English (US) copy, made by tools/en/build.py from assets/offres.js. Do not edit by hand. */"),
     ('LAST = "cvlibre.jobsearch"', 'LAST = "cvlibre.en.jobsearch"'),
-    ('var cur = { q: "", ville: "", contrat: "", page: 0 }', 'var cur = { q: "", ville: "", contrat: "", page: 0, lang: "en", cc: "US" }'),
+    ('var cur = { q: "", ville: "", contrat: "", temps: "", page: 0 }', 'var cur = { q: "", ville: "", contrat: "", temps: "", page: 0, lang: "en", cc: "US" }'),
     ('cur = { q: "", ville: "", contrat: "", page: 0, recent: 1 }', 'cur = { q: "", ville: "", contrat: "", page: 0, recent: 1, lang: "en", cc: "US" }'),
     ('return d <= 0 ? "Publiée aujourd\'hui" : d === 1 ? "Publiée hier" : "Publiée il y a " + d + " jours";', 'return d <= 0 ? "Posted today" : d === 1 ? "Posted yesterday" : "Posted " + d + " days ago";'),
     ('el("p", "jb-badge", "Publiée sur CVLibre · offre vérifiée")', 'el("p", "jb-badge", "Posted on CVLibre")'),
@@ -35,4 +35,7 @@ OFFRES = [
     ('}, function () { gb.disabled = false; gb.textContent = "📍 Autour de moi"; msg.textContent = "Localisation impossible : indiquez votre ville."; });', '}, function () { gb.disabled = false; gb.textContent = "📍 Near me"; msg.textContent = "Location unavailable: enter your city."; });'),
     ('}, function () { gb.disabled = false; gb.textContent = "📍 Autour de moi"; msg.textContent = "Localisation refusée : indiquez votre ville, c\'est tout aussi rapide."; }, { timeout: 10000, maximumAge: 600000 });', '}, function () { gb.disabled = false; gb.textContent = "📍 Near me"; msg.textContent = "Location blocked: just enter your city, it is just as fast."; }, { timeout: 10000, maximumAge: 600000 });'),
     ('/* Autour de moi : position du navigateur (avec votre accord), convertie en nom de commune par l\'API Géo de l\'État. */', '/* Near me : position du navigateur (avec accord), convertie en ville US par BigDataCloud (gratuit, sans clé). */'),
+    ('if (cur.temps === "f" && !/plein|complet/.test(fold(o.duree))) return false;', 'if (cur.temps === "f" && !/full/.test(fold(o.duree))) return false;'),
+    ('if ((cur.temps === "p" || cur.temps === "m") && !/partiel|mi-temps|mi temps/.test(fold(o.duree))) return false;', 'if ((cur.temps === "p" || cur.temps === "m") && !/part/.test(fold(o.duree))) return false;'),
+    ('msg.textContent = "Aucune offre marquée mi-temps : voici les offres à temps partiel. " + msg.textContent;', 'msg.textContent = "No half-time jobs found: here are part-time jobs. " + msg.textContent;'),
 ]
