@@ -21,7 +21,7 @@
 - [x] bank-teller (19 déc 2026)
 - [x] data-entry-clerk (19 déc 2026)
 - [x] forklift-operator (21 déc 2026)
-- [ ] electrician
+- [x] electrician (21 déc 2026)
 - [ ] plumber
 - [ ] accountant
 - [ ] bookkeeper

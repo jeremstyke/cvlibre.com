@@ -28,9 +28,9 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-menuisier (19 déc 2026)
 - [x] cv-peintre-en-batiment (21 déc 2026)
 - [x] cv-jardinier-paysagiste (21 déc 2026)
-- [ ] cv-agent-de-proprete
-- [ ] cv-femme-de-chambre
-- [ ] cv-receptionniste-hotel
+- [x] cv-agent-de-proprete (sauté le 21 déc 2026 : déjà couvert par cv-agent-entretien)
+- [x] cv-femme-de-chambre (21 déc 2026)
+- [x] cv-receptionniste-hotel (21 déc 2026)
 - [ ] cv-barman
 - [ ] cv-chef-de-rang
 - [ ] cv-plongeur
