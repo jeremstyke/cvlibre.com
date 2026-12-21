@@ -26,8 +26,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-technicien-de-maintenance (19 déc 2026)
 - [x] cv-soudeur (19 déc 2026)
 - [x] cv-menuisier (19 déc 2026)
-- [ ] cv-peintre-en-batiment
-- [ ] cv-jardinier-paysagiste
+- [x] cv-peintre-en-batiment (21 déc 2026)
+- [x] cv-jardinier-paysagiste (21 déc 2026)
 - [ ] cv-agent-de-proprete
 - [ ] cv-femme-de-chambre
 - [ ] cv-receptionniste-hotel
