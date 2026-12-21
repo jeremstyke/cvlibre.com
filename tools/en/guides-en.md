@@ -14,7 +14,7 @@
 - [x] how-to-follow-up-after-an-interview (18 déc 2026)
 - [x] employment-gap-on-resume (18 déc 2026, lot de 20 demandé par Jeremy)
 - [x] references-on-resume (19 déc 2026)
-- [ ] how-to-tailor-a-resume-to-a-job
+- [x] how-to-tailor-a-resume-to-a-job (21 déc 2026)
 - [ ] first-job-resume-for-teens
 - [ ] career-change-resume
 - [ ] how-to-list-education-on-resume

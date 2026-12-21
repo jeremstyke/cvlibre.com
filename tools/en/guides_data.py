@@ -232,3 +232,47 @@ GUIDES.append(dict(
 <h2>Next steps</h2>
 <p>Your references support your application, but your resume and cover letter open the door. Build a clean, professional resume with the <a href="/en/resume-builder/">free resume builder</a>, write a matching <a href="/en/cover-letter/">cover letter</a>, and browse <a href="/en/resume-examples/">resume examples</a> for your field.</p>
 """))
+GUIDES.append(dict(slug='how-to-tailor-a-resume-to-a-job', job='Resume', title='How to Tailor Your Resume to a Job Description (Step by Step)', desc='How to tailor your resume to each job: read the posting, pick the right keywords, rewrite your summary and bullet points, and avoid common mistakes, with examples.', body='''<p>Sending the same resume to every job is fast, but it rarely works well. Hiring managers read many applications for each opening, and many employers use applicant tracking systems that sort resumes by how well they match the job. A tailored resume shows, in a few seconds, that you have what this particular employer is looking for.</p>
+<p>Tailoring does not mean writing a new resume from scratch every time. It means keeping a strong master resume and adjusting a few key parts for each application. This guide walks you through the process step by step. You can do every step in the <a href="/en/resume-builder/">free resume builder</a>, which lets you duplicate a resume and edit the copy for each job.</p>
+<h2>Step 1: Keep a master resume</h2>
+<p>Start with one complete document that lists everything you might want to use: every job, internship and volunteer role, all your skills, certifications, training and results. It can be longer than one page, because you will never send it as it is.</p>
+<p>Each time you apply, copy this master resume and remove or shorten what does not fit the job. Cutting is much faster than writing, and you never forget a useful detail.</p>
+<h2>Step 2: Read the job posting carefully</h2>
+<p>Print the posting or copy it into a note, then mark three things:</p>
+<ul><li><strong>Required qualifications:</strong> the degree, license, certification or years of experience the employer says you must have.</li><li><strong>Key duties:</strong> what you would actually do every day in the job.</li><li><strong>Repeated words:</strong> skills, tools and phrases that appear more than once, or appear both in the title and in the list of duties.</li></ul>
+<p>These marked words are your keywords. They tell you what the employer values most, and they are often the words an applicant tracking system looks for.</p>
+<h2>Step 3: Match your job title and summary</h2>
+<p>The top of your resume is read first, so start there. If the posting says "Customer Service Representative" and your title says "Call Center Agent," consider using the posting's title in your headline, as long as it honestly describes what you did.</p>
+<p>Then rewrite your summary in two or three sentences that answer the posting directly: your experience, the two or three skills the employer asks for most, and what you bring.</p>
+<div class="ex ba"><p><span class="tag bad">Generic</span> Hardworking professional looking for a new opportunity to grow.</p><p><span class="tag good">Tailored</span> Customer service representative with 3 years of experience handling phone and chat support, resolving billing questions and keeping customer satisfaction high in a fast-paced call center.</p></div>
+<h2>Step 4: Use the employer's keywords, honestly</h2>
+<p>Add the keywords you marked in Step 2 where they truly describe your experience: in your summary, your skills section and your bullet points. Use the employer's exact wording when it is accurate. If the posting says "inventory management" and you wrote "stock control," switching to their phrase can help both the software and the human reader.</p>
+<p>Never add a skill or a tool you do not have. Recruiters ask about it in interviews, and it can cost you the job or your credibility. If you are missing a requirement, focus on related experience and say you are learning it.</p>
+<h2>Step 5: Reorder and rewrite your bullet points</h2>
+<p>For each job on your resume, move the bullet points that match the posting to the top. Then rewrite them so they show results connected to what the employer needs.</p>
+<div class="ex ba"><p><span class="tag bad">Before</span> Responsible for helping customers.</p><p><span class="tag good">After</span> Answered customer calls and chats, resolved billing and account questions on the first contact and escalated complex cases to the right team.</p></div>
+<p>Cut bullet points that have nothing to do with the job, especially for older or unrelated positions. Three strong, relevant bullets beat six generic ones. For more ideas, see our list of <a href="/en/resume-tips/action-verbs-for-resume/">action verbs for your resume</a>.</p>
+<h2>Step 6: Adjust your skills section</h2>
+<p>Put the skills the posting asks for first, then add a few others that support the job. Keep the list short and specific: "Microsoft Excel (pivot tables, formulas)" says more than "computer skills." Remove skills that are not related to the job, unless they are rare and impressive.</p>
+<p>Our guide to <a href="/en/resume-tips/skills-for-resume/">skills for your resume</a> has examples by type of job.</p>
+<h2>Step 7: Highlight the right education and training</h2>
+<p>If the posting requires a degree, license or certification, make sure it is easy to find, with its full name and date. If you are a recent graduate, you can list relevant courses or projects. If you have years of experience, education can move to the bottom and stay short.</p>
+<h2>Step 8: Check the format and the details</h2>
+<p>Tailoring often adds and removes text, so check the final document carefully:</p>
+<ul><li>Keep it to one page if you have less than about ten years of experience, two pages at most for longer careers.</li><li>Use a simple layout with clear headings, so applicant tracking systems can read it. See our guide to an <a href="/en/resume-tips/ats-friendly-resume/">ATS-friendly resume</a>.</li><li>Check the company name and job title everywhere they appear, including the file name.</li><li>Proofread for typos and save it as a PDF, unless the employer asks for a Word file.</li></ul>
+<h2>Tailor your cover letter too</h2>
+<p>If the employer asks for a cover letter, it should be tailored even more than your resume. Name the job, explain why this company interests you and give one or two examples that match the posting. You can write one quickly with the <a href="/en/cover-letter/">free cover letter tool</a>.</p>
+<h2>How long should tailoring take?</h2>
+<p>Once your master resume is ready, tailoring usually means changing your headline, your summary, your skills list and a few bullet points. Spending a little more time on fewer, well-matched applications often works better than sending many identical resumes. Keep a simple list of where you applied, the date and which version of your resume you sent, so you can prepare for interviews and follow up. Our guide on <a href="/en/resume-tips/how-to-follow-up-after-a-job-application/">how to follow up after a job application</a> explains the next step.</p>
+<h2>Common mistakes to avoid</h2>
+<ul><li>Copying whole sentences from the job posting into your resume. Use the keywords, but write in your own words.</li><li>Adding skills or experience you do not have just to match the posting.</li><li>Forgetting to update the summary, so it still mentions a different job or company.</li><li>Keeping every old job and every bullet point, which hides the relevant ones.</li><li>Changing the design for each job. Keep one clean, readable layout and tailor the content.</li></ul>
+<h2>Example: one resume, two jobs</h2>
+<p>Imagine you have worked in retail for four years and you apply for two different jobs.</p>
+<p><strong>For an assistant store manager job,</strong> you would lead with leadership: training new hires, opening and closing the store, handling schedules and solving customer problems. Your summary would mention supervising a team and meeting sales goals.</p>
+<p><strong>For an inventory specialist job,</strong> you would lead with receiving shipments, cycle counts, using a handheld scanner and keeping stock accurate. Your summary would mention accuracy and organization.</p>
+<p>The experience is the same, but the order, the words and the focus change for each employer.</p>
+<h2>Frequently asked questions</h2>
+<p><strong>Do I really need to tailor my resume for every job?</strong><br>For jobs you really want, yes. Even small changes to your headline, summary and skills can make your resume a much better match.</p>
+<p><strong>What if I do not meet every requirement?</strong><br>Many people get interviews without matching every point. Focus on the requirements you do meet, show related experience and be honest about the rest.</p>
+<p><strong>Can I use the same resume for similar jobs?</strong><br>Yes. If you apply to several jobs with the same title, you can keep one tailored version for that type of job and adjust only the company details.</p>
+<p>Ready to start? Open the <a href="/en/resume-builder/">free resume builder</a>, create your master resume and make a tailored copy for your next application. For inspiration, browse our <a href="/en/resume-examples/">resume examples by job</a>.</p>'''))
