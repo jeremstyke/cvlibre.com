@@ -31,8 +31,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-agent-de-proprete (sauté le 21 déc 2026 : déjà couvert par cv-agent-entretien)
 - [x] cv-femme-de-chambre (21 déc 2026)
 - [x] cv-receptionniste-hotel (21 déc 2026)
-- [ ] cv-barman
-- [ ] cv-chef-de-rang
+- [x] cv-barman (22 déc 2026)
+- [x] cv-chef-de-rang (22 déc 2026)
 - [ ] cv-plongeur
 - [ ] cv-equipier-polyvalent
 - [ ] cv-animateur

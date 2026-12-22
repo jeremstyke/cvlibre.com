@@ -580,3 +580,74 @@ EXAMPLES.append({'slug': 'electrician', 'job': 'Electrician', 'title': 'Electric
 <p><strong>How do I become an electrician?</strong><br>Most electricians learn through a paid apprenticeship that combines classroom training and on-the-job hours. Some start at a technical school first.</p>
 <p><strong>Should I list my apprenticeship as education or experience?</strong><br>You can do both: list the program under education and the work you did under experience, with your employer's name.</p>
 <p>Ready to write yours? Use this example in the builder, replace the details with your own, and download your resume as a PDF or a Word file. You can also browse other <a href="/en/resume-examples/">resume examples by job</a>.</p>'''})
+
+EXAMPLES.append({
+ "slug": "plumber", "job": "Plumber", "title": "Plumber Resume Example (Journeyman and Apprentice)",
+ "desc": "A free plumber resume example you can edit, with summary examples, service and install bullet points, license and apprenticeship tips, and skills to list.",
+ "sample": {"name": "Marcus Rivera", "title": "Journeyman Plumber", "email": "marcus.rivera@example.com", "phone": "(555) 014-2876", "city": "Columbus, OH", "link": "",
+  "summary": "Licensed journeyman plumber with 5 years of residential service and new construction experience. Installs and repairs water supply, drain and venting systems to code, troubleshoots leaks and clogs on service calls, and explains repairs clearly to homeowners.",
+  "exp": [
+   {"role": "Journeyman Plumber", "company": "Riverbend Plumbing Services", "city": "Columbus, OH", "from": "May 2023", "to": "Present",
+    "desc": "- Install and replace water heaters, fixtures, faucets and supply lines in homes\n- Diagnose leaks, clogs and low water pressure on service calls and repair them the same day when possible\n- Prepare cost estimates and explain repair options to customers before starting work\n- Test new piping for leaks and pass inspections on remodels and additions"},
+   {"role": "Plumbing Apprentice", "company": "Northfield Mechanical", "city": "Dublin, OH", "from": "Jun 2019", "to": "Apr 2023",
+    "desc": "- Cut, joined and installed copper, PEX and PVC pipe under a journeyman on new homes\n- Read blueprints to lay out drain, waste and vent lines\n- Completed classroom training alongside paid on-the-job hours"}],
+  "edu": [
+   {"degree": "Plumbing Apprenticeship Program", "school": "Columbus, OH", "from": "2019", "to": "2023", "desc": ""},
+   {"degree": "High School Diploma", "school": "Columbus, OH", "from": "", "to": "2018", "desc": ""}],
+  "skills": "Residential service and repair, New construction rough-in and finish, Water heater installation, Drain cleaning, Leak detection, Blueprint reading, Plumbing code, Copper, PEX and PVC, Cost estimates, Customer communication",
+  "langs": [], "hobbies": ""},
+ "body": """<p>Plumbing contractors, builders, property managers, factories and hospitals hire plumbers to install and repair the pipes and fixtures that bring water in and take waste out. A good plumber resume shows what kind of work you do, which license you hold and that you work safely, cleanly and to code. This plumber resume example shows how to present that clearly. Open it in the builder and replace the details with your own.</p>
+<h2>What employers look for in a plumber</h2>
+<ul><li><strong>The right license.</strong> According to the Bureau of Labor Statistics (BLS), most states and some localities require plumbers to be licensed, so employers check your level first: apprentice, journeyman or master.</li>
+<li><strong>Type of work.</strong> Service and repair, new construction, remodels, commercial or industrial: say which ones you know.</li>
+<li><strong>Code knowledge.</strong> Installing to the plumbing code and passing inspections.</li>
+<li><strong>Troubleshooting.</strong> Finding the cause of a leak, a clog or a pressure problem quickly.</li>
+<li><strong>Customer skills.</strong> On service calls, you explain the problem, give an estimate and leave a clean work area.</li>
+<li><strong>Availability.</strong> The BLS notes that most plumbers work full time, including nights and weekends, and are often on call for emergencies.</li></ul>
+<h2>Plumber resume summary examples</h2>
+<p>Your summary is two or three lines at the top. Say your level, your years of experience, the type of work and one strength.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Hard-working plumber looking for a new opportunity.</p><p><span class="tag good">Better</span> Licensed journeyman plumber with 5 years of residential service and new construction experience. Installs and repairs supply, drain and vent systems to code and explains repairs clearly to homeowners.</p></div>
+<p>If you are still an apprentice: "Third-year plumbing apprentice with hands-on experience in new home rough-in and finish work. Reliable, safety-minded and ready to take on service calls."</p>
+<h2>Duties and results: how to write your experience</h2>
+<p>List each job with the company, city and dates, then 3 to 5 bullet points that start with an action verb. Show the work you actually do, not a job description.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Responsible for plumbing work.</p><p><span class="tag good">Better</span> Diagnose leaks, clogs and low water pressure on service calls and repair them the same day when possible.</p></div>
+<p>The BLS lists the typical duties of plumbers: preparing cost estimates, reading blueprints and following building codes, choosing materials, installing pipes and fixtures, testing systems, troubleshooting and repairing. Pick the ones you really do and turn them into bullet points. If you know your numbers, such as how many service calls you handle on a typical day, add them, but never invent figures.</p>
+<h2>Skills to put on a plumber resume</h2>
+<ul><li>Service and repair: leaks, clogs, fixtures, water heaters</li>
+<li>New construction: rough-in, top-out and finish</li>
+<li>Pipe materials: copper, PEX, PVC, cast iron</li>
+<li>Blueprint reading and layout</li>
+<li>Plumbing code and inspections</li>
+<li>Drain cleaning and camera inspection</li>
+<li>Cost estimates and customer communication</li>
+<li>Job site safety</li></ul>
+<p>The BLS also names the qualities that matter in the trade: communication, dexterity, mechanical skills, physical strength and troubleshooting. Show them through your bullet points rather than listing them as adjectives.</p>
+<h2>License, apprenticeship and education</h2>
+<p>Put your license near the top or in its own section: type (apprentice, journeyman, master), state and number if your employer expects it. According to the BLS, licensing usually requires 2 to 5 years of experience and passing an exam, and some states also require a special license to work on gas lines. If you hold one, list it.</p>
+<p>Most plumbers learn the trade through an apprenticeship. The BLS describes a 4 or 5 year program with about 2,000 hours of paid on-the-job training each year plus technical instruction in safety, local plumbing codes, blueprint reading, math, applied physics and chemistry. List your program with its dates, then your high school diploma or equivalent.</p>
+<h2>If you are just starting out</h2>
+<p>No license yet? Lead with your apprenticeship or your helper experience. Describe the tasks you did under a journeyman: cutting and joining pipe, digging and preparing trenches, carrying materials, cleaning up the job site. Add any vocational school courses, a driver's license if the job needs one, and your availability for early starts and on-call work.</p>
+<h2>More plumber resume bullet points</h2>
+<ul><li>Installed toilets, sinks, showers and dishwashers in remodeled kitchens and bathrooms</li>
+<li>Replaced old galvanized supply lines with copper or PEX</li>
+<li>Cleared main sewer line blockages with power augers and camera inspection</li>
+<li>Laid out and installed drain, waste and vent piping from blueprints</li>
+<li>Kept service van stocked and tracked parts used on each job</li>
+<li>Trained new apprentices on safe tool use and job site cleanup</li></ul>
+<h2>How to format your plumber resume</h2>
+<p>Keep it to one page. Use a simple layout with clear headings: summary, license, experience, skills, education. Put your most recent job first. Save it as a PDF unless the job posting asks for a Word file. CVLibre lets you export both for free.</p>
+<h2>Cover letter opening for a plumber</h2>
+<div class="ex letter"><p>Dear Hiring Manager,</p><p>I am a licensed journeyman plumber with five years of residential service and new construction experience in the Columbus area. Every day I diagnose and repair leaks, install water heaters and fixtures, and make sure the job passes inspection the first time. I would like to bring that reliability and clear communication with customers to your service team.</p></div>
+<p>Write your own with the <a href="/en/cover-letter/">free cover letter builder</a>.</p>
+<h2>Mistakes to avoid</h2>
+<ul><li>Leaving out your license level or the state where it is valid.</li>
+<li>Listing only "plumbing" as a skill instead of the work you really do.</li>
+<li>Forgetting your availability for nights, weekends and on-call shifts.</li>
+<li>Copying the job description instead of describing what you did.</li>
+<li>Using a hard-to-read layout with photos or several columns.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Do I need a license to work as a plumber?</strong><br>Most states and some localities require one. Check the rules where you work: requirements usually include experience and an exam.</p>
+<p><strong>How long is a plumbing apprenticeship?</strong><br>The BLS describes a 4 or 5 year apprenticeship, with paid on-the-job training each year and technical instruction.</p>
+<p><strong>Should I list my license number?</strong><br>List the type and state. Add the number if the job posting or employer asks for it.</p>
+<p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
+})

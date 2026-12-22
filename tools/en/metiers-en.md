@@ -22,7 +22,7 @@
 - [x] data-entry-clerk (19 déc 2026)
 - [x] forklift-operator (21 déc 2026)
 - [x] electrician (21 déc 2026)
-- [ ] plumber
+- [x] plumber (22 déc 2026)
 - [ ] accountant
 - [ ] bookkeeper
 - [ ] sales-representative
