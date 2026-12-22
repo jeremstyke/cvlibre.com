@@ -23,7 +23,7 @@
 - [x] forklift-operator (21 déc 2026)
 - [x] electrician (21 déc 2026)
 - [x] plumber (22 déc 2026)
-- [ ] accountant
+- [x] accountant (22 déc 2026)
 - [ ] bookkeeper
 - [ ] sales-representative
 - [ ] project-manager

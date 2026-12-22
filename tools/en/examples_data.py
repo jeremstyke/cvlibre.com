@@ -651,3 +651,76 @@ EXAMPLES.append({
 <p><strong>Should I list my license number?</strong><br>List the type and state. Add the number if the job posting or employer asks for it.</p>
 <p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
 })
+
+EXAMPLES.append({
+ "slug": "accountant", "job": "Accountant", "title": "Accountant Resume Example (Staff and Senior Accountant)",
+ "desc": "A free accountant resume example you can edit, with summary examples, bullet points for month-end close, tax and audit work, CPA tips and skills to list.",
+ "sample": {"name": "Rachel Kim", "title": "Staff Accountant", "email": "rachel.kim@example.com", "phone": "(555) 019-4410", "city": "Charlotte, NC", "link": "",
+  "summary": "Staff accountant with 4 years of experience in general ledger, month-end close and account reconciliations for a mid-size distribution company. Prepares accurate financial statements, supports the annual audit and is pursuing the CPA license.",
+  "exp": [
+   {"role": "Staff Accountant", "company": "Harbor Point Distribution", "city": "Charlotte, NC", "from": "Aug 2022", "to": "Present",
+    "desc": "- Prepare journal entries and complete month-end close tasks on schedule\n- Reconcile bank, payroll and balance sheet accounts and resolve differences\n- Prepare schedules and support documents for the external auditors\n- Analyze expense variances and explain them to the finance manager"},
+   {"role": "Accounting Assistant", "company": "Lakeside Property Group", "city": "Charlotte, NC", "from": "Jun 2020", "to": "Jul 2022",
+    "desc": "- Processed vendor invoices and payments in the accounting system\n- Maintained fixed asset records and depreciation schedules\n- Helped prepare quarterly sales and use tax filings"}],
+  "edu": [
+   {"degree": "Bachelor of Science in Accounting", "school": "Charlotte, NC", "from": "2016", "to": "2020", "desc": ""}],
+  "skills": "General ledger, Month-end close, Account reconciliations, Financial statements, Audit support, Accounts payable and receivable, Sales and use tax, Variance analysis, Excel (pivot tables, lookups), ERP accounting software",
+  "langs": [], "hobbies": ""},
+ "body": """<p>Accounting firms, companies, nonprofits and government agencies hire accountants to keep financial records accurate and on time. A good accountant resume shows the work you own, such as the close, reconciliations, taxes or audits, the tools you use, and where you are on the path to a CPA license. This accountant resume example shows how to present that clearly. Open it in the builder and replace the details with your own.</p>
+<h2>What employers look for in an accountant</h2>
+<ul><li><strong>The right degree.</strong> According to the Bureau of Labor Statistics (BLS), accountants typically need a bachelor's degree in accounting or a related field, such as business.</li>
+<li><strong>Licensing or progress toward it.</strong> A CPA license, or clear progress toward one, stands out for many roles.</li>
+<li><strong>Core accounting work.</strong> General ledger, month-end close, reconciliations, financial statements.</li>
+<li><strong>Accuracy.</strong> The BLS lists attention to detail among the most important qualities.</li>
+<li><strong>Analysis and communication.</strong> Explaining numbers to managers and suggesting improvements.</li>
+<li><strong>Busy-season readiness.</strong> The BLS notes that longer hours are typical at certain times of year, such as quarterly audits or tax season.</li></ul>
+<h2>Accountant resume summary examples</h2>
+<p>Your summary is two or three lines at the top. Name your level, your years of experience, the type of accounting you do and one strength.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Detail-oriented accountant seeking a challenging position.</p><p><span class="tag good">Better</span> Staff accountant with 4 years of experience in general ledger, month-end close and reconciliations. Prepares accurate financial statements, supports the annual audit and is pursuing the CPA license.</p></div>
+<p>If you are a new graduate: "Accounting graduate with an internship in a public accounting firm, where I prepared workpapers and individual tax returns under supervision. Strong in Excel and ready to start on a team."</p>
+<h2>Duties and results: how to write your experience</h2>
+<p>List each job with the employer, city and dates, then 3 to 5 bullet points that start with an action verb. Describe what you own, not just what the department does.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Responsible for accounting tasks.</p><p><span class="tag good">Better</span> Reconcile bank, payroll and balance sheet accounts each month and resolve differences before the close.</p></div>
+<p>The BLS describes the typical duties of accountants and auditors: examining financial statements for accuracy and compliance, computing taxes and preparing returns, reviewing accounting systems for efficiency and fraud risks, maintaining financial records, and recommending ways to cut costs or improve profits. Choose the ones you really do. If you know real numbers, such as how many entities or accounts you reconcile, you can add them, but never invent figures.</p>
+<h2>Skills to put on an accountant resume</h2>
+<ul><li>General ledger and journal entries</li>
+<li>Month-end and year-end close</li>
+<li>Account reconciliations</li>
+<li>Financial statement preparation</li>
+<li>Audit support and workpapers</li>
+<li>Tax preparation (individual, business, sales and use)</li>
+<li>Accounts payable and receivable</li>
+<li>Excel: pivot tables, lookups, formulas</li>
+<li>Accounting or ERP software you have used</li></ul>
+<p>The BLS also lists the qualities that matter: analytical skills, communication, attention to detail, math skills and organization. Show them through results in your bullet points rather than listing them as adjectives.</p>
+<h2>CPA license and certifications</h2>
+<p>If you hold a CPA license, put it right after your name or in its own section with the state. According to the BLS, CPAs are licensed by their state Board of Accountancy after passing a national exam and meeting other state requirements, and all states require 150 semester hours of college coursework, 30 more than a typical 4-year bachelor's degree. Any accountant who files a report with the Securities and Exchange Commission must be a licensed CPA.</p>
+<p>Not licensed yet? Show your progress honestly: "CPA candidate, 2 of 4 exam sections passed" only if that is true. Other professional certifications exist; list any you hold with the issuing organization and year.</p>
+<h2>Education</h2>
+<p>List your degree, school and graduation year. Add relevant coursework or honors only if you are early in your career. The BLS notes that some employers prefer a master's degree in accounting or business administration with an accounting concentration, and that internships with accounting or business firms give useful practical experience. If you had one, describe it like a job, with two or three bullet points.</p>
+<h2>If you are just starting out</h2>
+<p>Lead with your degree and any internship, tax clinic or accounting role in a student organization. The BLS mentions that some people with an associate's degree start in junior accounting positions; if that is your path, highlight your experience with bookkeeping, invoices and reconciliations, and the courses you are taking toward a bachelor's degree.</p>
+<h2>More accountant resume bullet points</h2>
+<ul><li>Prepared monthly financial statements and supporting schedules for management</li>
+<li>Maintained the fixed asset register and calculated depreciation</li>
+<li>Prepared sales and use tax filings for several states</li>
+<li>Documented internal controls and updated close checklists</li>
+<li>Answered auditor requests and provided supporting documents on time</li>
+<li>Built Excel templates that sped up recurring reconciliations</li></ul>
+<h2>How to format your accountant resume</h2>
+<p>Keep it to one page unless you have many years of experience. Use clear headings: summary, license, experience, skills, education. Put your most recent job first and keep the layout simple so applicant tracking systems can read it. Save it as a PDF unless the posting asks for a Word file. CVLibre lets you export both for free.</p>
+<h2>Cover letter opening for an accountant</h2>
+<div class="ex letter"><p>Dear Hiring Manager,</p><p>As a staff accountant with four years of experience in general ledger, month-end close and audit support, I know how much a clean, on-time close matters to a finance team. I am pursuing my CPA license and would welcome the chance to bring the same accuracy and clear communication to your accounting department.</p></div>
+<p>Write your own with the <a href="/en/cover-letter/">free cover letter builder</a>.</p>
+<h2>Mistakes to avoid</h2>
+<ul><li>Listing software without saying what you did with it.</li>
+<li>Claiming a CPA license or exam sections you do not have.</li>
+<li>Typos and inconsistent numbers: for an accountant, they stand out.</li>
+<li>Copying the job description instead of describing your own work.</li>
+<li>A two-column layout that applicant tracking systems may misread.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Do I need a CPA license to be an accountant?</strong><br>Not for every role, but any accountant who files a report with the SEC must be a licensed CPA, and many employers value it.</p>
+<p><strong>How many college hours does the CPA require?</strong><br>The BLS says all states require 150 semester hours of college coursework, 30 more than a typical bachelor's degree.</p>
+<p><strong>Should I list the CPA exam on my resume?</strong><br>Yes, if you have passed sections. State how many, honestly.</p>
+<p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
+})

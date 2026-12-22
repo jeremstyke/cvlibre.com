@@ -33,8 +33,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-receptionniste-hotel (21 déc 2026)
 - [x] cv-barman (22 déc 2026)
 - [x] cv-chef-de-rang (22 déc 2026)
-- [ ] cv-plongeur
-- [ ] cv-equipier-polyvalent
+- [x] cv-plongeur (22 déc 2026)
+- [x] cv-equipier-polyvalent (22 déc 2026)
 - [ ] cv-animateur
 - [ ] cv-atsem
 - [ ] cv-assistante-maternelle
