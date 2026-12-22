@@ -276,3 +276,79 @@ GUIDES.append(dict(slug='how-to-tailor-a-resume-to-a-job', job='Resume', title='
 <p><strong>What if I do not meet every requirement?</strong><br>Many people get interviews without matching every point. Focus on the requirements you do meet, show related experience and be honest about the rest.</p>
 <p><strong>Can I use the same resume for similar jobs?</strong><br>Yes. If you apply to several jobs with the same title, you can keep one tailored version for that type of job and adjust only the company details.</p>
 <p>Ready to start? Open the <a href="/en/resume-builder/">free resume builder</a>, create your master resume and make a tailored copy for your next application. For inspiration, browse our <a href="/en/resume-examples/">resume examples by job</a>.</p>'''))
+
+GUIDES.append({
+ "slug": "first-job-resume-for-teens", "job": "Resume",
+ "title": "First Job Resume for Teens: Example and Tips (No Experience)",
+ "desc": "How to write a first resume as a teenager: what to put with no work experience, a teen resume example, skills, availability and the federal rules on hours for 14 and 15 year olds.",
+ "body": """<p>Looking for your first job as a teenager? Many first jobs, like a cashier, a server or a summer job at a pool, only ask for an application form. But a short, clean resume makes you stand out, shows you are serious, and gives the manager something to remember you by. The good news: you do not need work experience to write a good one. This guide shows you what to put on a first resume, with a full teen resume example you can copy into the <a href="/en/resume-builder/">free resume builder</a>.</p>
+<h2>What a manager wants from a teen applicant</h2>
+<p>When a manager hires a teenager, they are not expecting years of experience. They are looking for a few simple things:</p>
+<ul><li><strong>Reliability.</strong> Will you show up on time for every shift?</li>
+<li><strong>Availability.</strong> Which days and hours can you work, and for how long?</li>
+<li><strong>Attitude.</strong> Are you friendly, polite and ready to learn?</li>
+<li><strong>Basic skills.</strong> Can you count change, follow instructions and work in a team?</li></ul>
+<p>Your resume should answer these questions in one page. School, sports, volunteering, babysitting and other activities all count as proof.</p>
+<h2>The sections of a first resume</h2>
+<ol><li><strong>Contact information:</strong> your name, city and state, phone number and a simple email address (first.last@ is best, avoid nicknames).</li>
+<li><strong>Objective or summary:</strong> two lines about who you are and the job you want.</li>
+<li><strong>Availability:</strong> the days and hours you can work. For a teen, this is one of the most important lines.</li>
+<li><strong>Education:</strong> your high school, expected graduation year, and anything you are proud of: honor roll, a good GPA, useful classes.</li>
+<li><strong>Experience:</strong> informal jobs, volunteering, school activities, sports, clubs.</li>
+<li><strong>Skills:</strong> practical skills and personal strengths you can prove.</li></ol>
+<p>Skip hobbies that say nothing about work, and skip references on the resume itself. Have one or two names ready if the manager asks. Our guide on <a href="/en/resume-tips/references-on-resume/">references on a resume</a> explains how to choose them.</p>
+<h2>How to write your objective</h2>
+<p>A first resume usually starts with a short objective. Make it specific to the job.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Looking for a job to gain experience.</p><p><span class="tag good">Better</span> Responsible high school junior with two years of babysitting and volunteer experience, looking for a part-time cashier job after school and on weekends. Friendly, punctual and good with numbers.</p></div>
+<p>Change the job title and the strengths for each application. A grocery store, a restaurant and a movie theater do not need exactly the same person.</p>
+<h2>What counts as experience when you have never had a job</h2>
+<p>More than you think. Anything where you had a responsibility, worked with people or handled money can go in your experience section. Write it the same way as a job: a title, the place, the dates and two or three bullet points that start with a verb.</p>
+<ul><li><strong>Babysitting or pet sitting:</strong> regular families, responsibility, trust.</li>
+<li><strong>Lawn mowing, snow shoveling, tutoring:</strong> your own small customers, reliability.</li>
+<li><strong>Volunteering:</strong> food bank, animal shelter, church or community events, school fundraisers.</li>
+<li><strong>School activities:</strong> student council, yearbook, band, a club you organized.</li>
+<li><strong>Sports:</strong> teamwork, discipline, early practices, captain role.</li>
+<li><strong>Helping a family business:</strong> real work, even if it was unpaid.</li></ul>
+<div class="ex"><p><strong>Volunteer</strong>, community food bank, Dayton, OH (Sep 2025 to present)</p><ul>
+<li>Sort and pack food donations every Saturday morning</li>
+<li>Greet families at the distribution table and answer their questions</li>
+<li>Help train new student volunteers on the packing process</li></ul></div>
+<h2>Skills to put on a teen resume</h2>
+<p>Choose skills you can actually show, and connect them to the job:</p>
+<ul><li>Customer service and friendly communication</li>
+<li>Handling cash and counting change</li>
+<li>Following instructions and safety rules</li>
+<li>Teamwork and helping others</li>
+<li>Time management between school, sports and work</li>
+<li>Basic computer skills: email, documents, spreadsheets</li>
+<li>A second language, if you speak one</li></ul>
+<p>For more ideas, see our list of <a href="/en/resume-tips/skills-for-resume/">skills for a resume</a>, and use strong verbs from our <a href="/en/resume-tips/action-verbs-for-resume/">action verbs guide</a>.</p>
+<h2>Know the work-hour rules for your age</h2>
+<p>If you are 14 or 15, federal law limits when and how much you can work, so your availability should match those limits. Under the Fair Labor Standards Act, the U.S. Department of Labor says 14 is generally the minimum age for non-agricultural jobs, and 14- and 15-year-olds may work outside school hours for up to 3 hours on a school day (including Fridays), 18 hours in a school week, 8 hours on a non-school day and 40 hours in a non-school week. They may only work between 7 a.m. and 7 p.m., except from June 1 through Labor Day, when evening hours extend to 9 p.m.</p>
+<p>At 16 and 17, the Department of Labor says there is no federal limit on hours, but some jobs considered hazardous are still off limits until 18. States also have their own rules, and employers must follow both, so check your state's labor department too. The Department of Labor's YouthRules! website (youthrules.gov) explains the rules for young workers.</p>
+<p>On your resume, write availability that fits the rules: "Available Monday to Friday 4 p.m. to 7 p.m. and Saturdays" is clear and realistic for a 15-year-old during the school year.</p>
+<h2>Teen resume example</h2>
+<div class="ex"><p><strong>Maya Torres</strong><br>Dayton, OH | (555) 012-3344 | maya.torres@example.com</p>
+<p><strong>Objective</strong><br>Responsible high school sophomore looking for a part-time job as a cashier or store associate. Friendly, punctual and comfortable with customers and money.</p>
+<p><strong>Availability</strong><br>Monday to Friday after 4 p.m. and Saturdays during the school year; full days in summer.</p>
+<p><strong>Education</strong><br>Westfield High School, Dayton, OH, expected graduation 2029. Honor roll.</p>
+<p><strong>Experience</strong></p><ul>
+<li>Babysitter for two neighborhood families (2024 to present): care for children ages 4 to 9 after school, help with homework, prepare simple snacks.</li>
+<li>Volunteer, community food bank (2025 to present): sort donations, greet families at the distribution table.</li>
+<li>Treasurer, school environmental club (2025): track club funds and run the bake sale cash box.</li></ul>
+<p><strong>Skills</strong><br>Customer service, cash handling, teamwork, time management, Spanish (conversational), Google Docs and Sheets.</p></div>
+<p>All the details above are fictional. Replace them with your own, and never add an experience you did not have.</p>
+<h2>Formatting tips</h2>
+<ul><li>One page, always. A first resume should be short and easy to read.</li>
+<li>A simple layout with clear headings. Avoid photos, colors everywhere and fancy fonts.</li>
+<li>Check every word for spelling mistakes, then ask a parent or teacher to read it.</li>
+<li>Save it as a PDF so it looks the same on every screen. You can also print a few copies to bring when you apply in person.</li></ul>
+<p>Our guides on <a href="/en/resume-tips/resume-format/">resume format</a> and <a href="/en/resume-tips/how-long-should-a-resume-be/">resume length</a> go further.</p>
+<h2>Applying in person or online</h2>
+<p>For many first jobs, walking in with your resume still works well: ask for the manager at a quiet time, smile and introduce yourself. Online, upload the same PDF with the application form. If the store asks for a short cover letter, our <a href="/en/resume-tips/how-to-write-a-cover-letter/">cover letter guide</a> and the <a href="/en/cover-letter/">free cover letter builder</a> help you write one in minutes. A few days later, a polite follow-up can make the difference: see <a href="/en/resume-tips/how-to-follow-up-after-a-job-application/">how to follow up after an application</a>.</p>
+<h2>FAQ</h2>
+<p><strong>Do I need a resume for my first job?</strong><br>Not always, but it helps you stand out, especially when many teens apply for the same summer jobs.</p>
+<p><strong>What if I have no experience at all?</strong><br>Use school, sports, volunteering and informal jobs like babysitting. Our guide to a <a href="/en/resume-tips/resume-with-no-experience/">resume with no experience</a> has more ideas.</p>
+<p><strong>How many hours can a 15-year-old work?</strong><br>Under federal rules, up to 3 hours on a school day and 18 hours in a school week, and up to 8 hours a day and 40 hours a week when school is out. Your state may have stricter rules.</p>
+<p><strong>Where can I make my resume for free?</strong><br>In the <a href="/en/resume-builder/">CVLibre resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
+})

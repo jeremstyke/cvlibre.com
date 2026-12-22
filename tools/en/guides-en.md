@@ -15,7 +15,7 @@
 - [x] employment-gap-on-resume (18 déc 2026, lot de 20 demandé par Jeremy)
 - [x] references-on-resume (19 déc 2026)
 - [x] how-to-tailor-a-resume-to-a-job (21 déc 2026)
-- [ ] first-job-resume-for-teens
+- [x] first-job-resume-for-teens (22 déc 2026)
 - [ ] career-change-resume
 - [ ] how-to-list-education-on-resume
 - [ ] hobbies-and-interests-on-resume
