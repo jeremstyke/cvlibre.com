@@ -24,7 +24,7 @@
 - [x] electrician (21 déc 2026)
 - [x] plumber (22 déc 2026)
 - [x] accountant (22 déc 2026)
-- [ ] bookkeeper
+- [x] bookkeeper (23 déc 2026)
 - [ ] sales-representative
 - [ ] project-manager
 - [ ] software-engineer

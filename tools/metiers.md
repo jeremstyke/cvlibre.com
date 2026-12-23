@@ -35,8 +35,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-chef-de-rang (22 déc 2026)
 - [x] cv-plongeur (22 déc 2026)
 - [x] cv-equipier-polyvalent (22 déc 2026)
-- [ ] cv-animateur
-- [ ] cv-atsem
+- [x] cv-animateur (23 déc 2026)
+- [x] cv-atsem (23 déc 2026)
 - [ ] cv-assistante-maternelle
 - [ ] cv-educateur-specialise
 - [ ] cv-infirmiere-liberale (slug cv-infirmier-liberal)

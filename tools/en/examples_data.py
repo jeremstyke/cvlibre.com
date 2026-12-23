@@ -724,3 +724,76 @@ EXAMPLES.append({
 <p><strong>Should I list the CPA exam on my resume?</strong><br>Yes, if you have passed sections. State how many, honestly.</p>
 <p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
 })
+
+EXAMPLES.append({
+ "slug": "bookkeeper", "job": "Bookkeeper", "title": "Bookkeeper Resume Example (Full-Charge and Small Business)",
+ "desc": "A free bookkeeper resume example you can edit, with summary examples, bullet points for reconciliations, payables and payroll, skills to list and tips for a first job.",
+ "sample": {"name": "Denise Alvarez", "title": "Full-Charge Bookkeeper", "email": "denise.alvarez@example.com", "phone": "(555) 016-2287", "city": "Tucson, AZ", "link": "",
+  "summary": "Full-charge bookkeeper with 5 years of experience keeping the books for small businesses. Manages accounts payable and receivable, payroll and monthly bank reconciliations, and delivers clean monthly reports to owners and their outside accountant.",
+  "exp": [
+   {"role": "Full-Charge Bookkeeper", "company": "Desert Bloom Landscaping", "city": "Tucson, AZ", "from": "Mar 2022", "to": "Present",
+    "desc": "- Record all daily transactions in the bookkeeping software and maintain the general ledger\n- Reconcile three bank accounts and two credit cards every month\n- Process biweekly payroll for 22 employees and file payroll reports on time\n- Prepare monthly profit and loss statements and balance sheets for the owner\n- Send year-end records to the outside CPA for tax preparation"},
+   {"role": "Accounting Clerk", "company": "Saguaro Medical Supply", "city": "Tucson, AZ", "from": "Jan 2020", "to": "Feb 2022",
+    "desc": "- Entered and coded vendor invoices and scheduled payments\n- Posted customer payments and followed up on past-due accounts\n- Prepared daily bank deposits and matched them to sales records"}],
+  "edu": [
+   {"degree": "Associate of Applied Science in Accounting", "school": "Tucson, AZ", "from": "2017", "to": "2019", "desc": ""}],
+  "skills": "General ledger, Bank and credit card reconciliations, Accounts payable, Accounts receivable, Payroll processing, Financial reports (P&L, balance sheet), Bookkeeping software, Excel, Bank deposits, Confidentiality",
+  "langs": [], "hobbies": ""},
+ "body": """<p>Small businesses, accounting firms, nonprofits and many other employers rely on bookkeepers to keep their financial records accurate and up to date. A strong bookkeeper resume shows exactly which part of the books you handle, the software you use and how reliable your work is. Below you will find a complete example you can edit, plus tips for every section.</p>
+<h2>What employers look for in a bookkeeper</h2>
+<ul><li><strong>Accurate record keeping.</strong> According to the Bureau of Labor Statistics (BLS), bookkeeping clerks record financial transactions, post debits and credits, check figures for accuracy and reconcile discrepancies.</li>
+<li><strong>The full cycle or a clear specialty.</strong> Bookkeepers often maintain the general ledger and prepare bank deposits, while accounting clerks may focus on payables or receivables.</li>
+<li><strong>Software skills.</strong> The BLS notes that these workers use bookkeeping software, spreadsheets and databases.</li>
+<li><strong>Integrity.</strong> The BLS lists integrity among the important qualities: keeping financial information confidential and records transparent.</li>
+<li><strong>Attention to detail and basic math.</strong> Small errors in the books can cause big problems later.</li>
+<li><strong>Flexibility at busy times.</strong> The BLS says extra hours are common near the end of the fiscal year, during tax season or during audits.</li></ul>
+<h2>Bookkeeper resume summary examples</h2>
+<p>Your summary is two or three lines at the top. Say what kind of bookkeeping you do, for what size or type of business, and one strength.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Hardworking bookkeeper looking for a new opportunity.</p><p><span class="tag good">Better</span> Full-charge bookkeeper with 5 years of experience keeping the books for small businesses. Manages payables, receivables, payroll and monthly reconciliations, and delivers clean monthly reports.</p></div>
+<p>If you are looking for your first bookkeeping job: "Accounting student with strong Excel skills and experience handling cash and deposits as a retail shift lead. Organized, accurate and ready to learn your bookkeeping software."</p>
+<h2>Duties and results: how to write your experience</h2>
+<p>List each job with the employer, city and dates, then 3 to 5 bullet points that start with an action verb. Be specific: how many accounts, how many employees on payroll, how often you close the books.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Did the bookkeeping for the company.</p><p><span class="tag good">Better</span> Reconcile three bank accounts and two credit cards every month and resolve differences before sending reports to the owner.</p></div>
+<p>The BLS describes the core duties: recording transactions, posting debits and credits, preparing reports such as balance sheets and income statements, checking figures and reconciling discrepancies. Some clerks also handle payroll, billing or purchasing. Only list the tasks you actually do.</p>
+<h2>Full-charge bookkeeper or accounting clerk?</h2>
+<p>A full-charge bookkeeper handles the whole cycle for a business, from daily entries to monthly reports, often working directly with the owner and an outside accountant. An accounting clerk usually handles one part of the work, such as accounts payable or receivable, inside a larger finance team. Use the title that matches your real role, and make your bullet points show the scope of what you handle.</p>
+<h2>Skills to put on a bookkeeper resume</h2>
+<ul><li>General ledger and journal entries</li>
+<li>Bank and credit card reconciliations</li>
+<li>Accounts payable: invoices, coding, payments</li>
+<li>Accounts receivable: invoicing, payments, collections follow-up</li>
+<li>Payroll processing and payroll reports</li>
+<li>Monthly reports: profit and loss, balance sheet</li>
+<li>Bookkeeping or accounting software you have used</li>
+<li>Excel: formulas, sorting, simple pivot tables</li>
+<li>Confidential handling of financial data</li></ul>
+<p>The BLS lists analytical skills, computer skills, attention to detail, integrity and basic math skills as the qualities that matter. Show them through your results rather than as a list of adjectives.</p>
+<h2>Education and certifications</h2>
+<p>According to the BLS, employers generally prefer a high school diploma plus some college courses in related subjects, such as accounting, and some bookkeepers hold a bachelor's degree, often in business. Some employers hire people with only a high school diploma. List your highest diploma, school and year, plus any accounting classes you have taken.</p>
+<p>The BLS adds that certification is not usually required but can show your competency. If you hold a bookkeeping certification, list it with the issuing organization and the year. Also list any training in specific accounting software.</p>
+<h2>If you are just starting out</h2>
+<p>The BLS notes that most bookkeepers learn on the job, often by working alongside an experienced clerk. That is good news for beginners. Lead with your accounting classes, any experience handling cash, deposits or invoices, and your Excel skills. Office, retail or volunteer treasurer roles all count if you handled money or records.</p>
+<h2>More bookkeeper resume bullet points</h2>
+<ul><li>Prepared daily bank deposits and matched them to sales records</li>
+<li>Coded and entered vendor invoices and scheduled payments to avoid late fees</li>
+<li>Sent customer invoices and followed up on past-due accounts</li>
+<li>Kept receipts and supporting documents organized for the year-end review</li>
+<li>Set up a monthly close checklist that cut errors in reports</li>
+<li>Answered questions from the outside accountant during tax season</li></ul>
+<h2>How to format your bookkeeper resume</h2>
+<p>Keep it to one page. Use clear headings: summary, experience, skills, education. Put your most recent job first and keep the layout simple so applicant tracking systems can read it. Check every number twice: for a bookkeeper, a typo on the resume sends the wrong message. Save it as a PDF unless the employer asks for Word.</p>
+<h2>Cover letter opening for a bookkeeper</h2>
+<div class="ex letter"><p>Dear Hiring Manager,</p><p>As a full-charge bookkeeper with five years of experience keeping the books for small businesses, I know how much owners rely on accurate, on-time numbers. I manage payables, receivables, payroll and monthly reconciliations, and I would be glad to bring that reliability to your team.</p></div>
+<p>Write your own with the <a href="/en/cover-letter/">free cover letter builder</a>.</p>
+<h2>Mistakes to avoid</h2>
+<ul><li>Writing "handled bookkeeping" without saying which tasks you own.</li>
+<li>Listing software without saying what you did with it.</li>
+<li>Claiming a certification you do not hold.</li>
+<li>Typos or inconsistent dates and numbers.</li>
+<li>Sharing confidential client or employer figures on your resume.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Do I need a degree to be a bookkeeper?</strong><br>Not always. The BLS says employers generally prefer a high school diploma plus some college accounting courses, and some hire with only a high school diploma.</p>
+<p><strong>Is certification required?</strong><br>Usually not, according to the BLS, but it can show your competency to employers.</p>
+<p><strong>What is a full-charge bookkeeper?</strong><br>A bookkeeper who handles the whole cycle for a business, from daily entries to monthly reports.</p>
+<p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
+})
