@@ -797,3 +797,76 @@ EXAMPLES.append({
 <p><strong>What is a full-charge bookkeeper?</strong><br>A bookkeeper who handles the whole cycle for a business, from daily entries to monthly reports.</p>
 <p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
 })
+
+EXAMPLES.append({
+ "slug": "sales-representative", "job": "Sales Representative", "title": "Sales Representative Resume Example (Inside and Outside Sales)",
+ "desc": "A free sales representative resume example you can edit, with summary examples, results-driven bullet points, skills to list and tips for inside and outside sales roles.",
+ "sample": {"name": "Marcus Bell", "title": "Outside Sales Representative", "email": "marcus.bell@example.com", "phone": "(555) 014-7732", "city": "Columbus, OH", "link": "",
+  "summary": "Outside sales representative with 5 years of experience selling industrial supplies to manufacturers and contractors. Manages a 3-county territory, builds long-term accounts and finished above quota in each of the last three years.",
+  "exp": [
+   {"role": "Outside Sales Representative", "company": "Midland Industrial Supply", "city": "Columbus, OH", "from": "Apr 2022", "to": "Present",
+    "desc": "- Manage a territory of 120 active business accounts across three counties\n- Prospect new customers through visits, calls and trade events\n- Present product lines, explain features and prepare quotes and contracts\n- Finished above annual quota three years in a row\n- Follow up after each order to solve delivery or product issues"},
+   {"role": "Inside Sales Representative", "company": "Crestline Packaging", "city": "Columbus, OH", "from": "Jun 2020", "to": "Mar 2022",
+    "desc": "- Made outbound calls to qualified leads and booked meetings for field reps\n- Answered incoming calls about pricing, stock and lead times\n- Entered orders and kept customer records up to date in the CRM"}],
+  "edu": [
+   {"degree": "Bachelor of Business Administration, Marketing", "school": "Columbus, OH", "from": "2016", "to": "2020", "desc": ""}],
+  "skills": "Prospecting, Territory management, Account management, Product presentations, Negotiation, Quotes and contracts, CRM software, Cold calling, Customer follow-up, Pipeline reporting",
+  "langs": [], "hobbies": ""},
+ "body": """<p>Manufacturers, wholesalers and distributors hire sales representatives to find customers, present their products and close deals. A strong sales representative resume does one thing above all: it proves you can sell. That means numbers, territories, accounts and results. Below you will find a complete example you can edit, plus tips for every section.</p>
+<h2>What employers look for in a sales representative</h2>
+<ul><li><strong>Proof of results.</strong> According to the Bureau of Labor Statistics (BLS), companies often set sales quotas, and income and job security depend on the amount sold. Hiring managers want to see how you performed against yours.</li>
+<li><strong>The full sales cycle.</strong> The BLS lists finding prospective customers, explaining product features, answering questions about price and availability, negotiating terms, preparing contracts and following up after the sale.</li>
+<li><strong>Product and market knowledge.</strong> Show the industries and types of products you know.</li>
+<li><strong>Customer service and interpersonal skills.</strong> The BLS names both among the most important qualities.</li>
+<li><strong>Self-confidence.</strong> The BLS notes that reps need it for persuasive presentations and cold-calling.</li>
+<li><strong>Travel readiness for outside roles.</strong> Some reps have large territories and travel considerably, sometimes for days or weeks.</li></ul>
+<h2>Sales representative resume summary examples</h2>
+<p>Your summary is two or three lines at the top. Say what you sell, to whom, and one result you are proud of.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Motivated sales professional with great people skills seeking a new challenge.</p><p><span class="tag good">Better</span> Outside sales representative with 5 years of experience selling industrial supplies to manufacturers and contractors. Manages a 3-county territory and finished above quota in each of the last three years.</p></div>
+<p>If you are moving into sales from another field: "Retail shift lead with 3 years of customer-facing experience and top results in store add-on sales. Comfortable on the phone and ready to start as an inside sales representative."</p>
+<h2>Duties and results: how to write your experience</h2>
+<p>List each job with the employer, city and dates, then 3 to 5 bullet points that start with an action verb. In sales, results matter more than duties: quota attainment, accounts opened, territory size, retention. Only use numbers you can back up in an interview.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Responsible for selling products to customers.</p><p><span class="tag good">Better</span> Manage a territory of 120 active business accounts and finished above annual quota three years in a row.</p></div>
+<p>If your company does not share exact figures, describe the scope instead: the number of accounts, the type of customers, the products you sold and how you grew the territory.</p>
+<h2>Inside or outside sales: adapt your resume</h2>
+<p>The BLS describes two main types of roles. Inside sales representatives work mostly in offices: they cold-call potential customers, take incoming calls and process paperwork. Outside sales representatives travel to visit current and prospective clients, often with samples or catalogs. For an inside role, highlight call volume, meetings booked and your CRM skills. For an outside role, highlight your territory, face-to-face selling and account growth.</p>
+<h2>Skills to put on a sales representative resume</h2>
+<ul><li>Prospecting and lead qualification</li>
+<li>Cold calling and email outreach</li>
+<li>Product presentations and demos</li>
+<li>Negotiation and closing</li>
+<li>Quotes, proposals and contracts</li>
+<li>Territory and account management</li>
+<li>CRM software and pipeline reporting</li>
+<li>Customer follow-up and issue resolution</li>
+<li>Industry or product knowledge</li></ul>
+<p>The BLS also lists physical stamina among the important qualities, because reps are often on their feet and may carry heavy samples. Show your strengths through results rather than as a list of adjectives.</p>
+<h2>Education and training</h2>
+<p>According to the BLS, requirements depend on the product. For nontechnical products, a high school diploma is typically enough. For scientific and technical products, such as pharmaceuticals, medical instruments or industrial equipment, employers usually want at least a bachelor's degree, sometimes in a field related to the product. Courses in marketing, economics, communication or a foreign language can help.</p>
+<p>The BLS adds that some companies run formal training programs lasting up to a year, while others have new hires shadow experienced reps. Certification is optional; if you hold one, list it with the issuing organization and year.</p>
+<h2>If you are just starting out</h2>
+<p>Many sales reps start in customer-facing jobs. Lead with experience that shows you can talk to customers and hit targets: retail, hospitality, call centers, fundraising or student organizations. Mention any sales training, product knowledge or industry you already understand.</p>
+<h2>More sales representative resume bullet points</h2>
+<ul><li>Opened new business accounts through cold calls and on-site visits</li>
+<li>Prepared quotes and contracts and negotiated pricing within approved limits</li>
+<li>Presented new product lines at customer sites and trade shows</li>
+<li>Kept customer records and the sales pipeline up to date in the CRM</li>
+<li>Worked with customer service to solve delivery and billing issues</li>
+<li>Trained two new inside sales reps on products and call scripts</li></ul>
+<h2>How to format your sales representative resume</h2>
+<p>Keep it to one page unless you have many years of experience. Use clear headings: summary, experience, skills, education. Put your most recent job first and your best numbers near the top. Keep the layout simple so applicant tracking systems can read it, and save it as a PDF unless the employer asks for Word.</p>
+<h2>Cover letter opening for a sales representative</h2>
+<div class="ex letter"><p>Dear Hiring Manager,</p><p>As an outside sales representative, I have spent the last five years building a territory of 120 business accounts and finishing above quota every year. I enjoy finding new customers, understanding what they need and staying close to them after the sale. I would be glad to bring that drive to your sales team.</p></div>
+<p>Write your own with the <a href="/en/cover-letter/">free cover letter builder</a>.</p>
+<h2>Mistakes to avoid</h2>
+<ul><li>Listing duties with no results.</li>
+<li>Inflating numbers you cannot explain in an interview.</li>
+<li>Sharing confidential customer names or pricing.</li>
+<li>Using the same resume for inside and outside roles.</li>
+<li>Typos: in sales, your resume is your first pitch.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Do I need a degree to be a sales representative?</strong><br>Not always. The BLS says a high school diploma is typically enough for nontechnical products, while technical and scientific products usually require a bachelor's degree.</p>
+<p><strong>What numbers should I put on my resume?</strong><br>Quota attainment, accounts managed or opened, territory size and customer retention, if you can back them up.</p>
+<p><strong>Is certification required?</strong><br>No. The BLS says certification is optional.</p>
+<p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
+})

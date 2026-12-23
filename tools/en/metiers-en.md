@@ -25,7 +25,7 @@
 - [x] plumber (22 déc 2026)
 - [x] accountant (22 déc 2026)
 - [x] bookkeeper (23 déc 2026)
-- [ ] sales-representative
+- [x] sales-representative (23 déc 2026)
 - [ ] project-manager
 - [ ] software-engineer
 - [ ] dental-assistant

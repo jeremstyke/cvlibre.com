@@ -37,8 +37,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-equipier-polyvalent (22 déc 2026)
 - [x] cv-animateur (23 déc 2026)
 - [x] cv-atsem (23 déc 2026)
-- [ ] cv-assistante-maternelle
-- [ ] cv-educateur-specialise
+- [x] cv-assistante-maternelle (23 déc 2026)
+- [x] cv-educateur-specialise (23 déc 2026)
 - [ ] cv-infirmiere-liberale (slug cv-infirmier-liberal)
 - [ ] cv-pharmacien
 - [ ] cv-preparateur-en-pharmacie
