@@ -352,3 +352,57 @@ GUIDES.append({
 <p><strong>How many hours can a 15-year-old work?</strong><br>Under federal rules, up to 3 hours on a school day and 18 hours in a school week, and up to 8 hours a day and 40 hours a week when school is out. Your state may have stricter rules.</p>
 <p><strong>Where can I make my resume for free?</strong><br>In the <a href="/en/resume-builder/">CVLibre resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
 })
+
+GUIDES.append({
+ "slug": "career-change-resume", "job": "Resume",
+ "title": "Career Change Resume: How to Write One (With Examples)",
+ "desc": "How to write a career change resume: find your transferable skills, choose the right format, write a summary for a new field, and show training and projects. Examples included.",
+ "body": """<p>Changing careers is a big move, and your resume has a hard job: convincing an employer in a new field that you can do the work, even if you have never held that exact title. The good news is that you probably already have many of the skills they want. A career change resume is simply a resume built around those skills, your training and your reasons for the move, rather than around your old job titles. This guide shows you how to write one, step by step, with examples you can adapt.</p>
+<h2>Step 1: Know exactly what the new job asks for</h2>
+<p>Before you touch your resume, collect five to ten job postings for the role you want. Highlight the skills, tools, certifications and duties that come up again and again. That list is your target. Every line of your new resume should help prove that you match it.</p>
+<p>The U.S. Department of Labor sponsors CareerOneStop, a free site with tools for people changing careers. Its mySkills myFuture tool lets you enter your previous jobs and see occupations that use similar skills. It is a good way to check which of your skills carry over and which ones you still need to build.</p>
+<h2>Step 2: Find your transferable skills</h2>
+<p>Transferable skills are the skills you used in one job that are also valuable in another. They include things like customer service, training others, scheduling, budgeting, writing, problem solving, using software, or managing a team. Go through each past job and ask: which tasks on my target list did I already do here, even partly?</p>
+<div class="ex ba"><p><span class="tag bad">Old resume</span> Server at a busy restaurant, took orders and handled payments.</p><p><span class="tag good">Career change resume</span> Handled 40+ guest interactions per shift, resolved complaints on the spot and processed card and cash payments with no register errors.</p></div>
+<p>The second version speaks to a customer service or sales job. Same experience, new angle. Only use numbers you can explain in an interview.</p>
+<h2>Step 3: Choose the right format</h2>
+<p>Most career changers do best with a <strong>combination</strong> (or hybrid) format: a strong summary, a skills section near the top, then your work history in reverse chronological order. This puts your relevant skills first while still showing a clear, honest timeline.</p>
+<p>A purely skills-based (functional) resume that hides dates can make recruiters suspicious, and some applicant tracking systems read it poorly. Keep your jobs and dates, but trim the details that have nothing to do with your new field. Read our guide to <a href="/en/resume-tips/resume-format/">resume formats</a> to compare the options.</p>
+<h2>Step 4: Write a summary that explains the move</h2>
+<p>Your summary is the most important part of a career change resume. In two or three lines, say what you are aiming for, what you bring from your past work and what you have done to prepare.</p>
+<div class="ex"><p><strong>Teacher to corporate trainer:</strong> Former middle school teacher with 8 years of experience designing lessons, presenting to groups and tracking learner progress. Completed a certificate in instructional design and built two e-learning modules. Ready to bring clear, engaging training to adult learners.</p></div>
+<div class="ex"><p><strong>Retail to IT support:</strong> Retail store supervisor moving into IT support, with hands-on experience setting up point-of-sale systems and helping staff fix device issues. Completed an entry-level IT support certificate and practice labs in networking and troubleshooting.</p></div>
+<p>Avoid apologizing for the change or writing a vague objective like "looking for a new challenge." Be direct and confident. For more ideas, see our <a href="/en/resume-tips/resume-summary-examples/">resume summary examples</a>.</p>
+<h2>Step 5: Put relevant skills near the top</h2>
+<p>Right after your summary, add a skills section that mirrors your target list. Use the same words as the job postings when they honestly describe what you can do. Group them if it helps: for example "Training and coaching", "Software", "Customer service". Our guide to <a href="/en/resume-tips/skills-for-resume/">skills for a resume</a> has more examples.</p>
+<h2>Step 6: Rewrite your experience for the new field</h2>
+<p>Keep every relevant job, but rewrite the bullet points so the most transferable tasks come first. Cut tasks that only matter in your old industry. Start each bullet with an action verb and add results when you have them.</p>
+<ul><li>Trained and coached 6 new team members on procedures and software</li>
+<li>Built a weekly schedule for 15 staff and cut overtime costs</li>
+<li>Wrote step-by-step guides that reduced repeat questions from customers</li>
+<li>Tracked inventory and sales data in spreadsheets and reported trends to managers</li></ul>
+<p>If a job has nothing to do with your new field, keep it short: title, employer, dates and one line. A recruiter still wants to see a complete timeline.</p>
+<h2>Step 7: Show training, certificates and projects</h2>
+<p>New courses, certificates and real projects are your proof that you are serious about the change. Give them their own section, placed above your work history if they are your strongest selling point. Include the name, the organization and the year, or "in progress" with an expected date.</p>
+<p>Projects count too, especially in fields like design, writing, coding or marketing: a portfolio site, a volunteer project, freelance work or a personal project you can show. Describe what you did and what tools you used, just like a job.</p>
+<h2>Step 8: Use volunteering and side work</h2>
+<p>Volunteer work, freelance gigs and part-time jobs in your target field are real experience. List them in an "Experience" or "Relevant experience" section with the same detail as paid work. Even a few months of hands-on work can make the difference between "career changer" and "junior with experience".</p>
+<h2>Step 9: Tell the story in your cover letter</h2>
+<p>Your resume shows the skills; your cover letter explains the why. In a few sentences, say what draws you to the new field, how your past experience prepared you and what you have done to get ready. Keep it positive and focused on what you can bring to the employer. Our guide on <a href="/en/resume-tips/how-to-write-a-cover-letter/">how to write a cover letter</a> walks you through it, and the <a href="/en/cover-letter/">free cover letter builder</a> helps you write it fast.</p>
+<h2>Career change resume example (outline)</h2>
+<div class="ex"><p><strong>Summary:</strong> Former retail supervisor moving into IT support, with experience setting up and troubleshooting store systems. Completed an entry-level IT support certificate.</p>
+<p><strong>Skills:</strong> Troubleshooting, Windows and macOS, Help desk ticketing, Customer service, Training users, Hardware setup.</p>
+<p><strong>Training:</strong> IT support certificate (2026). Home lab: set up a small network and practiced common fixes.</p>
+<p><strong>Experience:</strong> Store Supervisor, 2020 to 2026. Set up and fixed point-of-sale terminals and printers; trained 12 employees on new systems; served as first contact for staff tech issues.</p></div>
+<h2>Mistakes to avoid</h2>
+<ul><li>Keeping your old resume and only changing the title at the top.</li>
+<li>Hiding dates or jobs: gaps raise more questions than a clear timeline.</li>
+<li>Using jargon from your old industry that new employers will not understand.</li>
+<li>Listing every task from past jobs instead of the transferable ones.</li>
+<li>Claiming skills or certifications you do not have yet.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Should I use a functional resume for a career change?</strong><br>Usually a combination format works better: skills first, but with a full work history and dates.</p>
+<p><strong>Do I need a new degree to change careers?</strong><br>Not always. Many roles accept relevant certificates, training and experience. Check the requirements in real job postings for your target role.</p>
+<p><strong>How do I find my transferable skills?</strong><br>Compare your past tasks with the skills in job postings. The free mySkills myFuture tool on CareerOneStop, sponsored by the U.S. Department of Labor, also suggests careers that match your past jobs.</p>
+<p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads. Browse <a href="/en/resume-examples/">resume examples</a> for your new field.</p>"""
+})
