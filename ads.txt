@@ -2,6 +2,8 @@ OWNERDOMAIN=cvlibre.com
 MANAGERDOMAIN=themoneytizer.com
 INVENTORYPARTNERDOMAIN=pubx.ai
 themoneytizer.com,127907,DIRECT
+improvedigital.com, 1602_127907, DIRECT
+improvedigital.com, 1033_127907, DIRECT
 smartadserver.com, 1097, RESELLER
 pubmatic.com, 156439, RESELLER, 5d62403b186f2ace
 pubmatic.com, 154037, RESELLER, 5d62403b186f2ace
