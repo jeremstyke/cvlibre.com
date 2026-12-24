@@ -6,13 +6,11 @@ sys.path.insert(0, os.path.dirname(__file__))
 from alt import ALT, ANGLO, anglo_path
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 MARK = "<!-- Pas de pub AdSense sur cette page (outil de travail) : tools/i18n/ads_pages.py -->"
-TAG = ('<script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1</script><script async src="https://pagead2.googlesyndication.com/'
+TAG = ('<script async src="https://pagead2.googlesyndication.com/'
        'pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>')
 SLOT = "6295471606"
-AD = ('<div class="ad-in"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8638687738606649" data-ad-slot="' + SLOT + '" '
-      'data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>\n    ')
-TOP = ('  <div class="ad-in ad-top"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8638687738606649" data-ad-slot="' + SLOT + '" '
-       'data-ad-format="horizontal" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>\n')
+AD = ('\n    ')
+TOP = ('\n')
 pages = set()
 for r in ALT:
     if r[0] in ("/lettre-de-demission/", "/relance-apres-entretien/", "/mail-de-candidature/"):

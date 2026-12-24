@@ -287,7 +287,7 @@ def fr_parts():
         return f'''<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script><script src="/assets/consent.js?v={v["consent"]}" defer></script>
+<meta charset="utf-8"><script src="/assets/consent.js?v={v["consent"]}" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t}</title>
 <meta name="description" content="{d}">

@@ -55,7 +55,7 @@ for a in EXAMPLES:
     body = re.sub(r"<h2>(.*?)</h2>", h2, body)
     words = len(re.sub("<[^>]+>", " ", body).split())
     toc = "<ol>" + "".join('<li><a href="#%s">%s</a></li>' % h for h in hs) + "</ol>"
-    ad = '<div class="ad-in ad-ban"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8638687738606649" data-ad-slot="6295471606" data-ad-format="horizontal" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>'
+    ad = ''
     parts = body.split("</p>", 2)
     if len(parts) == 3: body = parts[0] + "</p>" + parts[1] + "</p>\n" + ad + parts[2]
     others = [b for b in EXAMPLES if b["slug"] != a["slug"]][:4]
@@ -126,7 +126,6 @@ idx = head("/en/resume-tips/", "Resume Tips and Guides | CVLibre", "Free resume 
     </div>
     <div class="hero-art-wrap">%s</div>
   </div></section>
-  <div class="ad-in ad-ban wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8638687738606649" data-ad-slot="6295471606" data-ad-format="horizontal" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
   <section class="wrap" aria-labelledby="all-h">
     <div class="list-head"><h2 id="all-h" class="sec-h">All guides</h2></div>
     <div class="b-grid">%s</div>

@@ -117,7 +117,7 @@ def head(path, title, desc, fr):
     return f'''<!doctype html>
 <html lang="en-US">
 <head>
-<meta charset="utf-8"><script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script><script src="/assets/en/consent.js?v={V}" defer></script>
+<meta charset="utf-8"><script src="/assets/en/consent.js?v={V}" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
