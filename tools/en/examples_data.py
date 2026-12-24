@@ -870,3 +870,74 @@ EXAMPLES.append({
 <p><strong>Is certification required?</strong><br>No. The BLS says certification is optional.</p>
 <p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
 })
+
+EXAMPLES.append({
+ "slug": "project-manager", "job": "Project Manager", "title": "Project Manager Resume Example (with Results That Get Interviews)",
+ "desc": "A free project manager resume example you can edit, with summary examples, results-driven bullet points, skills, certifications and tips for your first PM role.",
+ "sample": {"name": "Danielle Ortiz", "title": "Project Manager", "email": "danielle.ortiz@example.com", "phone": "(555) 018-4426", "city": "Denver, CO", "link": "",
+  "summary": "Project manager with 6 years of experience leading software and operations projects for mid-size companies. Builds clear plans, keeps teams and stakeholders aligned, and delivers on schedule and within budget.",
+  "exp": [
+   {"role": "Project Manager", "company": "Summit Ridge Logistics", "city": "Denver, CO", "from": "Mar 2022", "to": "Present",
+    "desc": "- Lead 4 to 6 concurrent projects, from internal tools to warehouse system upgrades\n- Build project plans covering scope, budget, schedule and staffing with each sponsor\n- Run weekly status meetings and share clear reports with leadership\n- Delivered a new order tracking system two weeks ahead of schedule and under budget\n- Select and manage vendors, review statements of work and track invoices"},
+   {"role": "Project Coordinator", "company": "Brightway Health Partners", "city": "Aurora, CO", "from": "Jul 2019", "to": "Feb 2022",
+    "desc": "- Maintained schedules, risk logs and meeting notes for a team of 12\n- Tracked milestones and deliverables and flagged delays to the project manager\n- Coordinated testing and training for a new scheduling system across 5 clinics"}],
+  "edu": [
+   {"degree": "Bachelor of Science in Business Administration", "school": "Boulder, CO", "from": "2015", "to": "2019", "desc": ""}],
+  "skills": "Project planning, Scope and budget management, Scheduling, Risk management, Stakeholder communication, Vendor management, Agile and Scrum, Status reporting, Jira, Microsoft Project",
+  "langs": [], "hobbies": ""},
+ "body": """<p>Companies in almost every industry hire project managers to turn goals into finished work: a new software release, an office move, a product launch, a system upgrade. A strong project manager resume shows that you can plan, lead a team and deliver. Hiring managers want to see the projects you ran, how big they were and what came out of them.</p>
+<h2>What employers look for in a project manager</h2>
+<ul><li><strong>Planning.</strong> According to the Bureau of Labor Statistics (BLS), project management specialists develop project plans that cover objectives, funding, schedules and staff.</li>
+<li><strong>Budget and schedule control.</strong> The BLS lists monitoring costs to stay within budget and tracking milestones and deliverables.</li>
+<li><strong>Leadership.</strong> Once a project is underway, project managers direct the team in carrying out the work, assign duties and resolve problems.</li>
+<li><strong>Communication with clients and stakeholders.</strong> The BLS mentions setting requirements and objectives with clients, approving changes and producing project documents.</li>
+<li><strong>Vendor management.</strong> Selecting vendors or consultants is part of the job on many projects.</li>
+<li><strong>The qualities behind it.</strong> The BLS names analytical, communication, critical-thinking, interpersonal, organizational, problem-solving and time-management skills.</li></ul>
+<h2>Project manager resume summary examples</h2>
+<p>Your summary is two or three lines at the top. Say what kind of projects you manage, in which industry, and one result you are proud of.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Results-oriented project manager with excellent leadership skills looking for an exciting opportunity.</p><p><span class="tag good">Better</span> Project manager with 6 years of experience leading software and operations projects. Builds clear plans, keeps stakeholders aligned and delivered a new order tracking system ahead of schedule and under budget.</p></div>
+<p>If you are moving into project management from another role: "Operations coordinator with 4 years of experience running schedules, vendors and budgets for a regional distribution center. Ready to lead projects end to end as a project manager."</p>
+<h2>Duties and results: how to write your experience</h2>
+<p>List each job with the employer, city and dates, then 3 to 5 bullet points that start with an action verb. For a project manager, scope matters: the type of project, team size, budget range, number of projects at once and the outcome. Only use numbers you can explain in an interview.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Responsible for managing projects and teams.</p><p><span class="tag good">Better</span> Led 4 to 6 concurrent projects with teams of up to 10 people and delivered a warehouse system upgrade on schedule and within budget.</p></div>
+<p>If you cannot share exact budgets, describe the scope in another way: the number of users affected, the sites involved, the departments you worked with or the length of the project.</p>
+<h2>Skills to put on a project manager resume</h2>
+<ul><li>Project planning and scoping</li>
+<li>Budget tracking and cost control</li>
+<li>Scheduling and milestone tracking</li>
+<li>Risk and issue management</li>
+<li>Stakeholder communication and status reporting</li>
+<li>Vendor selection and contract follow-up</li>
+<li>Agile, Scrum or waterfall methods</li>
+<li>Project tools such as Jira, Asana or Microsoft Project</li>
+<li>Change management and team training</li></ul>
+<p>Pick the skills that match the job posting and show them in your bullet points. A line about a project you rescued after a vendor delay says more than "problem solver."</p>
+<h2>Education and certifications</h2>
+<p>According to the BLS, project management specialists typically need a bachelor's degree, often in business, project management or a related field. Some employers prefer a degree tied to their industry, such as computer and information technology or engineering.</p>
+<p>The BLS adds that certification is not always required but may be beneficial. If you hold a credential, such as the Project Management Professional (PMP) from the Project Management Institute, a Scrum certification or an industry certificate, list it in its own section with the issuing organization and year.</p>
+<h2>If you are just starting out</h2>
+<p>Many project managers start as project coordinators, analysts or team leads. Lead with experience where you organized work for others: scheduling, tracking tasks, coordinating vendors, running meetings or launching a new process. School projects, volunteer events and side projects count if you planned them from start to finish.</p>
+<h2>More project manager resume bullet points</h2>
+<ul><li>Defined scope, budget and timeline with the project sponsor before kickoff</li>
+<li>Kept a risk log and solved schedule conflicts before they delayed delivery</li>
+<li>Coordinated testing and user training for a new system across five sites</li>
+<li>Reviewed vendor statements of work and tracked invoices against the budget</li>
+<li>Ran weekly status meetings and shared one-page reports with leadership</li>
+<li>Closed out projects with lessons learned and handover documents</li></ul>
+<h2>How to format your project manager resume</h2>
+<p>Keep it to one page if you have less than about 10 years of experience, two pages at most. Use clear headings: summary, experience, skills, certifications, education. Put your most recent role first and your strongest project near the top. Keep the layout simple so applicant tracking systems can read it, and save it as a PDF unless the posting asks for Word.</p>
+<h2>Cover letter opening for a project manager</h2>
+<div class="ex letter"><p>Dear Hiring Manager,</p><p>Over the last six years, I have led software and operations projects from the first planning meeting to the final handover, keeping teams, vendors and leadership on the same page. I would love to bring that same structure and calm to your projects.</p></div>
+<p>Write your own with the <a href="/en/cover-letter/">free cover letter builder</a>.</p>
+<h2>Mistakes to avoid</h2>
+<ul><li>Listing duties with no results or scope.</li>
+<li>Using vague phrases like "managed various projects."</li>
+<li>Hiding your best project at the bottom of the page.</li>
+<li>Sharing confidential budgets or client names.</li>
+<li>Typos: a project manager's resume should be well organized.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Do I need a degree to be a project manager?</strong><br>The BLS says project management specialists typically need a bachelor's degree, often in business, project management or a related field.</p>
+<p><strong>Is PMP certification required?</strong><br>No. The BLS says certification is not always required but may be beneficial.</p>
+<p><strong>What numbers should I put on my resume?</strong><br>Number of projects, team size, budget range, deadlines met and the results of your projects, if you can back them up.</p>
+<p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
+})

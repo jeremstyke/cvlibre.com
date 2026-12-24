@@ -26,7 +26,7 @@
 - [x] accountant (22 déc 2026)
 - [x] bookkeeper (23 déc 2026)
 - [x] sales-representative (23 déc 2026)
-- [ ] project-manager
+- [x] project-manager (2026-12-24)
 - [ ] software-engineer
 - [ ] dental-assistant
 - [ ] pharmacy-technician
