@@ -941,3 +941,71 @@ EXAMPLES.append({
 <p><strong>What numbers should I put on my resume?</strong><br>Number of projects, team size, budget range, deadlines met and the results of your projects, if you can back them up.</p>
 <p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads.</p>"""
 })
+
+EXAMPLES.append({
+ "slug": "software-engineer", "job": "Software Engineer", "title": "Software Engineer Resume Example (with Projects and Skills)",
+ "desc": "A free software engineer resume example you can edit, with summary examples, impact-focused bullet points, technical skills, projects and entry-level tips.",
+ "sample": {"name": "Kevin Nguyen", "title": "Software Engineer", "email": "kevin.nguyen@example.com", "phone": "(555) 014-7720", "city": "Austin, TX", "link": "github.com/kevin-nguyen-dev",
+  "summary": "Software engineer with 4 years of experience building web applications and APIs in Python and TypeScript. Writes clean, tested code, works closely with product and design, and cares about fast, reliable software.",
+  "exp": [
+   {"role": "Software Engineer", "company": "Lonestar Freight Systems", "city": "Austin, TX", "from": "Jun 2022", "to": "Present",
+    "desc": "- Build and maintain REST APIs in Python for the shipment tracking platform\n- Develop React and TypeScript features used by dispatchers every day\n- Cut page load time of the main dashboard by rewriting slow database queries\n- Write unit and integration tests and review pull requests for a team of 6\n- Set up automated deployments with a CI/CD pipeline"},
+   {"role": "Junior Software Developer", "company": "Bluebonnet Health Apps", "city": "Round Rock, TX", "from": "Aug 2021", "to": "May 2022",
+    "desc": "- Fixed bugs and added small features to a patient scheduling web app\n- Wrote documentation for internal APIs\n- Took part in daily stand-ups and sprint planning"}],
+  "edu": [
+   {"degree": "Bachelor of Science in Computer Science", "school": "Austin, TX", "from": "2017", "to": "2021", "desc": ""}],
+  "skills": "Python, TypeScript, JavaScript, React, Node.js, SQL, PostgreSQL, REST APIs, Git, Docker, CI/CD, Unit testing, AWS",
+  "langs": [], "hobbies": ""},
+ "body": """<p>Software engineers design and build the applications and systems people use every day, from mobile apps to the services that run behind them. Hiring managers read many software engineer resumes, so yours has to show quickly what you build, which technologies you use and what difference your work made.</p>
+<h2>What employers look for in a software engineer</h2>
+<ul><li><strong>Building software that meets users' needs.</strong> The Bureau of Labor Statistics (BLS) says software developers analyze users' needs and then design and develop software to meet those needs.</li>
+<li><strong>Design skills.</strong> According to the BLS, developers design each piece of an application or system and plan how the pieces will work together.</li>
+<li><strong>Strong programming.</strong> The BLS notes that developers must have a strong background in computer programming, and many write code themselves.</li>
+<li><strong>Maintenance and upgrades.</strong> After a program is released, a developer may perform upgrades and maintenance.</li>
+<li><strong>Teamwork.</strong> Developers often work on teams with other developers, quality assurance analysts and testers, and some oversee a team.</li></ul>
+<h2>Software engineer resume summary examples</h2>
+<p>Keep your summary to two or three lines: your years of experience, your main languages or stack, the type of products you build, and one strength.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Passionate software engineer looking for a challenging role in a dynamic company.</p><p><span class="tag good">Better</span> Software engineer with 4 years of experience building web applications and APIs in Python and TypeScript. Writes clean, tested code and works closely with product and design.</p></div>
+<p>For a career changer: "Former data analyst who moved into software engineering through two years of building internal tools in Python. Now looking for a full-time backend engineering role."</p>
+<h2>How to write your experience bullet points</h2>
+<p>List each job with the company, city and dates, then 3 to 5 bullet points. Start with an action verb, name the technology, and show the result: faster, more reliable, used by more people, less manual work. Only use numbers you can explain in an interview.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Worked on the backend of the company website.</p><p><span class="tag good">Better</span> Built REST APIs in Python for the shipment tracking platform and cut dashboard load time by rewriting slow database queries.</p></div>
+<h2>Technical skills to put on your resume</h2>
+<p>Group your skills so they are easy to scan, and list only what you could use in a technical interview.</p>
+<ul><li><strong>Languages:</strong> Python, JavaScript, TypeScript, Java, C#, Go</li>
+<li><strong>Frontend:</strong> React, Vue, HTML, CSS</li>
+<li><strong>Backend:</strong> Node.js, Django, Spring, REST and GraphQL APIs</li>
+<li><strong>Data:</strong> SQL, PostgreSQL, MongoDB</li>
+<li><strong>Tools and practices:</strong> Git, Docker, CI/CD, unit testing, code review, Agile</li>
+<li><strong>Cloud:</strong> AWS, Azure or Google Cloud</li></ul>
+<p>Match the job posting: if the role asks for Go and Kubernetes and you know them, make sure they appear in your skills and in at least one bullet point.</p>
+<h2>Projects: your best proof</h2>
+<p>A projects section shows what you can build, especially early in your career. For each project, give its name, one line on what it does, the stack, and a link to the code or the live app if you can share it. A small app that people actually use says more than a long list of tutorials.</p>
+<h2>Education and certifications</h2>
+<p>The BLS says software developers typically need a bachelor's degree in computer and information technology or a related field, and some employers prefer a master's degree. Students may gain experience through an internship, such as at a software company, while in college.</p>
+<p>List your degree with the school, city and graduation year. Add relevant certifications, such as a cloud certification, in their own section with the issuing organization and year. Bootcamps and online courses can go in education too, especially if you are changing careers.</p>
+<h2>If you are an entry-level or junior engineer</h2>
+<p>Put education and projects higher on the page. Include internships, freelance work, open source contributions, hackathons and teaching assistant roles. Show that you can work with a team: code reviews, pull requests and tickets you closed all count.</p>
+<h2>More software engineer resume bullet points</h2>
+<ul><li>Developed new React features based on user feedback and product requirements</li>
+<li>Wrote unit and integration tests that caught bugs before release</li>
+<li>Reviewed pull requests and helped onboard two new engineers</li>
+<li>Moved a legacy service to Docker containers and automated its deployment</li>
+<li>Documented internal APIs so other teams could use them without help</li>
+<li>Worked with designers and product managers in two-week sprints</li></ul>
+<h2>How to format your software engineer resume</h2>
+<p>One page is ideal with under about 10 years of experience. Use a clean layout with clear headings, no skill bars or charts, and save it as a PDF unless the posting asks for Word. Add your GitHub or portfolio link next to your contact details if it shows work you are proud of.</p>
+<h2>Cover letter opening for a software engineer</h2>
+<div class="ex letter"><p>Dear Hiring Manager,</p><p>For the past four years, I have built web applications and APIs that dispatchers and drivers rely on every day. I would love to bring the same focus on clean, reliable code to your engineering team.</p></div>
+<p>Write your own with the <a href="/en/cover-letter/">free cover letter builder</a>.</p>
+<h2>Mistakes to avoid</h2>
+<ul><li>Listing every technology you have ever touched.</li>
+<li>Bullet points with no result or no technology named.</li>
+<li>Links to empty or unfinished repositories.</li>
+<li>Sharing confidential code, clients or internal numbers.</li>
+<li>Typos and inconsistent formatting.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Do I need a degree to be a software engineer?</strong><br>The BLS says software developers typically need a bachelor's degree in computer and information technology or a related field. Some people enter the field with projects and other training, but a degree is the most common path.</p>
+<p><strong>Should I put my GitHub on my resume?</strong><br>Yes, if it shows clean, finished work. Pin your best projects first.</p>
+<p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads. See also the <a href="/en/resume-examples/project-manager/">project manager resume example</a>.</p>"""
+})

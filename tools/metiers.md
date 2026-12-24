@@ -41,8 +41,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-educateur-specialise (23 déc 2026)
 - [x] cv-infirmiere-liberale (slug cv-infirmier-liberal) (2026-12-24)
 - [x] cv-pharmacien (2026-12-24)
-- [ ] cv-preparateur-en-pharmacie
-- [ ] cv-kinesitherapeute
+- [x] cv-preparateur-en-pharmacie (2026-12-24)
+- [x] cv-kinesitherapeute (2026-12-24)
 - [ ] cv-ambulancier
 - [ ] cv-aide-a-domicile
 - [ ] cv-agent-de-service-hospitalier
