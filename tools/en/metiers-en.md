@@ -28,7 +28,7 @@
 - [x] sales-representative (23 déc 2026)
 - [x] project-manager (2026-12-24)
 - [x] software-engineer (2026-12-24)
-- [ ] dental-assistant
+- [x] dental-assistant (2026-12-25)
 - [ ] pharmacy-technician
 - [ ] teacher-assistant
 - [ ] host-hostess

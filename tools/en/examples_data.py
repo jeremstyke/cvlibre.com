@@ -1009,3 +1009,69 @@ EXAMPLES.append({
 <p><strong>Should I put my GitHub on my resume?</strong><br>Yes, if it shows clean, finished work. Pin your best projects first.</p>
 <p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads. See also the <a href="/en/resume-examples/project-manager/">project manager resume example</a>.</p>"""
 })
+
+EXAMPLES.append({
+ "slug": "dental-assistant", "job": "Dental Assistant", "title": "Dental Assistant Resume Example (with Skills and Certifications)",
+ "desc": "A free dental assistant resume example you can edit, with summary examples, chairside and front desk bullet points, skills, certifications and entry-level tips.",
+ "sample": {"name": "Maria Lopez", "title": "Dental Assistant", "email": "maria.lopez@example.com", "phone": "(555) 013-4482", "city": "Phoenix, AZ", "link": "",
+  "summary": "Dental assistant with 5 years of chairside experience in a busy family practice. Keeps patients calm, prepares rooms and instruments quickly, takes x-rays and helps the front desk with scheduling and billing.",
+  "exp": [
+   {"role": "Dental Assistant", "company": "Desert Smile Family Dentistry", "city": "Phoenix, AZ", "from": "Mar 2021", "to": "Present",
+    "desc": "- Assist two dentists chairside with fillings, crowns, extractions and cleanings\n- Prepare treatment rooms and sterilize instruments following infection control procedures\n- Take and process dental x-rays\n- Teach patients how to brush, floss and care for their teeth after treatment\n- Update patient records and schedule follow-up appointments"},
+   {"role": "Dental Office Assistant", "company": "Sunrise Pediatric Dental", "city": "Mesa, AZ", "from": "Jun 2019", "to": "Feb 2021",
+    "desc": "- Greeted patients and families and managed the appointment book\n- Helped parents with billing and insurance questions\n- Restocked supplies and helped clean and prepare treatment rooms"}],
+  "edu": [
+   {"degree": "Dental Assisting Certificate", "school": "Phoenix, AZ", "from": "2018", "to": "2019", "desc": ""}],
+  "skills": "Chairside assisting, Instrument sterilization, Infection control, Dental x-rays, Patient education, Dental charting, Appointment scheduling, Billing and insurance, Dental software, CPR",
+  "langs": ["English (native)", "Spanish (fluent)"], "hobbies": ""},
+ "body": """<p>Dental assistants keep a dental office running: they help the dentist during treatment, look after patients in the chair, prepare instruments and handle records and appointments. Dental offices read many resumes, so yours has to show quickly what you do chairside, which tasks you are trained for and how you take care of patients.</p>
+<h2>What employers look for in a dental assistant</h2>
+<ul><li><strong>Patient care.</strong> The Bureau of Labor Statistics (BLS) says dental assistants make patients comfortable in the chair and prepare them and the treatment area.</li>
+<li><strong>Chairside support.</strong> According to the BLS, assistants pass instruments to the dentist and use suction to keep the patient's mouth dry.</li>
+<li><strong>Infection control.</strong> Sterilizing instruments is part of the job, and the BLS notes that assistants wear gloves, masks and safety glasses.</li>
+<li><strong>X-rays and lab tasks.</strong> Under a dentist's direction, assistants may process x-rays and complete lab tasks, following x-ray safety procedures.</li>
+<li><strong>Office work.</strong> The BLS lists keeping treatment records, scheduling appointments and working with patients on billing.</li></ul>
+<p>The exact tasks you are allowed to do depend on your state, so read each job posting carefully and show the duties it asks for.</p>
+<h2>Dental assistant resume summary examples</h2>
+<p>Keep your summary to two or three lines: your years of experience, the type of practice, your main tasks and one strength with patients.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Hard-working dental assistant looking for a new opportunity.</p><p><span class="tag good">Better</span> Dental assistant with 5 years of chairside experience in a busy family practice. Keeps patients calm, prepares rooms and instruments quickly and takes x-rays.</p></div>
+<p>For a recent graduate: "Dental assisting graduate with clinical training in a general practice. Trained in chairside assisting, sterilization and x-rays, and comfortable with nervous patients and children."</p>
+<h2>How to write your experience bullet points</h2>
+<p>List each job with the practice name, city and dates, then 3 to 5 bullet points. Start with an action verb and name the procedure or task. If you worked in a specialty, such as pediatric dentistry or orthodontics, say so: it tells the reader what you already know.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Helped the dentist.</p><p><span class="tag good">Better</span> Assisted two dentists chairside with fillings, crowns and extractions, and prepared each room and instrument tray before the patient arrived.</p></div>
+<h2>Skills to put on your resume</h2>
+<ul><li><strong>Clinical:</strong> chairside assisting, suction, instrument preparation, impressions, dental x-rays</li>
+<li><strong>Infection control:</strong> sterilization, room turnover, protective equipment</li>
+<li><strong>Patient care:</strong> calming anxious patients, explaining care after treatment, oral hygiene instructions</li>
+<li><strong>Office:</strong> scheduling, treatment records, billing and insurance questions, dental software</li>
+<li><strong>Personal qualities:</strong> attention to detail, steady hands, listening, organization</li></ul>
+<p>The BLS highlights the same qualities: attention to detail, dexterity, interpersonal and listening skills, and organization. Show them with examples in your bullet points, not just as words in a list.</p>
+<h2>Education, training and certifications</h2>
+<p>According to the BLS, some states require dental assistants to graduate from an accredited program and pass an exam. These programs are mostly offered by community colleges, and many take about a year and lead to a certificate or diploma; two-year programs lead to an associate's degree. In states with no formal education requirement, assistants learn on the job from a dentist, a dental hygienist or an experienced assistant.</p>
+<p>The BLS adds that states usually do not license entry-level assistants, but some require a license or certification for tasks such as x-rays, infection control or expanded duties like coronal polishing. Certification usually requires an exam and current CPR certification. Check your state's board of dental examiners and list every certificate with its name, issuing organization and year.</p>
+<div class="ex"><p><strong>Dental Assisting Certificate</strong>, Phoenix, AZ (2019)<br><strong>Dental radiography certification</strong> (2019)<br><strong>CPR and BLS</strong> (current)</p></div>
+<h2>If you are an entry-level dental assistant</h2>
+<p>Put your training and clinical hours near the top of the page. Name the practice where you trained and the procedures you assisted with. Front desk jobs, customer service and caregiving experience all count: they show you can stay calm, organized and kind with people who may be nervous or in pain.</p>
+<h2>More dental assistant resume bullet points</h2>
+<ul><li>Prepared and cleaned treatment rooms between patients to keep the schedule on time</li>
+<li>Took impressions for crowns, night guards and whitening trays</li>
+<li>Explained care instructions to patients after extractions and fillings</li>
+<li>Kept supplies stocked and placed orders with dental suppliers</li>
+<li>Confirmed appointments and filled last-minute openings from the waiting list</li>
+<li>Helped Spanish-speaking patients understand their treatment plans</li></ul>
+<h2>How to format your dental assistant resume</h2>
+<p>One page is enough for most dental assistants. Use a clean layout with clear headings, put certifications in their own section so they are easy to find, and save your resume as a PDF unless the posting asks for Word. If you speak a second language, add it: many practices value it.</p>
+<h2>Cover letter opening for a dental assistant</h2>
+<div class="ex letter"><p>Dear Dr. Patel,</p><p>For the past five years, I have assisted dentists chairside in a busy family practice, where I learned how much a calm voice and a well-prepared room help a nervous patient. I would love to bring that care to your team.</p></div>
+<p>Write your own with the <a href="/en/cover-letter/">free cover letter builder</a>.</p>
+<h2>Mistakes to avoid</h2>
+<ul><li>Listing tasks your state does not allow you to do.</li>
+<li>Forgetting the year and issuer of your certifications.</li>
+<li>Vague bullet points with no procedure or task named.</li>
+<li>Sharing patient names or health details.</li>
+<li>Typos: in a job about precision, they stand out.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Do I need a certificate to be a dental assistant?</strong><br>It depends on your state. The BLS says some states require an accredited program and an exam, while others let assistants learn on the job.</p>
+<p><strong>Should I list x-ray certification?</strong><br>Yes. Some states require it for x-ray work, and it is one of the first things many offices check.</p>
+<p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads. See also the <a href="/en/resume-examples/software-engineer/">software engineer resume example</a>.</p>"""
+})

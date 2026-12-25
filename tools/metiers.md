@@ -43,8 +43,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-pharmacien (2026-12-24)
 - [x] cv-preparateur-en-pharmacie (2026-12-24)
 - [x] cv-kinesitherapeute (2026-12-24)
-- [ ] cv-ambulancier
-- [ ] cv-aide-a-domicile
+- [x] cv-ambulancier (2026-12-25)
+- [x] cv-aide-a-domicile (2026-12-25)
 - [ ] cv-agent-de-service-hospitalier
 - [ ] cv-commercial
 - [ ] cv-conseiller-clientele
