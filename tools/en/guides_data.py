@@ -406,3 +406,63 @@ GUIDES.append({
 <p><strong>How do I find my transferable skills?</strong><br>Compare your past tasks with the skills in job postings. The free mySkills myFuture tool on CareerOneStop, sponsored by the U.S. Department of Labor, also suggests careers that match your past jobs.</p>
 <p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads. Browse <a href="/en/resume-examples/">resume examples</a> for your new field.</p>"""
 })
+
+GUIDES.append({
+ "slug": "how-to-list-education-on-resume", "job": "Resume",
+ "title": "How to List Education on a Resume (With Examples)",
+ "desc": "How to list education on a resume: where to put it, what to include, degrees in progress, unfinished college, GED, certifications and GPA. Clear examples for every case.",
+ "body": """<p>The education section looks like the easiest part of a resume, but it raises a lot of questions. Should it go at the top or the bottom? Do you list your high school? What if you never finished your degree, or you are still in school? This guide answers each case with a simple rule and an example you can copy and adapt.</p>
+<h2>Where to put education on your resume</h2>
+<p>The right place depends on what is strongest about you right now.</p>
+<ul><li><strong>Put education first</strong> if you are a student, a recent graduate, or if your degree is the main requirement for the job, as it often is in nursing, teaching or engineering.</li>
+<li><strong>Put education after your experience</strong> once you have a few years of relevant work. At that point, employers care more about what you have done than where you studied.</li></ul>
+<p>When in doubt, ask yourself what a hiring manager should see in the first few seconds. Whatever answers "can this person do the job?" goes higher on the page.</p>
+<h2>What to include for each degree</h2>
+<p>Keep each entry short and in the same order every time:</p>
+<ul><li>The name of the degree, written out (for example, Bachelor of Science in Accounting)</li>
+<li>The school name</li>
+<li>The city and state, if useful</li>
+<li>Your graduation year, or the expected year if you are still in school</li></ul>
+<div class="ex"><p><strong>Bachelor of Science in Accounting</strong><br>Ohio State University, Columbus, OH<br>2022</p></div>
+<p>List degrees in reverse chronological order, with the most recent first. You do not need the month, and you do not need your start date.</p>
+<h2>Should you list your high school?</h2>
+<p>Only if it is your highest level of education. Once you have a college degree, a certificate or a trade credential, leave high school off: it takes space and adds nothing. If you earned a GED, list it the same way you would list a high school diploma.</p>
+<div class="ex"><p><strong>High School Diploma</strong><br>Lincoln High School, Denver, CO<br>2025</p></div>
+<h2>How to list a degree in progress</h2>
+<p>If you are still studying, show the degree with the word "Expected" and the year you plan to finish. This tells employers you are working toward the qualification and when you will be available full time.</p>
+<div class="ex"><p><strong>Associate of Applied Science in Nursing</strong> (Expected 2027)<br>Austin Community College, Austin, TX</p></div>
+<h2>How to list unfinished college</h2>
+<p>Many people start college and do not finish, and that is nothing to hide. List what you completed in a truthful way: the school, the field of study and the credits or years you completed. Never write a degree you did not earn. Employers can and do verify degrees, and a false claim can cost you the job even after you are hired.</p>
+<div class="ex"><p><strong>Coursework in Business Administration</strong>, 45 credits completed<br>Miami Dade College, Miami, FL, 2021 to 2023</p></div>
+<h2>Should you include your GPA?</h2>
+<p>Include your GPA only if it helps you and you are early in your career. A common rule is to list it when it is strong and you graduated recently. After a few years of work, most employers stop asking, and you can remove it. If a job posting asks for your GPA, always include it.</p>
+<h2>Honors, coursework and activities</h2>
+<p>For students and recent graduates with little work experience, a few extra lines under your degree can fill the gap:</p>
+<ul><li><strong>Honors:</strong> dean's list, cum laude, scholarships</li>
+<li><strong>Relevant coursework:</strong> three to five classes that match the job, for example "Financial Accounting, Tax Accounting, Excel for Business"</li>
+<li><strong>Projects:</strong> a capstone project, a group project or research with a concrete result</li>
+<li><strong>Activities:</strong> a club leadership role or a sports team, if it shows a skill the employer wants</li></ul>
+<p>Keep it to the items that support your application. Once you have solid experience, remove them and let your work speak.</p>
+<h2>Certifications and licenses</h2>
+<p>Professional certifications and licenses are often as important as a degree, especially in healthcare, skilled trades and IT. Put them in their own section, called "Certifications" or "Licenses and Certifications", so a recruiter can find them at a glance. For each one, include the name, the organization that issued it and the year, and add "current" or the expiration date if it must be renewed.</p>
+<div class="ex"><p><strong>Certified Pharmacy Technician (CPhT)</strong>, 2023<br><strong>OSHA 10-Hour Construction Safety</strong>, 2024</p></div>
+<p>If you are not sure which credentials matter in your field, the Occupational Outlook Handbook from the U.S. Bureau of Labor Statistics explains, for each job, the education, training, licenses and certifications that are typically required.</p>
+<h2>Online courses and training</h2>
+<p>Short online courses can show initiative, especially if you are changing careers or filling a skills gap. List the ones that are directly relevant, with the platform or school and the year. Do not list every course you ever took: two or three strong, relevant items are better than a long list.</p>
+<h2>Education examples by situation</h2>
+<p><strong>Experienced professional:</strong> one or two lines at the bottom of the page.</p>
+<div class="ex"><p>Bachelor of Arts in Communication, University of Georgia, 2015</p></div>
+<p><strong>Recent graduate:</strong> education at the top, with honors and relevant coursework.</p>
+<div class="ex"><p><strong>Bachelor of Science in Computer Science</strong>, 2026<br>University of Arizona, Tucson, AZ<br>Dean's List (four semesters)<br>Relevant coursework: Data Structures, Databases, Web Development</p></div>
+<p><strong>High school student:</strong> your school, expected graduation year, and any activities or awards. Our guide to a <a href="/en/resume-tips/first-job-resume-for-teens/">first job resume for teens</a> covers this case in detail.</p>
+<h2>Common mistakes to avoid</h2>
+<ul><li>Listing a degree you did not finish as if you had earned it.</li>
+<li>Using abbreviations a recruiter may not know. Write the degree out at least once.</li>
+<li>Keeping high school once you have a college degree.</li>
+<li>Adding a low GPA, or a GPA years after graduation.</li>
+<li>Putting a long list of courses that have nothing to do with the job.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Should education go before or after experience?</strong><br>Before if you are a student or recent graduate, or if the degree is required for the job. After once you have relevant work experience.</p>
+<p><strong>Do I need to include graduation dates?</strong><br>No. You can leave the year off if you prefer, especially for older degrees. Keep it for recent degrees and degrees in progress.</p>
+<p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads. You can also browse <a href="/en/resume-examples/">resume examples</a> by job and read our guide on <a href="/en/resume-tips/how-to-write-a-resume/">how to write a resume</a>.</p>"""
+})

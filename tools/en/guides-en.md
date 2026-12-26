@@ -17,7 +17,7 @@
 - [x] how-to-tailor-a-resume-to-a-job (21 déc 2026)
 - [x] first-job-resume-for-teens (22 déc 2026)
 - [x] career-change-resume (23 déc 2026)
-- [ ] how-to-list-education-on-resume
+- [x] how-to-list-education-on-resume (26 déc 2026)
 - [ ] hobbies-and-interests-on-resume
 - [ ] resume-objective-examples
 - [ ] cover-letter-with-no-experience
