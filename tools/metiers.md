@@ -45,8 +45,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-kinesitherapeute (2026-12-24)
 - [x] cv-ambulancier (2026-12-25)
 - [x] cv-aide-a-domicile (2026-12-25)
-- [ ] cv-agent-de-service-hospitalier
-- [ ] cv-commercial
+- [x] cv-agent-de-service-hospitalier (2026-12-26)
+- [x] cv-commercial (2026-12-26)
 - [ ] cv-conseiller-clientele
 - [ ] cv-teleconseiller
 - [ ] cv-charge-de-recrutement

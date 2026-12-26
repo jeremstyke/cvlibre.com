@@ -1075,3 +1075,69 @@ EXAMPLES.append({
 <p><strong>Should I list x-ray certification?</strong><br>Yes. Some states require it for x-ray work, and it is one of the first things many offices check.</p>
 <p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads. See also the <a href="/en/resume-examples/software-engineer/">software engineer resume example</a>.</p>"""
 })
+
+EXAMPLES.append({
+ "slug": "pharmacy-technician", "job": "Pharmacy Technician", "title": "Pharmacy Technician Resume Example (with Skills and Certification)",
+ "desc": "A free pharmacy technician resume example you can edit, with summary examples, retail and hospital bullet points, skills, certification and entry-level tips.",
+ "sample": {"name": "Daniel Brooks", "title": "Certified Pharmacy Technician", "email": "daniel.brooks@example.com", "phone": "(555) 018-2271", "city": "Columbus, OH", "link": "",
+  "summary": "Certified pharmacy technician with 4 years of experience in a high-volume retail pharmacy. Accurate with prescriptions and insurance claims, calm with busy customers, and comfortable with inventory and pharmacy software.",
+  "exp": [
+   {"role": "Pharmacy Technician", "company": "Riverside Community Pharmacy", "city": "Columbus, OH", "from": "Feb 2022", "to": "Present",
+    "desc": "- Enter prescriptions and patient information into the pharmacy system\n- Count, measure, package and label medications for pharmacist review\n- Process insurance claims and resolve rejected claims with insurers\n- Manage inventory, receive orders and report shortages to the pharmacist\n- Answer phone calls and direct clinical questions to the pharmacist"},
+   {"role": "Pharmacy Clerk", "company": "Main Street Drug Store", "city": "Dublin, OH", "from": "Jun 2020", "to": "Jan 2022",
+    "desc": "- Checked out customers at the pharmacy counter\n- Helped restock shelves and organize the stockroom\n- Trained on pharmacy software before moving to a technician role"}],
+  "edu": [
+   {"degree": "Pharmacy Technician Certificate Program", "school": "Columbus, OH", "from": "2021", "to": "2022", "desc": ""}],
+  "skills": "Prescription data entry, Medication counting and labeling, Insurance claims, Inventory management, Pharmacy software, Customer service, Attention to detail, Pharmacy math, HIPAA privacy",
+  "langs": ["English (native)"], "hobbies": ""},
+ "body": """<p>Pharmacy technicians help pharmacists get the right medication to the right patient. They take in prescriptions, prepare and label medications, handle insurance, manage stock and talk with customers all day. Pharmacies hire many technicians, so your resume has to show quickly that you are accurate, fast and good with people.</p>
+<h2>What employers look for in a pharmacy technician</h2>
+<ul><li><strong>Prescription work.</strong> The Bureau of Labor Statistics (BLS) says technicians get prescription information from patients or health professionals, measure medication amounts, and package and label prescriptions.</li>
+<li><strong>Insurance and data.</strong> According to the BLS, they take payment, process insurance claims and enter patient data.</li>
+<li><strong>Inventory.</strong> Technicians keep stock organized and tell pharmacists about shortages.</li>
+<li><strong>Customer service.</strong> They answer phones and connect customers with the pharmacist when a question needs one.</li>
+<li><strong>Working under supervision.</strong> The BLS notes that technicians work under a pharmacist's supervision, and that depending on the state they may compound some medications, get refill authorizations or give vaccines. In hospitals, they may prepare IV medications.</li></ul>
+<p>Because duties depend on the state and the employer, read each job posting and highlight the tasks it asks for.</p>
+<h2>Pharmacy technician resume summary examples</h2>
+<p>Keep your summary to two or three lines: your years of experience, retail or hospital, your certification if you have one, and one strength.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Hard-working person looking for a pharmacy job.</p><p><span class="tag good">Better</span> Certified pharmacy technician with 4 years in a high-volume retail pharmacy. Accurate with prescriptions and insurance claims, calm with busy customers.</p></div>
+<p>For a hospital role: "Pharmacy technician with 3 years in a hospital pharmacy, trained in sterile preparation of IV medications under pharmacist supervision, and comfortable with automated dispensing cabinets."</p>
+<h2>How to write your experience bullet points</h2>
+<p>List each job with the pharmacy name, city and dates, then 3 to 5 bullet points that start with an action verb. If you worked in a busy store, a mail-order pharmacy or a hospital, say so: it tells the reader what pace and tasks you already know.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Helped with prescriptions.</p><p><span class="tag good">Better</span> Entered prescriptions, counted and labeled medications for pharmacist review, and resolved rejected insurance claims during peak hours.</p></div>
+<h2>Skills to put on your resume</h2>
+<ul><li><strong>Pharmacy tasks:</strong> prescription entry, counting and measuring, labeling, compounding where allowed</li>
+<li><strong>Insurance:</strong> claims processing, prior authorization follow-up, rejected claims</li>
+<li><strong>Inventory:</strong> ordering, receiving, expiration checks, shortage reports</li>
+<li><strong>Tools:</strong> pharmacy management software, automated dispensing systems, point-of-sale systems</li>
+<li><strong>Personal qualities:</strong> attention to detail, math skills, clear communication, organization</li></ul>
+<p>The BLS lists the same important qualities: communication and listening, customer service, attention to detail, math skills for dosages and organization. Prove them with your bullet points instead of only listing them.</p>
+<h2>Education, training, licensing and certification</h2>
+<p>According to the BLS, a high school diploma or equivalent is usually required. Many technicians learn on the job, while others complete a pharmacy technology program, often a certificate that takes a year or less, and sometimes an associate's degree.</p>
+<p>The BLS also notes that most states regulate pharmacy technicians, with requirements that may include a training program, an exam, fees, continuing education and a background check. Some states and employers require certification, and even where it is not required, it can help you get hired. Check your state board of pharmacy, then list your certification and state registration or license clearly.</p>
+<div class="ex"><p><strong>Certified Pharmacy Technician (CPhT)</strong> (2022)<br><strong>State pharmacy technician license</strong>, Ohio (current)<br><strong>Pharmacy Technician Certificate Program</strong>, Columbus, OH (2022)</p></div>
+<h2>If you are an entry-level pharmacy technician</h2>
+<p>Put your training program and any externship near the top of the page, with the pharmacy where you trained and the tasks you practiced. Cashier, customer service and retail jobs count too: they show you can handle a line of customers, take payments accurately and stay polite under pressure. If you are preparing for a certification exam, say so in your summary.</p>
+<h2>More pharmacy technician resume bullet points</h2>
+<ul><li>Prepared prescriptions for pharmacist verification with a focus on accuracy</li>
+<li>Called prescriber offices to request refill authorizations</li>
+<li>Checked stock for expired medications and returned them according to procedure</li>
+<li>Protected patient privacy when handling records and phone calls</li>
+<li>Trained new clerks on the pharmacy software and counter procedures</li>
+<li>Helped set up an automated refill reminder process for regular patients</li></ul>
+<h2>How to format your pharmacy technician resume</h2>
+<p>One page is enough for most pharmacy technicians. Use a clean layout, keep certifications and licenses in their own section so they are easy to find, and save your resume as a PDF unless the posting asks for Word. Many pharmacies use applicant tracking systems, so reuse the exact words from the job posting where they truly match your experience.</p>
+<h2>Cover letter opening for a pharmacy technician</h2>
+<div class="ex letter"><p>Dear Hiring Manager,</p><p>For the past four years, I have worked as a pharmacy technician in a busy community pharmacy, where accuracy and patience matter on every prescription. I would like to bring that care to your pharmacy team.</p></div>
+<p>Write your own with the <a href="/en/cover-letter/">free cover letter builder</a>.</p>
+<h2>Mistakes to avoid</h2>
+<ul><li>Leaving out your certification or state license.</li>
+<li>Listing tasks your state does not allow technicians to do.</li>
+<li>Vague bullet points with no task named.</li>
+<li>Sharing patient names or details.</li>
+<li>Typos: in a job about accuracy, they stand out.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Do I need certification to be a pharmacy technician?</strong><br>It depends on your state and employer. The BLS says some require it, and certification can help you get hired even when it is not required.</p>
+<p><strong>Should I list my state license?</strong><br>Yes. Most states regulate pharmacy technicians, so employers check it first.</p>
+<p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads. See also the <a href="/en/resume-examples/dental-assistant/">dental assistant resume example</a>.</p>"""
+})
