@@ -30,7 +30,7 @@
 - [x] software-engineer (2026-12-24)
 - [x] dental-assistant (2026-12-25)
 - [x] pharmacy-technician (2026-12-26)
-- [ ] teacher-assistant
+- [x] teacher-assistant (28 déc 2026)
 - [ ] host-hostess
 - [ ] bartender
 - [ ] housekeeper

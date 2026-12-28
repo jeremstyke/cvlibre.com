@@ -47,8 +47,8 @@ Pas de salaire ni de chiffre sans source officielle vérifiée le jour même. Aj
 - [x] cv-aide-a-domicile (2026-12-25)
 - [x] cv-agent-de-service-hospitalier (2026-12-26)
 - [x] cv-commercial (2026-12-26)
-- [ ] cv-conseiller-clientele
-- [ ] cv-teleconseiller
+- [x] cv-conseiller-clientele (28 déc 2026)
+- [x] cv-teleconseiller (28 déc 2026)
 - [ ] cv-charge-de-recrutement
 - [ ] cv-assistant-rh
 - [ ] cv-developpeur-web

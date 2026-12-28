@@ -1141,3 +1141,77 @@ EXAMPLES.append({
 <p><strong>Should I list my state license?</strong><br>Yes. Most states regulate pharmacy technicians, so employers check it first.</p>
 <p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads. See also the <a href="/en/resume-examples/dental-assistant/">dental assistant resume example</a>.</p>"""
 })
+
+EXAMPLES.append({
+    "slug": "teacher-assistant",
+    "job": "Teacher Assistant",
+    "title": "Teacher Assistant Resume Example (with Skills and Summary)",
+    "desc": "A free teacher assistant resume example you can edit, with summary examples, classroom bullet points, skills, education requirements and tips for beginners.",
+    "sample": {
+        "name": "Maria Lopez", "title": "Teacher Assistant", "email": "maria.lopez@example.com", "phone": "(555) 014-3382",
+        "city": "San Antonio, TX", "link": "",
+        "summary": "Teacher assistant with 3 years of experience in elementary classrooms. Supports small-group reading and math, helps students with special needs follow the lesson, and keeps the classroom calm and organized. Bilingual in English and Spanish.",
+        "exp": [
+            {"role": "Teacher Assistant (Grades 1 to 2)", "company": "Oak Hill Elementary School", "city": "San Antonio, TX", "from": "Aug 2023", "to": "Present",
+             "desc": "- Review reading and math lessons with small groups of 4 to 6 students\n- Work one-on-one with students who need extra support, following the teacher's plan\n- Prepare materials, set up learning centers and display student work\n- Take attendance, record grades and help the teacher track student progress\n- Supervise students at lunch, recess, arrival and dismissal\n- Translate simple messages for Spanish-speaking parents when asked by the teacher"},
+            {"role": "Classroom Aide", "company": "Little Steps Learning Center", "city": "San Antonio, TX", "from": "Jun 2021", "to": "Jul 2023",
+             "desc": "- Helped the lead teacher run daily activities for children ages 3 to 5\n- Supported routines for meals, naps and cleanup\n- Shared daily notes with parents at pickup"}
+        ],
+        "edu": [{"degree": "Associate of Arts, Early Childhood Education", "school": "Community College, San Antonio, TX", "from": "2019", "to": "2021", "desc": ""}],
+        "skills": "Small-group instruction, One-on-one support, Classroom management, Behavior support, Lesson preparation, Recordkeeping, Student supervision, Parent communication, Google Classroom",
+        "langs": ["English (native)", "Spanish (fluent)"], "hobbies": ""
+    },
+    "body": """<p>Teacher assistants, also called teacher aides, instructional aides or paraprofessionals, help teachers give students more attention. They review lessons with small groups, support students who need extra help, prepare materials and keep the classroom running. Schools want to see quickly that you are patient, reliable and good with children.</p>
+<h2>What employers look for in a teacher assistant</h2>
+<ul><li><strong>Lesson support.</strong> The Bureau of Labor Statistics (BLS) says teacher assistants reinforce lessons by reviewing material with students one-on-one or in small groups.</li>
+<li><strong>Behavior and classroom rules.</strong> According to the BLS, they follow school and class rules to teach students proper behavior.</li>
+<li><strong>Recordkeeping.</strong> The BLS also lists help with records such as taking attendance and calculating grades.</li>
+<li><strong>Supervision.</strong> Many assistants watch students at lunch, recess, arrival, dismissal and on field trips.</li>
+<li><strong>Teamwork.</strong> You work under the teacher's direction, so schools look for people who follow a plan and communicate well.</li></ul>
+<p>Duties change a lot between a preschool, an elementary classroom and a special education program, so read each job posting and put its tasks first.</p>
+<h2>Teacher assistant resume summary examples</h2>
+<p>Keep your summary to two or three lines: your experience, the age group or grade you know, and one strength the school needs.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> I love kids and I am looking for a job in a school.</p><p><span class="tag good">Better</span> Teacher assistant with 3 years of experience in grades 1 and 2. Leads small-group reading practice, supports students with special needs and keeps the classroom calm. Bilingual in English and Spanish.</p></div>
+<p>If you are new: "Patient and organized college student with 2 years of experience as a summer camp counselor. Comfortable working with groups of children and following a teacher's lesson plan. Looking for a first teacher assistant role in an elementary school."</p>
+<h2>Teacher assistant duties with results</h2>
+<p>Start each bullet with an action verb and add a detail that shows how you helped: the group size, the subject, or what changed for the students.</p>
+<div class="ex ba"><p><span class="tag bad">Weak</span> Helped the teacher.</p><p><span class="tag good">Better</span> Reviewed reading lessons with groups of 4 to 6 first graders three times a week, following the teacher's plan.</p></div>
+<ul><li>Worked one-on-one with students who needed extra support in math</li>
+<li>Prepared materials and set up learning centers before class</li>
+<li>Took attendance and entered grades in the school system</li>
+<li>Supervised students at recess, lunch and dismissal</li>
+<li>Helped students with special needs follow classroom routines</li></ul>
+<p>Only add numbers you can explain in an interview, like the number of students in your groups or the grades you worked with.</p>
+<h2>Skills for a teacher assistant resume</h2>
+<ul><li><strong>Classroom skills:</strong> small-group instruction, one-on-one support, classroom management, behavior support.</li>
+<li><strong>Organization:</strong> lesson preparation, recordkeeping, attendance, grading help.</li>
+<li><strong>People skills:</strong> patience, clear communication with students, teachers and parents.</li>
+<li><strong>Tools:</strong> learning platforms and office software used by your school, such as Google Classroom.</li>
+<li><strong>Languages:</strong> a second language is a real plus in many schools.</li></ul>
+<h2>Education and requirements</h2>
+<p>The BLS says teacher assistants typically need at least 2 years of college coursework to enter the occupation. In schools that receive federal Title I funds, paraprofessionals who help with instruction generally need two years of college, an associate degree, or to pass a state or local assessment. Requirements also vary by state and school district, and some states require a certification, so check the posting and your state education agency.</p>
+<p>List your degree or college credits, any paraprofessional test you passed, and useful training such as CPR and first aid, with the dates. Background checks are common for jobs with children, so be ready for that step.</p>
+<h2>If you have no classroom experience</h2>
+<p>Use any experience with children: babysitting, tutoring, summer camp, coaching, volunteering at a library or a religious organization. Describe what you did with the children and how many you looked after. Your education, languages and availability can also help you stand out.</p>
+<h2>More teacher assistant resume bullet points</h2>
+<ul><li>Read aloud to small groups and helped students practice new vocabulary</li>
+<li>Prepared copies, worksheets and visual aids for daily lessons</li>
+<li>Helped students stay on task during independent work</li>
+<li>Shared notes on student behavior and progress with the lead teacher</li>
+<li>Assisted with field trips and school events</li></ul>
+<h2>How to format your resume</h2>
+<p>Use one page with clear sections: contact details, summary, experience, education and skills. Put your most relevant classroom or childcare experience first. A simple layout is easier for school district hiring systems to read.</p>
+<h2>Cover letter opening example</h2>
+<div class="ex letter"><p>Dear Hiring Committee,</p><p>For the past three years, I have supported first and second graders as a teacher assistant, leading small reading groups and helping students who need extra attention. I would love to bring that experience to your school.</p></div>
+<p>Write yours with the <a href="/en/cover-letter/">free cover letter builder</a>.</p>
+<h2>Mistakes to avoid</h2>
+<ul><li>Saying you love children without showing what you did with them.</li>
+<li>Leaving out the grades or age groups you worked with.</li>
+<li>Forgetting education requirements the posting asks for, like college credits or a paraprofessional test.</li>
+<li>Spelling mistakes: schools expect careful writing.</li>
+<li>A long resume with unrelated jobs at the top.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Do teacher assistants need a degree?</strong><br>Not always a full degree. The BLS says they typically need at least 2 years of college coursework, and rules vary by state, district and funding.</p>
+<p><strong>Should I mention special education experience?</strong><br>Yes. Many teacher assistants support students with special needs, so this experience is valued.</p>
+<p><strong>Where can I make my resume?</strong><br>Use the <a href="/en/resume-builder/">free resume builder</a>: no sign-up, PDF and Word downloads. See also the <a href="/en/resume-examples/teacher/">teacher resume example</a>.</p>"""
+})
