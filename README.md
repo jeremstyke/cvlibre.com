@@ -19,7 +19,7 @@
 
 ## Pourquoi CVLibre ?
 
-Beaucoup de sites de CV « gratuits » vous laissent tout remplir, puis demandent de payer au moment de télécharger le PDF. CVLibre fait l'inverse : **tout est gratuit, pour de vrai**. Le site est financé par la publicité, et c'est tout.
+Beaucoup de sites de CV « gratuits » vous laissent tout remplir, puis demandent de payer au moment de télécharger le PDF. CVLibre fait l'inverse : **tout est gratuit, pour de vrai**.
 
 - ✅ **PDF gratuit**, sans filigrane et sans aucune mention CVLibre sur votre CV
 - ✅ **Aucune inscription** : vous ouvrez la page et vous commencez
