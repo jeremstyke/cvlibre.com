@@ -79,6 +79,13 @@
         var meta = document.createElement("p"); meta.className = "st-note";
         meta.textContent = [o.salary, o.hours, o.siret ? "SIRET " + o.siret : "Sans SIRET", o.contact_name, "Postuler : " + (o.apply_url || o.apply_email), "Reçue le " + new Date(o.created_at).toLocaleString("fr-FR")].filter(Boolean).join(" · ");
         c.appendChild(meta);
+        /* 31 déc 2026 : l'entreprise derrière l'offre (SIREN vérifié automatiquement ; EIN américain à contrôler à la main) */
+        var co = document.createElement("p"); co.className = "st-note"; co.textContent = "Entreprise..."; c.appendChild(co);
+        A.sb.rpc("job_company_info", { pid: o.id }).then(function (x) {
+          var k = x.data; if (!k) { co.textContent = "⚠️ Aucune entreprise rattachée"; return; }
+          co.textContent = (k.country === "US" ? "🇺🇸 EIN " + k.ein + (k.verified ? " (déjà contrôlé)" : " : à contrôler") : "✅ SIREN " + (k.siret || k.siren) + " vérifié") + " · " + k.name + (k.brand && k.brand !== k.name ? " (affiché : " + k.brand + ")" : "") + " · " + [k.address, k.city].filter(Boolean).join(", ") + (k.website ? " · " + k.website : "") + " · " + (k.email || "");
+          if (k.country === "FR" && k.siren) { var l = document.createElement("a"); l.href = "https://annuaire-entreprises.data.gouv.fr/entreprise/" + k.siren; l.target = "_blank"; l.rel = "noopener"; l.textContent = " Voir dans l'annuaire"; co.appendChild(l); }
+        });
         var d = document.createElement("p"); d.className = "st-desc"; d.textContent = o.description; c.appendChild(d);
         var why = document.createElement("input"); why.placeholder = "Motif du refus (visible par le recruteur)"; why.maxLength = 300; why.className = "st-why";
         var ok = document.createElement("button"); ok.type = "button"; ok.className = "btn btn-sm"; ok.textContent = "✅ Publier";

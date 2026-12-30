@@ -12,6 +12,7 @@
     var sw = document.querySelector(".mode-sw"); if (sw) sw.hidden = !on;
   }
   window.CVNAV = { show: show };
+  if (/^\/en\//.test(location.pathname)) return; /* 31 déc 2026 : la partie anglaise a sa propre connexion */
   /* 13 nov 2026 (Jeremy) : choix du pays en haut de chaque page (France, Royaume-Uni, Allemagne, États-Unis, Canada, Australie, Nouvelle-Zélande), vers la page équivalente quand elle existe. */
   try {
     var tin = document.querySelector(".top-in"), hl = (document.documentElement.lang || "fr").toLowerCase(); hl = /^(fr|de)/.test(hl) ? hl.slice(0, 2) : hl;
@@ -73,11 +74,29 @@
    « Lettre de motivation » et « Se connecter » : l'espace recruteur et les offres étaient introuvables. */
 (function () {
   try {
-    if (!/^fr/i.test(document.documentElement.lang || "fr")) return;
+    var EN = /^\/en\//.test(location.pathname);
+    if (!EN && !/^fr/i.test(document.documentElement.lang || "fr")) return;
     var tin = document.querySelector(".top-in"); if (!tin || document.getElementById("mm-btn")) return;
     var on = false; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && /^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k) && localStorage.getItem(k)) on = true; } } catch (e) {}
     var here = location.pathname, pro = false; try { pro = localStorage.getItem("cvl_role") === "pro"; } catch (e) {}
-    var G = [
+    var G = EN ? [
+      ["Job seekers", [
+        ["🔎", "Jobs", "/en/jobs/"],
+        ["📄", "Build my resume", "/en/resume-builder/"],
+        ["✉️", "Cover letter", "/en/cover-letter/"],
+        ["🔔", "Application tracker", "/en/application-tracker/"],
+        on && pro ? null : ["👤", on ? "My account" : "Sign in", "/en/my-account/"]
+      ]],
+      ["Employers", [
+        ["🏢", on && pro ? "My employer space" : "Employer space", "/en/employers/"],
+        ["➕", "Post a job for free", "/en/employers/#rc-start"],
+        ["📘", "Hiring guides", "/en/employers/guides/"]
+      ]],
+      ["Advice", [
+        ["💡", "Resume tips", "/en/resume-tips/"],
+        ["🧾", "Resume examples", "/en/resume-examples/"]
+      ]]
+    ] : [
       ["Candidats", [
         ["🔎", "Offres d'emploi", "/offres-emploi/"],
         ["🎯", "Mes offres du jour", "/mes-offres/"],
@@ -107,7 +126,7 @@
       }).join("") + '</ul>';
     }).join("");
     tin.appendChild(b); tin.parentNode.appendChild(p);
-    function set(o) { p.hidden = !o; b.setAttribute("aria-expanded", String(o)); document.documentElement.classList.toggle("mm-open", o); b.querySelector(".mm-t").textContent = o ? "Fermer" : "Menu"; }
+    function set(o) { p.hidden = !o; b.setAttribute("aria-expanded", String(o)); document.documentElement.classList.toggle("mm-open", o); b.querySelector(".mm-t").textContent = o ? (EN ? "Close" : "Fermer") : "Menu"; }
     b.addEventListener("click", function () { set(p.hidden); });
     p.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !p.hidden) { set(false); b.focus(); } });
