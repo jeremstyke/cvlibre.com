@@ -54,6 +54,23 @@
       act.appendChild(ap); act.appendChild(cv); act.appendChild(lt); root.appendChild(act);
       var d = el("div", "of-desc"); d.style.whiteSpace = "pre-line"; d.textContent = o.description || ""; root.appendChild(d);
       root.appendChild(el("p", "jb-date", T.posted + day(o.approved_at) + T.until + day(o.expires_at)));
+      /* 31 déc 2026 (Jeremy) : fiche de l'entreprise (vérifiée par son SIREN) sous l'offre */
+      if (lang === "fr") {
+        var cobox = el("section", "lt-card sp-sec of-co"); cobox.hidden = true; root.appendChild(cobox);
+        fetch(SB.replace("/rest/v1/", "/rest/v1/rpc/") + "company_for_job", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_id: o.id }) })
+          .then(function (r) { return r.ok ? r.json() : null; }, function () { return null; }).then(function (c) {
+            if (!c || !c.name) return;
+            var hd = el("div", "co-top"), lg = el("span", "co-logo");
+            if (c.logo) { var im = document.createElement("img"); im.src = c.logo; im.alt = ""; lg.appendChild(im); } else lg.textContent = c.name.charAt(0).toUpperCase();
+            hd.appendChild(lg); var tx = el("div"); tx.appendChild(el("h2", "", c.name));
+            var mt = [c.sector, c.size, c.city].filter(Boolean).join(" · "); if (mt) tx.appendChild(el("p", "ent-meta", mt));
+            if (c.verified) tx.appendChild(el("p", "co-v", "✅ Entreprise vérifiée"));
+            hd.appendChild(tx); cobox.appendChild(hd);
+            if (c.about) cobox.appendChild(el("p", "ent-about", c.about.length > 420 ? c.about.slice(0, 420).replace(/\s+\S*$/, "") + "..." : c.about));
+            if (c.slug) { var lk = el("a", "", "Voir l'entreprise et ses offres"); lk.href = "/entreprise/?e=" + encodeURIComponent(c.slug); var pp = el("p"); pp.style.margin = "10px 0 0"; pp.appendChild(lk); cobox.appendChild(pp); }
+            cobox.hidden = false;
+          });
+      }
       var act2 = el("div", "jb-act"); var up = el("a", "btn btn-ghost", lang === "fr" ? "↑ Postuler" : "↑ " + T.apply); up.href = "#of"; act2.appendChild(up); root.appendChild(act2);
       // Google Jobs (JobPosting)
       var esc = function (t) { return String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };

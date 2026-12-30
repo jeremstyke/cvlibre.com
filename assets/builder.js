@@ -351,6 +351,13 @@
       ap.hidden = !(ios || !mob);
       if (ios) { if (!logged) $("#after-acc").hidden = true; }
       else if (!mob) { $("#after-qr").hidden = false; $("#after-app-go").style.display = "none"; $("#after-app-t").textContent = "Vous avez un iPhone ?"; $("#after-app-p").textContent = "Scannez ce code avec l'appareil photo pour installer l'appli CVLibre : votre CV toujours sur vous, gratuit et sans inscription."; }
+      /* 31 déc 2026 (Jeremy) : Android, l'appli installable (PWA) au lieu de l'App Store */
+      if (/Android/i.test(ua) && !matchMedia("(display-mode: standalone)").matches) {
+        ap.hidden = false; var go = $("#after-app-go"); go.textContent = "Installer l'appli"; go.style.cssText = ""; go.removeAttribute("href");
+        $("#after-app-p").textContent = "Installez CVLibre sur votre téléphone Android : votre CV toujours sous la main, gratuit et sans inscription.";
+        go.addEventListener("click", function (e) { e.preventDefault(); if (window.CVAND) window.CVAND.install("apres"); });
+        try { window.CVSTAT && window.CVSTAT("app_android", "vu:apres"); } catch (e) {}
+      } else
       if (!ap.hidden) { try { window.CVSTAT && window.CVSTAT("app_ios", ios ? "vu:apres" : "vu:apres_qr"); } catch (e) {} }
     }
     setTimeout(function () { if (!adlg.open) adlg.showModal(); }, 400);

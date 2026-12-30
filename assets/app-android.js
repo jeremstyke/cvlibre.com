@@ -18,6 +18,17 @@
     if (ev) { ev.prompt(); ev.userChoice.then(function (c) { stat(c && c.outcome === "accepted" ? "ok:" + src : "refus:" + src); }).catch(function () {}); ev = null; return; }
     aide();
   }
+  window.CVAND = { install: function (src) { installer(src || "lien"); } };
+  /* 31 déc 2026 (Jeremy) : sur Android, jamais l'App Store : les liens vers l'appli iPhone installent la PWA */
+  function swap() {
+    document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
+      if (a.dataset.and) return; a.dataset.and = "1";
+      if (/App Store|Télécharger/i.test(a.textContent)) a.textContent = "Installer l'appli";
+      else if (/iPhone/i.test(a.textContent)) a.textContent = a.textContent.replace(/pour iPhone et iPad|iPhone et iPad|iPhone/gi, "sur Android");
+      a.addEventListener("click", function (e) { e.preventDefault(); installer("lien"); });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swap); else swap();
   function aide() {
     if (document.querySelector(".aand-aide")) return;
     var d = document.createElement("div"); d.className = "aand-aide"; d.setAttribute("role", "dialog");
@@ -45,7 +56,7 @@
   function encart() {
     if (document.querySelector(".appli-and")) return;
     var p = location.pathname, x;
-    if (p === "/") { x = document.querySelector(".hero .hero-cta"); if (x) x.parentNode.insertBefore(carte("accueil"), x.nextSibling); }
+    if (p === "/") { /* 31 déc 2026 : rien dans l'accueil, le bandeau du haut suffit */ }
     else if (p === "/creer-un-cv/") { x = document.querySelector(".cv-lead"); if (x) x.parentNode.insertBefore(carte("createur"), x.nextSibling); }
     else if (/^\/blog\/[^\/]+\/$/.test(p)) {
       var art = document.querySelector("article.prose"); if (!art) return;

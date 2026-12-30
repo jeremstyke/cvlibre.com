@@ -119,6 +119,8 @@
   });
   A.on(function (user) {
     $("#sp-out").hidden = !!user; $("#sp-in").hidden = !user;
+    /* 31 déc 2026 (Jeremy) : un compte entreprise a son propre espace */
+    if (user) A.sb.from("companies").select("user_id").eq("user_id", user.id).maybeSingle().then(function (x) { if (x && x.data) { try { localStorage.setItem("cvl_role", "pro"); } catch (e) {} location.replace("/recruteurs/"); } });
     if (!user) { $("#sp-who").textContent = "Vous n'êtes pas connecté."; A.open(); return; }
     $("#sp-who").textContent = "Connecté : " + (user.email || "");
     A.close();

@@ -6,7 +6,8 @@
   function show(on) {
     var nav = document.querySelector(".nav"), a = document.getElementById("nav-acc"), o = document.getElementById("nav-out");
     if (nav) nav.classList.toggle("in", !!on);
-    if (a) { a.textContent = on ? "Mon compte" : "Se connecter"; a.setAttribute("href", on ? "/mon-espace/" : "/creer-un-cv/?connexion=1"); }
+    var pro = false; try { pro = on && localStorage.getItem("cvl_role") === "pro"; } catch (e) {}
+    if (a) { a.textContent = on ? (pro ? "Espace recruteur" : "Mon compte") : "Se connecter"; a.setAttribute("href", on ? (pro ? "/recruteurs/" : "/mon-espace/") : "/creer-un-cv/?connexion=1"); }
     if (o) o.hidden = !on;
     var sw = document.querySelector(".mode-sw"); if (sw) sw.hidden = !on;
   }
@@ -38,7 +39,7 @@
     var o = document.getElementById("nav-out");
     if (o) o.addEventListener("click", function (e) {
       e.preventDefault();
-      function done() { try { keys().forEach(function (k) { localStorage.removeItem(k); }); } catch (x) {} location.href = "/"; }
+      function done() { try { keys().forEach(function (k) { localStorage.removeItem(k); }); localStorage.removeItem("cvl_role"); } catch (x) {} location.href = "/"; }
       if (window.CVACC && window.CVACC.signOut) window.CVACC.signOut().then(done, done); else done();
     });
   } catch (e) {}
@@ -75,7 +76,7 @@
     if (!/^fr/i.test(document.documentElement.lang || "fr")) return;
     var tin = document.querySelector(".top-in"); if (!tin || document.getElementById("mm-btn")) return;
     var on = false; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && /^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k) && localStorage.getItem(k)) on = true; } } catch (e) {}
-    var here = location.pathname;
+    var here = location.pathname, pro = false; try { pro = localStorage.getItem("cvl_role") === "pro"; } catch (e) {}
     var G = [
       ["Candidats", [
         ["🔎", "Offres d'emploi", "/offres-emploi/"],
@@ -83,10 +84,10 @@
         ["📄", "Créer mon CV", "/creer-un-cv/"],
         ["✉️", "Lettre de motivation", "/lettre-de-motivation/"],
         ["🔔", "Mes candidatures", "/candidatures/"],
-        ["👤", on ? "Mon espace" : "Se connecter", on ? "/mon-espace/" : "/creer-un-cv/?connexion=1"]
+        on && pro ? null : ["👤", on ? "Mon espace" : "Se connecter", on ? "/mon-espace/" : "/creer-un-cv/?connexion=1"]
       ]],
       ["Recruteurs", [
-        ["🏢", "Espace recruteur", "/recruteurs/"],
+        ["🏢", on && pro ? "Mon espace recruteur" : "Espace recruteur", "/recruteurs/"],
         ["➕", "Publier une offre gratuitement", "/recruteurs/#rc-start"],
         ["📘", "Guides pour recruter", "/recruteurs/guides/"]
       ]],
@@ -100,7 +101,7 @@
     b.innerHTML = '<span class="mm-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="mm-t">Menu</span>';
     var p = document.createElement("div"); p.id = "mm"; p.className = "mm"; p.hidden = true;
     p.innerHTML = G.map(function (g) {
-      return '<p class="mm-h">' + g[0] + '</p><ul>' + g[1].map(function (l) {
+      return '<p class="mm-h">' + g[0] + '</p><ul>' + g[1].filter(Boolean).map(function (l) {
         var cur = l[2].split("#")[0] === here ? ' aria-current="page"' : "";
         return '<li><a href="' + l[2] + '"' + cur + (/connexion=1/.test(l[2]) ? ' rel="nofollow"' : "") + '><span aria-hidden="true">' + l[0] + '</span>' + l[1] + '</a></li>';
       }).join("") + '</ul>';

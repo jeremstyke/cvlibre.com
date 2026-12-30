@@ -35,7 +35,7 @@
       "@media(max-width:480px){.appli{gap:10px;padding:10px 12px;max-width:none}.hero .hero-cta .btn{display:flex;justify-content:center;width:100%}.cv-lead+.appli{margin-bottom:14px}.appli img{width:48px;height:48px;border-radius:11px}.appli .ap-t b{font-size:15px}.appli .ap-t span{font-size:13px}.appli .ap-b{padding:8px 10px;font-size:13px}}";
     document.head.appendChild(st);
     var p = location.pathname, x;
-    if (p === "/") { x = document.querySelector(".hero .hero-cta"); if (x) x.parentNode.insertBefore(carte("accueil"), x.nextSibling); }
+    if (p === "/") { /* 31 déc 2026 : rien dans l'accueil, le bandeau du haut suffit */ }
     else if (p === "/creer-un-cv/") { x = document.querySelector(".cv-lead"); if (x) x.parentNode.insertBefore(carte("createur"), x.nextSibling); }
     else if (/^\/blog\/[^\/]+\/$/.test(p)) {
       var art = document.querySelector("article.prose"); if (!art) return;

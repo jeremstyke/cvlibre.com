@@ -4,13 +4,14 @@
   var $ = function (s) { return document.querySelector(s); };
   var A = window.CVAUTH;
   if (!A) { $("#rc-out").hidden = false; return; }
-  var F = { company: "#rc-company", siret: "#rc-siret", title: "#rc-title", city: "#rc-city", contract: "#rc-contract", hours: "#rc-hours", salary: "#rc-salary", contact_name: "#rc-contact", description: "#rc-desc", apply_url: "#rc-url", apply_email: "#rc-email" };
-  var msg = $("#rc-msg"), editId = null, first = true;
+  var F = { company: "#rc-company", title: "#rc-title", city: "#rc-city", contract: "#rc-contract", hours: "#rc-hours", salary: "#rc-salary", contact_name: "#rc-contact", description: "#rc-desc", apply_url: "#rc-url", apply_email: "#rc-email" };
+  var msg = $("#rc-msg"), editId = null, first = true, CO = null;
   var ST = { pending: "En cours de vérification", approved: "En ligne", rejected: "Refusée", closed: "Retirée" };
   function stat(e) { try { window.CVSTAT && window.CVSTAT(e); } catch (er) {} }
   function val(k) { return $(F[k]).value.trim(); }
   function reset() {
     editId = null; Object.keys(F).forEach(function (k) { if (k !== "contract") $(F[k]).value = ""; });
+    if (CO) { $("#rc-company").value = CO.name || ""; $("#rc-contact").value = CO.contact_name || ""; }
     $("#rc-contract").value = "CDI"; $("#rc-legal").checked = false;
     $("#rc-form-title").textContent = "Publier une offre"; $("#rc-send").textContent = "Envoyer pour vérification"; $("#rc-cancel").hidden = true;
   }
@@ -18,18 +19,16 @@
   $("#rc-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var d = {}; Object.keys(F).forEach(function (k) { d[k] = val(k) || null; });
-    d.siret = d.siret ? d.siret.replace(/\s/g, "") : null;
     if (!d.company || !d.title || !d.city || !d.description) { msg.textContent = "Remplissez l'entreprise, l'intitulé, la ville et la description."; return; }
     if (d.description.length < 80) { msg.textContent = "La description est trop courte : décrivez les missions et le profil recherché (80 caractères minimum)."; return; }
     /* 30 déc 2026 : lien et e-mail facultatifs, les candidats peuvent postuler directement sur CVLibre */
     if (d.apply_url && !/^https?:\/\//.test(d.apply_url)) { msg.textContent = "Le lien pour postuler doit commencer par https://"; return; }
-    if (d.siret && !/^\d{14}$/.test(d.siret)) { msg.textContent = "Le SIRET doit contenir 14 chiffres."; return; }
     if (!$("#rc-legal").checked) { msg.textContent = "Cochez la case de certification pour envoyer l'offre."; return; }
     var b = $("#rc-send"); b.disabled = true; msg.textContent = "Envoi...";
     var u = A.user(), q = editId ? A.sb.from("job_posts").update(Object.assign({ status: "pending" }, d)).eq("id", editId) : A.sb.from("job_posts").insert(Object.assign({ user_id: u.id }, d));
     q.then(function (r) {
       b.disabled = false;
-      if (r.error) { msg.textContent = /trop d'offres/.test(r.error.message || "") ? "Vous avez publié beaucoup d'offres aujourd'hui. Réessayez demain." : "L'envoi a échoué. Vérifiez les champs et réessayez."; return; }
+      if (r.error) { msg.textContent = /entreprise requise/.test(r.error.message || "") ? "Indiquez d'abord votre entreprise (SIREN ou SIRET)." : /trop d'offres/.test(r.error.message || "") ? "Vous avez publié beaucoup d'offres aujourd'hui. Réessayez demain." : "L'envoi a échoué. Vérifiez les champs et réessayez."; return; }
       stat(editId ? "rc_edit" : "rc_post");
       msg.textContent = "Merci ! Votre offre est en cours de vérification. Elle sera en ligne dès qu'elle aura été validée.";
       reset(); load(); tab("offers"); msg.textContent = ""; showDone();
@@ -125,7 +124,7 @@
     });
   }
   /* 31 déc 2026 (Jeremy) : tableau de bord façon grands sites (onglets, chiffres, toutes les candidatures) */
-  var TABS = ["offers", "cands", "new"];
+  var TABS = ["offers", "cands", "new", "co"];
   function tab(k) {
     TABS.forEach(function (t) { $("#t-" + t).setAttribute("aria-selected", String(t === k)); $("#p-" + t).hidden = t !== k; });
     if (k === "cands") all();
@@ -156,12 +155,85 @@
       var t = $("#t-cands"); t.textContent = "Candidatures" + (n ? " (" + n + ")" : "");
     });
   }
+  /* 31 déc 2026 (Jeremy) : espace entreprise, SIREN ou SIRET obligatoire, vérifié dans l'annuaire des entreprises de l'État */
+  var CE = { format: "Indiquez 9 chiffres (SIREN) ou 14 chiffres (SIRET).", introuvable: "Ce numéro est introuvable dans l'annuaire des entreprises. Vérifiez-le.", fermee: "Cette entreprise ou cet établissement est indiqué comme fermé dans l'annuaire des entreprises.", siret: "Ce SIRET ne correspond à aucun établissement de cette entreprise.", api: "La vérification ne répond pas pour le moment. Réessayez dans quelques minutes." };
+  function logoBox(el, c) { el.textContent = ""; if (c && c.logo) { var i = document.createElement("img"); i.src = c.logo; i.alt = ""; el.appendChild(i); } else el.textContent = ((c && (c.brand || c.name)) || "?").trim().charAt(0).toUpperCase(); }
+  var LOGO;
+  function showCo(c) {
+    CO = c; LOGO = c.logo || null;
+    var shown = c.brand || c.name;
+    $("#co-name").textContent = shown; $("#co-legal").textContent = c.name;
+    $("#co-siren").textContent = c.siren.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
+    $("#co-siret").textContent = c.siret || ""; $("#co-siret").hidden = $("#co-siret-l").hidden = !c.siret;
+    $("#co-addr").textContent = c.address || "";
+    $("#co-page").href = "/entreprise/?e=" + encodeURIComponent(c.slug || "");
+    logoBox($("#co-logo-v"), c); logoBox($("#co-logo-p"), c); $("#co-logo-x").hidden = !c.logo;
+    $("#co-brand").value = c.brand || c.name; $("#co-about").value = c.about || ""; $("#co-sector").value = c.sector || ""; $("#co-size").value = c.size || "";
+    $("#co-city").value = c.city || ""; $("#co-web").value = c.website || ""; $("#co-cname").value = c.contact_name || ""; $("#co-email").value = c.email || A.user().email || ""; $("#co-phone").value = c.phone || "";
+    $("#rc-company").value = shown; if (!$("#rc-contact").value && c.contact_name) $("#rc-contact").value = c.contact_name;
+    $("#rc-who").textContent = shown + " · " + (A.user().email || "");
+    try { localStorage.setItem("cvl_role", "pro"); } catch (e) {}
+  }
+  /* logo : redimensionné sur l'appareil (256 px, WebP ou JPEG) avant l'envoi */
+  $("#co-logo-f").addEventListener("change", function () {
+    var file = this.files && this.files[0]; this.value = ""; if (!file) return;
+    var img = new Image(), url = URL.createObjectURL(file), m = $("#co-msg");
+    img.onload = function () {
+      var k = Math.min(1, 256 / Math.max(img.width, img.height)), w = Math.round(img.width * k), h = Math.round(img.height * k);
+      var cv = document.createElement("canvas"); cv.width = w; cv.height = h; var x = cv.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+      var d = cv.toDataURL("image/webp", .85); if (d.indexOf("data:image/webp") !== 0 || d.length > 88000) d = cv.toDataURL("image/jpeg", .8);
+      URL.revokeObjectURL(url);
+      if (d.length > 88000) { m.textContent = "Ce logo est trop lourd. Essayez une image plus simple."; return; }
+      LOGO = d; logoBox($("#co-logo-p"), { logo: d }); $("#co-logo-x").hidden = false; m.textContent = "Logo prêt. Pensez à enregistrer votre fiche.";
+    };
+    img.onerror = function () { m.textContent = "Cette image ne peut pas être lue. Choisissez un fichier JPG ou PNG."; };
+    img.src = url;
+  });
+  $("#co-logo-x").addEventListener("click", function () { LOGO = null; logoBox($("#co-logo-p"), { name: $("#co-brand").value }); this.hidden = true; });
+  $("#co-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var m = $("#co-msg"), b = $("#co-save"), web = $("#co-web").value.trim();
+    if (web && !/^https?:\/\//.test(web)) web = "https://" + web;
+    var p = { brand: $("#co-brand").value.trim(), about: $("#co-about").value.trim(), sector: $("#co-sector").value, size: $("#co-size").value, city: $("#co-city").value.trim(), website: web, contact_name: $("#co-cname").value.trim(), email: $("#co-email").value.trim(), phone: $("#co-phone").value.trim(), logo: LOGO || "" };
+    b.disabled = true; m.textContent = "Enregistrement...";
+    A.sb.rpc("company_profile_save", { p: p }).then(function (r) {
+      b.disabled = false; var j = r.data || {};
+      if (r.error || !j.ok) { m.textContent = j.error === "logo" ? "Ce logo est trop lourd." : "L'enregistrement a échoué. Réessayez."; return; }
+      stat("rc_profile");
+      A.sb.from("companies").select("*").eq("user_id", A.user().id).maybeSingle().then(function (x) { if (x.data) showCo(x.data); m.textContent = "Fiche enregistrée. Elle apparaît sur vos offres et sur votre page entreprise."; });
+    });
+  });
+  function step(on, edit) {
+    $("#rc-co-step").hidden = !on; $("#rc-db").hidden = on; $("#rc-co-cancel").hidden = !edit;
+    $("#rc-co-h").textContent = edit ? "Modifier mon entreprise" : "Votre entreprise";
+    if (on && edit && CO) { $("#rc-co-num").value = CO.siret || CO.siren; $("#rc-co-contact").value = CO.contact_name || ""; $("#rc-co-phone").value = CO.phone || ""; }
+  }
+  $("#co-edit").addEventListener("click", function () { step(true, true); });
+  $("#rc-co-cancel").addEventListener("click", function () { step(false); });
+  $("#rc-co-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = $("#rc-co-num").value.replace(/\D/g, ""), m = $("#rc-co-msg"), b = $("#rc-co-go");
+    if (n.length !== 9 && n.length !== 14) { m.textContent = CE.format; return; }
+    b.disabled = true; m.textContent = "Vérification dans l'annuaire des entreprises...";
+    A.sb.rpc("company_save", { p_num: n, p_contact: $("#rc-co-contact").value.trim() || null, p_phone: $("#rc-co-phone").value.trim() || null }).then(function (r) {
+      b.disabled = false;
+      var j = r.data || {};
+      if (r.error || !j.ok) { m.textContent = CE[j.error] || CE.api; return; }
+      m.textContent = ""; stat("rc_company");
+      A.sb.from("companies").select("*").eq("user_id", A.user().id).maybeSingle().then(function (x) {
+        if (x.data) showCo(x.data); step(false); var wasFirst = first; load(); tab("co"); first = false;
+        if (wasFirst) $("#co-msg").textContent = "Entreprise vérifiée. Complétez votre fiche, puis publiez votre première offre.";
+      });
+    });
+  });
   $("#rc-login").addEventListener("click", function () { A.open(); });
   A.on(function (user) {
     $("#rc-out").hidden = !!user; $("#rc-in").hidden = !user; document.body.classList.toggle("rc-on", !!user);
     if (!user) return;
     A.close(); $("#rc-who").textContent = user.email || "";
     if (!$("#rc-email").value && user.email) $("#rc-email").placeholder = user.email;
-    load();
+    A.sb.from("companies").select("*").eq("user_id", user.id).maybeSingle().then(function (x) {
+      if (x.data) { showCo(x.data); step(false); load(); } else step(true);
+    });
   });
 })();
