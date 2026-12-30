@@ -1,6 +1,6 @@
 /* 30 déc 2026 (Jeremy) : « Mes offres du jour ». Les offres d'emploi classées selon le CV de la personne (note calculée sur l'appareil, sans IA),
    et « Préparer ma candidature » en un clic : CV adapté à l'offre (/tailor) et lettre de motivation (/letter).
-   Gratuit : 3 candidatures préparées par semaine. CVLibre+ : sans limite (CVP.paid()).
+   Gratuit et sans limite pour les candidats (décision de Jeremy du 30 déc 2026 ; CVLibre+ supprimé).
    « J'ai postulé » ajoute la candidature au suivi (localStorage cvl_cand, même format que /candidatures/). */
 (function () {
   "use strict";
@@ -15,12 +15,7 @@
   function week() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); var w1 = new Date(d.getFullYear(), 0, 4); return d.getFullYear() + "-" + Math.round(((d - w1) / 864e5 - 3 + ((w1.getDay() + 6) % 7)) / 7 + 1); }
   function used() { var q = lsg("cvlibre.mo.quota", {}); return q.w === week() ? q.n || 0 : 0; }
   function useOne() { lss("cvlibre.mo.quota", { w: week(), n: used() + 1 }); }
-  function quotaTxt() {
-    var el = $("#mo-quota"); if (!el) return;
-    if (paid()) { el.textContent = "CVLibre+ : candidatures préparées sans limite."; return; }
-    var left = Math.max(0, FREE - used());
-    el.innerHTML = left + " candidature" + (left > 1 ? "s" : "") + " préparée" + (left > 1 ? "s" : "") + " en un clic encore disponible" + (left > 1 ? "s" : "") + " cette semaine (" + FREE + " gratuites par semaine). <a href=\"#\" data-pass>Sans limite avec CVLibre+</a>";
-  }
+  function quotaTxt() { var el = $("#mo-quota"); if (el) el.textContent = "Gratuit et sans limite : préparez autant de candidatures que vous voulez."; }
   function dev() { try { var d = localStorage.getItem("cvlibre.dev"); if (!/^[a-z0-9]{16,40}$/.test(d || "")) { d = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^a-z0-9]/g, "").slice(0, 32); localStorage.setItem("cvlibre.dev", d); } return d; } catch (e) { return ""; } }
   function post(path, body) {
     var k = window.CVP && window.CVP.tok && window.CVP.tok(); if (k) body.key = k;
@@ -61,7 +56,7 @@
     if (ownAll) return Promise.resolve(ownAll);
     return fetch(SB + "?select=id,company,title,city,salary,description,apply_url,apply_email&country=eq.FR&status=eq.approved&expires_at=gt." + encodeURIComponent(new Date().toISOString()) + "&order=approved_at.desc&limit=200", { headers: { apikey: PUB } })
       .then(function (r) { return r.ok ? r.json() : []; }, function () { return []; })
-      .then(function (l) { ownAll = (Array.isArray(l) ? l : []).map(function (o) { return { own: true, oid: o.id, titre: o.title, entreprise: o.company, lieu: o.city, salaire: o.salary || "", desc: o.description, url: o.apply_url || ("mailto:" + o.apply_email + "?subject=" + encodeURIComponent("Candidature : " + o.title)) }; }); return ownAll; });
+      .then(function (l) { ownAll = (Array.isArray(l) ? l : []).map(function (o) { return { own: true, oid: o.id, titre: o.title, entreprise: o.company, lieu: o.city, salaire: o.salary || "", desc: o.description, url: "https://cvlibre.com/offres-emploi/offre/?id=" + o.id }; }); return ownAll; });
   }
   function ownMatch(l) {
     var ws = fold(cur.q).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2; }), v = fold(cur.ville).replace(/[^a-z0-9]/g, "");
@@ -120,20 +115,14 @@
   }
   function prep(o) {
     if (!hasCv) { open('<h2 id="mo-t" style="margin-top:0">Il faut d\'abord votre CV</h2><p>Pour adapter votre CV et écrire votre lettre, CVLibre a besoin de votre CV. Ça prend quelques minutes, et c\'est gratuit.</p><a class="btn" href="/creer-un-cv/?src=mes-offres">Créer mon CV</a>'); return; }
-    if (!paid() && used() >= FREE) {
-      stat("mo_limite", "");
-      open('<h2 id="mo-t" style="margin-top:0">Vos 3 candidatures gratuites de la semaine sont utilisées</h2><p>Elles reviennent lundi. En attendant, vous pouvez toujours adapter votre CV et écrire votre lettre vous-même, gratuitement, dans le <a href="/creer-un-cv/">créateur de CV</a> et la <a href="/lettre-de-motivation/">lettre de motivation</a>.</p><p>Avec <b>CVLibre+</b>, les candidatures préparées en un clic sont sans limite, et l\'IA est plus puissante.</p><button class="btn" type="button" id="mo-plus">Découvrir CVLibre+</button>');
-      $("#mo-plus").onclick = function () { close(); if (window.CVP && window.CVP.offer) window.CVP.offer(); };
-      return;
-    }
     var ad = (o.titre + "\n" + (o.entreprise || "") + "\n" + (o.desc || "")).slice(0, 5000), L = null;
     open('<h2 id="mo-t" style="margin-top:0;padding-right:30px">' + esc(o.titre) + '</h2><div class="mo-meta">' + esc([o.entreprise, o.lieu].filter(Boolean).join(" · ")) + "</div>" +
       '<div class="mo-step"><i>1</i>Votre CV face à cette offre</div><div class="mo-box" id="mo-p1"><p class="mo-wait">L\'IA compare votre CV à l\'offre (5 à 20 secondes)...</p></div>' +
       '<div class="mo-step"><i>2</i>Votre lettre de motivation</div><div class="mo-box" id="mo-p2"><p class="mo-wait">En attente...</p></div>' +
       '<div class="mo-step"><i>3</i>Postuler</div><div class="mo-box"><p class="mo-note" style="margin-top:0">Ouvrez l\'offre et envoyez votre candidature vous-même. CVLibre l\'ajoute à Mes candidatures et vous rappelle de relancer dans 7 jours.</p><div class="mo-row"><button class="btn" type="button" id="mo-apply">Ouvrir l\'offre et postuler</button></div></div>');
-    stat("mo_prep", paid() ? "plus" : "gratuit");
+    stat("mo_prep", "gratuit");
     post("/tailor", { ad: ad, cv: cvJson() }).then(function (j) {
-      var T = j.tailor || {}; if (!paid()) useOne(); quotaTxt();
+      var T = j.tailor || {};
       try { lss("cvlibre.offre", { titre: o.titre, entreprise: o.entreprise || "", ad: ad, at: Date.now() }); } catch (e) {}
       $("#mo-p1").innerHTML = '<p style="margin:0 0 6px"><b>Correspondance avec l\'offre : ' + (+T.match || 0) + " %</b></p>" +
         (T.summary ? '<p style="margin:0 0 8px"><b>Profil proposé :</b> ' + esc(T.summary) + "</p>" : "") +
@@ -155,7 +144,7 @@
         stat("mo_lettre", ""); location.href = "/lettre-de-motivation/";
       };
     }).catch(function (e) { var p = $("#mo-p1").querySelector(".mo-wait") ? "#mo-p1" : "#mo-p2"; $(p).innerHTML = '<p class="mo-err">' + esc(errTxt(e)) + "</p>"; });
-    $("#mo-apply").onclick = function () { window.open(o.url, "_blank", "noopener"); addCand(o); stat("mo_postule", ""); close(); render(); };
+    $("#mo-apply").onclick = function () { if (o.own) { stat("mo_postule", "cvl"); location.href = o.url; return; } window.open(o.url, "_blank", "noopener"); addCand(o); stat("mo_postule", ""); close(); render(); };
   }
 
   /* --- démarrage --- */
@@ -164,7 +153,7 @@
   $("#mo-form").onsubmit = function (e) { e.preventDefault(); cur.q = $("#mo-q").value.trim(); cur.ville = $("#mo-v").value.trim(); lss("cvlibre.mo", { q: cur.q, ville: cur.ville }); if (!cur.q && !cur.ville) { $("#mo-q").focus(); return; } search(false); };
   $("#mo-nocv").hidden = hasCv;
   $("#mo-q").value = P.q || (hasCv && CV.title) || ""; $("#mo-v").value = P.ville || (hasCv && CV.city) || "";
-  quotaTxt(); if (window.CVP && window.CVP.on) window.CVP.on(quotaTxt);
+  quotaTxt();
   stat("mo_vu", hasCv ? "cv" : "sans_cv");
   if ($("#mo-q").value || $("#mo-v").value) { cur.q = $("#mo-q").value.trim(); cur.ville = $("#mo-v").value.trim(); search(false); }
 })();

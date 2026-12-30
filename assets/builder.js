@@ -174,7 +174,7 @@
   var tdlg = $("#tpl-dlg"), tgrid = $("#tpl-grid"), tmore = $("#tpl-more");
   function openGallery() {
     tgrid.textContent = "";
-    TPLS.forEach(function (t) {
+    TPLS.forEach(function (t) { if (PREMIUM[t[0]]) return; /* 30 déc 2026 (Jeremy) : CVLibre+ retiré, seuls les modèles gratuits sont proposés */
       var locked = !!PREMIUM[t[0]] && !paid();
       var card = document.createElement("button"); card.type = "button"; card.className = "tpl-card" + (S.tpl === t[0] ? " on" : ""); card.setAttribute("data-tpl", t[0]); card.setAttribute("data-locked", locked ? "1" : "0");
       var th = document.createElement("span"); th.className = "tpl-thumb";

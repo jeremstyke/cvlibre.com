@@ -42,7 +42,11 @@
       root.appendChild(el("p", "jb-meta", [o.company || T.nc, o.city].filter(Boolean).join(" · ")));
       var tags = el("p", "jb-tags"); [o.contract, o.hours, o.salary].filter(Boolean).forEach(function (t) { tags.appendChild(el("span", "jb-tag", t)); }); if (tags.childNodes.length) root.appendChild(tags);
       var act = el("div", "jb-act");
-      var ap = el("a", "btn", T.apply); ap.href = o.apply_url || ("mailto:" + o.apply_email + "?subject=" + encodeURIComponent(T.subj + o.title)); ap.target = "_blank"; ap.rel = "noopener";
+      var ext = o.apply_url || (o.apply_email ? "mailto:" + o.apply_email + "?subject=" + encodeURIComponent(T.subj + o.title) : "");
+      var ap = el("a", lang === "fr" ? "btn btn-ghost" : "btn", lang === "fr" ? (o.apply_url ? "Postuler sur le site de l'entreprise" : "Postuler par e-mail") : T.apply); ap.href = ext || "#"; ap.target = "_blank"; ap.rel = "noopener";
+      if (!ext) ap.hidden = true;
+      /* 30 déc 2026 (Jeremy) : postuler directement sur CVLibre avec son CV ; le recruteur voit la candidature dans son espace */
+      if (lang === "fr") { var dir = el("button", "btn", "Postuler avec mon CV CVLibre"); dir.type = "button"; dir.addEventListener("click", function () { applyForm(o); }); act.appendChild(dir); }
       ap.addEventListener("click", function () { hit("click"); stat("job_open", "cvl-" + o.id); if (lang === "fr") { try { window.CVLCAND && window.CVLCAND.later({ co: o.company, job: o.title, url: ap.href, lieu: o.city }); } catch (e) {} } });
       var ho = function () { try { localStorage.setItem("cvlibre.offre", JSON.stringify({ titre: o.title, entreprise: o.company, lieu: o.city, ad: (o.title + (o.company ? " - " + o.company : "") + (o.city ? " - " + o.city : "") + (o.contract ? " - " + o.contract : "") + "\n\n" + o.description).slice(0, 5000), url: ap.href, at: Date.now() })); } catch (e) {} };
       var cv = el("a", "btn btn-ghost", T.cv); cv.href = T.cvUrl; cv.addEventListener("click", function () { ho(); stat("job_tailor", "cvl-" + o.id); });
@@ -50,8 +54,7 @@
       act.appendChild(ap); act.appendChild(cv); act.appendChild(lt); root.appendChild(act);
       var d = el("div", "of-desc"); d.style.whiteSpace = "pre-line"; d.textContent = o.description || ""; root.appendChild(d);
       root.appendChild(el("p", "jb-date", T.posted + day(o.approved_at) + T.until + day(o.expires_at)));
-      var act2 = act.cloneNode(true); act2.querySelector("a").addEventListener("click", function () { hit("click"); });
-      act2.querySelectorAll("a")[1].addEventListener("click", ho); act2.querySelectorAll("a")[2].addEventListener("click", ho); root.appendChild(act2);
+      var act2 = el("div", "jb-act"); var up = el("a", "btn btn-ghost", lang === "fr" ? "↑ Postuler" : "↑ " + T.apply); up.href = "#of"; act2.appendChild(up); root.appendChild(act2);
       // Google Jobs (JobPosting)
       var esc = function (t) { return String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
       var ct = String(o.contract || "").toLowerCase();
@@ -59,8 +62,51 @@
       var jp = { "@context": "https://schema.org/", "@type": "JobPosting", title: o.title, description: "<p>" + esc(o.description).replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>") + "</p>",
         identifier: { "@type": "PropertyValue", name: "CVLibre", value: o.id }, datePosted: String(o.approved_at || "").slice(0, 10), validThrough: o.expires_at, employmentType: et,
         hiringOrganization: { "@type": "Organization", name: o.company || "CVLibre" },
-        jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: o.city || "", addressCountry: CC === "GB" ? "GB" : CC } }, directApply: false };
+        jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: o.city || "", addressCountry: CC === "GB" ? "GB" : CC } }, directApply: lang === "fr" };
       var s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(jp); document.head.appendChild(s);
       hit("view"); stat("job_page", "cvl-" + o.id);
     });
+  /* --- Postuler avec mon CV CVLibre (30 déc 2026) --- */
+  function applyForm(o) {
+    var cv = null; try { cv = JSON.parse(localStorage.getItem("cvlibre.v1") || "null"); } catch (e) {}
+    var has = cv && (cv.title || cv.summary || (cv.exp || []).some(function (x) { return x && (x.role || x.desc); }));
+    var lt = null; try { lt = JSON.parse(localStorage.getItem("cvlibre.letter") || "null"); } catch (e) {}
+    var letter = lt && lt.body && String(lt.job || "").trim().toLowerCase() === String(o.title || "").trim().toLowerCase() ? lt.body : "";
+    var d = document.getElementById("ap-dlg"); if (d) d.remove();
+    d = document.createElement("dialog"); d.id = "ap-dlg"; d.className = "pass-dlg";
+    d.style.cssText = "max-width:560px;width:calc(100% - 24px);border:0;border-radius:16px;padding:20px";
+    var e2 = function (t) { return String(t || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    d.innerHTML = '<form method="dialog" style="margin:0"><h2 style="margin:0 0 6px">Postuler : ' + e2(o.title) + '</h2><p class="hint" style="margin:0 0 12px">' + e2(o.company || "") + (o.city ? " · " + e2(o.city) : "") + "</p>" +
+      (has ? '<p style="margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#eef2fb">📄 Votre CV CVLibre sera envoyé : <b>' + e2(cv.title || "CV") + '</b>. <a href="/creer-un-cv/?offre=1">Le modifier d\'abord</a></p>'
+           : '<p style="margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fdf0dc">Vous n\'avez pas encore de CV sur cet appareil. <a href="/creer-un-cv/?offre=1">Créer mon CV</a> (quelques minutes, gratuit), puis revenez sur cette offre.</p>') +
+      '<div class="fld"><label for="ap-n">Prénom et nom *</label><input id="ap-n" maxlength="120" autocomplete="name" value="' + e2(cv && cv.name) + '"></div>' +
+      '<div class="fld"><label for="ap-e">E-mail *</label><input id="ap-e" type="email" maxlength="200" autocomplete="email" value="' + e2(cv && cv.email) + '"></div>' +
+      '<div class="fld"><label for="ap-p">Téléphone</label><input id="ap-p" type="tel" maxlength="40" autocomplete="tel" value="' + e2(cv && cv.phone) + '"></div>' +
+      '<div class="fld"><label for="ap-m">Votre message ou lettre de motivation</label><textarea id="ap-m" rows="6" maxlength="6000" placeholder="Quelques lignes pour vous présenter au recruteur.">' + e2(letter) + '</textarea></div>' +
+      '<label class="rc-ok"><input type="checkbox" id="ap-ok"><span>J\'accepte que mon CV, mes coordonnées et mon message soient transmis à ' + e2(o.company || "ce recruteur") + ' pour cette candidature (voir la <a href="/confidentialite/" target="_blank">confidentialité</a>).</span></label>' +
+      '<p style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0"><button type="button" class="btn" id="ap-go"' + (has ? "" : " disabled") + '>Envoyer ma candidature</button><button type="button" class="btn btn-ghost" id="ap-x">Annuler</button></p><p class="hint" id="ap-msg" role="status" aria-live="polite"></p></form>';
+    document.body.appendChild(d); try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
+    var $ = function (s) { return d.querySelector(s); }, msg = $("#ap-msg");
+    $("#ap-x").onclick = function () { d.close(); d.remove(); };
+    $("#ap-go").onclick = function () {
+      var nm = $("#ap-n").value.trim(), em = $("#ap-e").value.trim();
+      if (nm.length < 2) { msg.textContent = "Indiquez votre prénom et votre nom."; $("#ap-n").focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)) { msg.textContent = "Indiquez un e-mail valide pour que le recruteur puisse vous répondre."; $("#ap-e").focus(); return; }
+      if (!$("#ap-ok").checked) { msg.textContent = "Cochez la case pour accepter l'envoi de votre candidature."; return; }
+      var c = {}; ["name", "title", "email", "phone", "city", "link", "summary", "skills", "hobbies", "exp", "edu", "langs"].forEach(function (k) { if (cv && cv[k]) c[k] = cv[k]; });
+      var b = this; b.disabled = true; b.textContent = "Envoi...";
+      fetch(SB + "rpc/job_apply", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_job: o.id, p_name: nm, p_email: em, p_phone: $("#ap-p").value.trim() || null, p_message: $("#ap-m").value.trim() || null, p_cv: c }) })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          if (j && j.ok) {
+            stat("job_apply", "cvl-" + o.id); hit("click");
+            try { window.CVLCAND && window.CVLCAND.later; var a = JSON.parse(localStorage.getItem("cvl_cand") || "[]"); if (!a.some(function (x) { return x && x.url === location.href && !x.del; })) { var dt = new Date(); a.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), co: (o.company || "Entreprise").slice(0, 120), job: (o.title || "").slice(0, 160), date: dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2), delay: 7, url: location.href, note: "Candidature envoyée sur CVLibre", st: "envoyee", u: Date.now() }); localStorage.setItem("cvl_cand", JSON.stringify(a)); } } catch (e) {}
+            $("form").innerHTML = '<h2 style="margin:0 0 8px">✅ Candidature envoyée</h2><p>' + (j.deja ? "Vous aviez déjà postulé à cette offre : votre candidature est bien chez le recruteur." : "Le recruteur la retrouve dans son espace CVLibre et vous répondra par e-mail ou par téléphone.") + ' Elle est ajoutée à <a href="/candidatures/">Mes candidatures</a>.</p><p><button type="button" class="btn" id="ap-end">Fermer</button></p>';
+            $("#ap-end").onclick = function () { d.close(); d.remove(); };
+          } else {
+            b.disabled = false; b.textContent = "Envoyer ma candidature";
+            msg.textContent = { offre: "Cette offre n'est plus disponible.", email: "Cet e-mail ne semble pas valide.", nom: "Indiquez votre prénom et votre nom.", cv: "Votre CV est trop long pour être envoyé.", limite: "Vous avez envoyé beaucoup de candidatures aujourd'hui. Réessayez demain." }[j && j.raison] || "L'envoi n'a pas marché. Réessayez.";
+          }
+        }).catch(function () { b.disabled = false; b.textContent = "Envoyer ma candidature"; msg.textContent = "Pas de connexion, réessayez."; });
+    };
+  }
 })();

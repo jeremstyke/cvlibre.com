@@ -21,7 +21,7 @@
     d.siret = d.siret ? d.siret.replace(/\s/g, "") : null;
     if (!d.company || !d.title || !d.city || !d.description) { msg.textContent = "Remplissez l'entreprise, l'intitulé, la ville et la description."; return; }
     if (d.description.length < 80) { msg.textContent = "La description est trop courte : décrivez les missions et le profil recherché (80 caractères minimum)."; return; }
-    if (!d.apply_url && !d.apply_email) { msg.textContent = "Indiquez un lien ou un e-mail pour que les candidats puissent postuler."; return; }
+    /* 30 déc 2026 : lien et e-mail facultatifs, les candidats peuvent postuler directement sur CVLibre */
     if (d.apply_url && !/^https?:\/\//.test(d.apply_url)) { msg.textContent = "Le lien pour postuler doit commencer par https://"; return; }
     if (d.siret && !/^\d{14}$/.test(d.siret)) { msg.textContent = "Le SIRET doit contenir 14 chiffres."; return; }
     if (!$("#rc-legal").checked) { msg.textContent = "Cochez la case de certification pour envoyer l'offre."; return; }
@@ -64,6 +64,10 @@
           $("#rc-form").scrollIntoView({ behavior: "smooth", block: "start" });
         });
         acts.appendChild(ed);
+        var cb = document.createElement("button"); cb.type = "button"; cb.className = "btn btn-sm"; cb.textContent = "Candidatures"; acts.appendChild(cb);
+        var cbox = document.createElement("div"); cbox.className = "rc-cands"; cbox.hidden = true; cbox.style.cssText = "flex-basis:100%;margin-top:8px";
+        cb.addEventListener("click", function () { cbox.hidden = !cbox.hidden; if (!cbox.hidden) cands(o, cbox, cb); });
+        A.sb.from("job_applications").select("id", { count: "exact", head: true }).eq("job_post_id", o.id).then(function (x) { if (!x.error && typeof x.count === "number") cb.textContent = "Candidatures (" + x.count + ")"; });
         if (o.status !== "closed") {
           var cl = document.createElement("button"); cl.type = "button"; cl.className = "btn btn-ghost btn-sm"; cl.textContent = "Retirer";
           cl.addEventListener("click", function () {
@@ -72,8 +76,44 @@
           });
           acts.appendChild(cl);
         }
-        d.appendChild(t); d.appendChild(acts); box.appendChild(d);
+        d.style.flexWrap = "wrap"; d.appendChild(t); d.appendChild(acts); d.appendChild(cbox); box.appendChild(d);
       });
+    });
+  }
+  /* 30 déc 2026 (Jeremy) : les candidatures reçues sur CVLibre pour chaque offre (CV, coordonnées, message) */
+  var CST = { nouvelle: "Nouvelle", vue: "Vue", retenue: "Retenue", refusee: "Refusée" };
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function cvHtml(c) {
+    if (!c) return "<p class='hint'>CV non fourni.</p>";
+    var h = "<div style='background:#fff;border:1px solid #cfd6e2;border-radius:10px;padding:12px;margin:8px 0'>";
+    h += "<b>" + esc(c.name) + "</b>" + (c.title ? " · " + esc(c.title) : "") + "<br><span class='hint'>" + esc([c.city, c.email, c.phone, c.link].filter(Boolean).join(" · ")) + "</span>";
+    if (c.summary) h += "<p style='margin:8px 0'>" + esc(c.summary) + "</p>";
+    if ((c.exp || []).some(function (e) { return e && (e.role || e.company); })) { h += "<p style='margin:8px 0 2px'><b>Expériences</b></p>"; (c.exp || []).forEach(function (e) { if (!e || !(e.role || e.company)) return; h += "<p style='margin:0 0 6px'>" + esc(e.role) + (e.company ? " · " + esc(e.company) : "") + (e.from || e.to ? " <span class='hint'>(" + esc([e.from, e.to].filter(Boolean).join(" - ")) + ")</span>" : "") + (e.desc ? "<br><span style='white-space:pre-line'>" + esc(e.desc) + "</span>" : "") + "</p>"; }); }
+    if ((c.edu || []).some(function (e) { return e && (e.degree || e.school); })) { h += "<p style='margin:8px 0 2px'><b>Formation</b></p>"; (c.edu || []).forEach(function (e) { if (!e || !(e.degree || e.school)) return; h += "<p style='margin:0 0 4px'>" + esc(e.degree) + (e.school ? " · " + esc(e.school) : "") + (e.to ? " <span class='hint'>(" + esc(e.to) + ")</span>" : "") + "</p>"; }); }
+    if (c.skills) h += "<p style='margin:8px 0 2px'><b>Compétences</b></p><p style='margin:0'>" + esc(c.skills) + "</p>";
+    if ((c.langs || []).some(function (l) { return l && l.name; })) h += "<p style='margin:8px 0 2px'><b>Langues</b></p><p style='margin:0'>" + (c.langs || []).filter(function (l) { return l && l.name; }).map(function (l) { return esc(l.name) + (l.level ? " (" + esc(l.level) + ")" : ""); }).join(", ") + "</p>";
+    return h + "</div>";
+  }
+  function cands(o, box, btn) {
+    box.innerHTML = "<p class='hint'>Chargement des candidatures...</p>";
+    A.sb.from("job_applications").select("*").eq("job_post_id", o.id).order("created_at", { ascending: false }).then(function (r) {
+      if (r.error) { box.innerHTML = "<p class='hint'>Chargement impossible pour le moment.</p>"; return; }
+      if (!r.data.length) { box.innerHTML = "<p class='hint'>Aucune candidature pour l'instant. Les candidats postulent avec leur CV CVLibre depuis la page de l'offre.</p>"; return; }
+      box.innerHTML = "";
+      r.data.forEach(function (a) {
+        var c = document.createElement("details"); c.style.cssText = "background:#f6f8fc;border-radius:10px;padding:10px 12px;margin:0 0 8px";
+        c.innerHTML = "<summary style='cursor:pointer'><b>" + esc(a.name) + "</b> · " + new Date(a.created_at).toLocaleDateString("fr-FR") + " · <span class='st'>" + esc(CST[a.status] || a.status) + "</span></summary>" +
+          "<p style='margin:8px 0'>✉️ <a href='mailto:" + esc(a.email) + "?subject=" + encodeURIComponent("Votre candidature : " + o.title) + "'>" + esc(a.email) + "</a>" + (a.phone ? " · 📞 <a href='tel:" + esc(a.phone.replace(/\s/g, "")) + "'>" + esc(a.phone) + "</a>" : "") + "</p>" +
+          (a.message ? "<p style='margin:8px 0;white-space:pre-line'>" + esc(a.message) + "</p>" : "") + cvHtml(a.cv) +
+          "<div class='rc-acts'><select aria-label='Statut de la candidature'>" + Object.keys(CST).map(function (k) { return "<option value='" + k + "'" + (k === a.status ? " selected" : "") + ">" + CST[k] + "</option>"; }).join("") + "</select>" +
+          "<button type='button' class='link-btn' data-del>Supprimer</button></div>";
+        c.addEventListener("toggle", function () { if (c.open && a.status === "nouvelle") { a.status = "vue"; A.sb.from("job_applications").update({ status: "vue" }).eq("id", a.id).then(function () {}); c.querySelector(".st").textContent = CST.vue; c.querySelector("select").value = "vue"; } });
+        c.querySelector("select").onchange = function () { var v = this.value; A.sb.from("job_applications").update({ status: v }).eq("id", a.id).then(function (x) { if (!x.error) { a.status = v; c.querySelector(".st").textContent = CST[v]; } }); };
+        var del = c.querySelector("[data-del]");
+        del.onclick = function () { if (del.dataset.arm !== "1") { del.dataset.arm = "1"; del.textContent = "Confirmer la suppression"; return; } A.sb.from("job_applications").delete().eq("id", a.id).then(function (x) { if (!x.error) { c.remove(); } }); };
+        box.appendChild(c);
+      });
+      btn.textContent = "Candidatures (" + r.data.length + ")";
     });
   }
   $("#rc-login").addEventListener("click", function () { A.open(); });
