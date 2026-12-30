@@ -8,9 +8,10 @@
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <title>Recruteurs : publiez vos offres d'emploi gratuitement | CVLibre</title>
-<meta name="description" content="Publiez gratuitement vos offres d'emploi sur CVLibre : elles sont proposées aux candidats dont le CV correspond, avec une page visible sur Google.">
+<meta name="description" content="Publiez gratuitement vos offres d'emploi sur CVLibre : elles sont proposées aux candidats dont le CV correspond, et vous recevez leurs candidatures (CV, coordonnées, message) dans votre espace.">
 <link rel="canonical" href="https://cvlibre.com/recruteurs/">
 
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Est-ce vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La publication d'offres et la réception des candidatures sont gratuites pour l'instant, sans carte bancaire et sans engagement."}}, {"@type": "Question", "name": "Combien de temps mon offre reste-t-elle en ligne ?", "acceptedAnswer": {"@type": "Answer", "text": "60 jours après sa validation. Vous pouvez la modifier, la retirer ou la republier à tout moment depuis votre espace."}}, {"@type": "Question", "name": "Pourquoi mon offre est-elle vérifiée ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour protéger les candidats : CVLibre refuse les offres trompeuses, illégales, discriminatoires ou qui demandent de l'argent aux candidats. La vérification est faite rapidement, en général dans la journée."}}, {"@type": "Question", "name": "Comment les candidats postulent-ils ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec leur CV CVLibre, en un clic, depuis la page de votre offre. Vous pouvez aussi indiquer votre propre lien ou votre e-mail si vous préférez recevoir les candidatures ailleurs."}}, {"@type": "Question", "name": "Que deviennent les candidatures reçues ?", "acceptedAnswer": {"@type": "Answer", "text": "Elles restent dans votre espace, visibles par vous seul. Vous ne devez les utiliser que pour ce recrutement, et vous pouvez les supprimer à tout moment."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -32,7 +33,7 @@
 
 <main id="main" class="wrap sp rc">
   <nav class="mode-sw" hidden aria-label="Choisir mon espace"><a href="/mon-espace/">👤 Candidat</a><a href="/recruteurs/" aria-current="page">🏢 Recruteur</a></nav>
-  <h1>Recruteurs : publiez vos offres gratuitement</h1>
+  <h1>Recrutez gratuitement sur CVLibre</h1>
   <p class="lead">Vos offres d'emploi sont proposées aux candidats dont le CV correspond, dans « Mes offres du jour », et apparaissent dans les recherches d'offres de CVLibre. Chaque candidat peut adapter son CV et sa lettre à votre annonce en un clic.</p>
   <ul class="rc-perks">
     <li><strong>Visible sur Google</strong> : chaque offre a sa propre page, lisible par Google pour ses résultats emploi.</li>
@@ -40,6 +41,24 @@
     <li><strong>Vérifiée</strong> : chaque offre est relue par CVLibre avant d'être publiée, pour protéger les candidats.</li>
     <li><strong>Simple</strong> : les candidats postulent avec leur CV CVLibre en un clic, et vous retrouvez leurs candidatures (CV, coordonnées, message) dans votre espace. Vous pouvez aussi indiquer votre propre lien ou e-mail.</li>
   </ul>
+  <p><a class="btn" href="#rc-start">Publier une offre gratuitement</a></p>
+
+  <section class="lt-card sp-sec">
+    <h2>Comment ça marche</h2>
+    <ol style="padding-left:20px;line-height:1.6;margin:0">
+      <li><strong>Vous publiez votre offre</strong> en 3 minutes : poste, ville, contrat, salaire et description. Un compte gratuit, sans mot de passe, suffit.</li>
+      <li><strong>CVLibre la vérifie</strong> puis la met en ligne pour 60 jours. Elle a sa propre page, visible sur Google.</li>
+      <li><strong>Les bons candidats la voient en premier</strong> : CVLibre la propose aux personnes dont le CV correspond, dans leurs offres du jour, avant les offres des autres sites.</li>
+      <li><strong>Vous recevez les candidatures dans votre espace</strong> : le CV, les coordonnées et le message de chaque candidat, avec un statut (nouvelle, vue, retenue, refusée). Vous répondez par e-mail ou par téléphone.</li>
+    </ol>
+  </section>
+
+  <section class="lt-card sp-sec">
+    <h2>Pour qui ?</h2>
+    <p style="margin:0">Pour les commerces, artisans, restaurants, PME, associations et agences qui recrutent en France, en CDI, CDD, intérim, saisonnier, alternance ou stage. Pas besoin de logiciel de recrutement : tout se passe dans votre espace CVLibre, gratuitement.</p>
+  </section>
+
+  <div id="rc-start"></div>
   <div id="rc-out" hidden>
     <p>Connectez-vous pour publier une offre. Pas de mot de passe : un lien de connexion arrive par e-mail.</p>
     <p><button type="button" class="btn" id="rc-login">Se connecter ou créer mon compte</button></p>
@@ -74,6 +93,15 @@
       <div class="sp-list" id="rc-list"></div>
     </section>
   </div>
+
+  <section class="lt-card sp-sec faq">
+    <h2>Questions des recruteurs</h2>
+    <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. La publication d'offres et la réception des candidatures sont gratuites pour l'instant, sans carte bancaire et sans engagement.</p></details>
+    <details><summary>Combien de temps mon offre reste-t-elle en ligne ?</summary><p>60 jours après sa validation. Vous pouvez la modifier, la retirer ou la republier à tout moment depuis votre espace.</p></details>
+    <details><summary>Pourquoi mon offre est-elle vérifiée ?</summary><p>Pour protéger les candidats : CVLibre refuse les offres trompeuses, illégales, discriminatoires ou qui demandent de l'argent aux candidats. La vérification est faite rapidement, en général dans la journée.</p></details>
+    <details><summary>Comment les candidats postulent-ils ?</summary><p>Avec leur CV CVLibre, en un clic, depuis la page de votre offre. Vous pouvez aussi indiquer votre propre lien ou votre e-mail si vous préférez recevoir les candidatures ailleurs.</p></details>
+    <details><summary>Que deviennent les candidatures reçues ?</summary><p>Elles restent dans votre espace, visibles par vous seul. Vous ne devez les utiliser que pour ce recrutement, et vous pouvez les supprimer à tout moment.</p></details>
+  </section>
   <p class="hint">Une question ? <a href="mailto:contact@cvlibre.com">contact@cvlibre.com</a>. CVLibre peut refuser ou retirer une offre trompeuse, illégale ou discriminatoire.</p>
 </main>
 <dialog class="pass-dlg" id="acc-dlg" aria-labelledby="acc-title">
@@ -111,6 +139,7 @@
       <a class="foot-lm" href="/lettre-de-motivation/">Lettre de motivation</a>
       <a href="/candidatures/">Suivi de candidatures</a>
       <a href="/offres-emploi/">Offres d'emploi</a>
+      <a href="/recruteurs/">Recruteurs</a>
       <a href="/blog/">Conseils CV</a>
       <a href="/modele-cv-word/">Modèles de CV Word</a>
       <a href="/soutenir/">Mentions légales</a>
