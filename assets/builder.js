@@ -339,7 +339,7 @@
     try { var t = +localStorage.getItem("cvlibre.afterAsk") || 0; if (Date.now() - t < 864e5) return; localStorage.setItem("cvlibre.afterAsk", String(Date.now())); } catch (e) {}
     asked = true;
     /* 17 déc 2026 (Jeremy) : après le CV, proposer la lettre et les offres d'emploi (titre et ville du CV) */
-    var ao = $("#after-offres"); if (ao) { var qs = new URLSearchParams(); if ((S.title || "").trim()) qs.set("q", S.title.trim()); if ((S.city || "").trim()) qs.set("ville", S.city.trim()); ao.href = "/offres-emploi/" + (qs.toString() ? "?" + qs.toString() : ""); }
+    var ao = $("#after-offres"); if (ao) { var qs = new URLSearchParams(); if ((S.title || "").trim()) qs.set("q", S.title.trim()); if ((S.city || "").trim()) qs.set("ville", S.city.trim()); ao.href = "/mes-offres/?src=apres_pdf"; /* 30 déc 2026 (Jeremy) : CVLibre devient un site d'offres d'emploi, l'après-PDF mène à Mes offres du jour */ }
     var ab = $("#acc-btn"), logged = ab && /compte/i.test(ab.textContent || "");
     $("#after-acc").hidden = !ab || ab.hidden || logged;
     var tpDone = 0; try { tpDone = +localStorage.getItem("cvlibre.tp") || 0; } catch (e) {}

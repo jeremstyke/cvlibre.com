@@ -54,18 +54,42 @@
     return Math.max(30, Math.min(96, Math.round(35 + Math.min(60, s * 60 / Math.max(12, Math.min(40, h / 3 + tw.length * 3))))));
   }
 
+  /* --- offres publiées par les recruteurs sur CVLibre (validées), proposées en premier --- */
+  var SB = "https://zltqrnflowxkycrjmhbx.supabase.co/rest/v1/job_posts", PUB = "sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr", ownAll = null;
+  function fold(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function own() {
+    if (ownAll) return Promise.resolve(ownAll);
+    return fetch(SB + "?select=id,company,title,city,salary,description,apply_url,apply_email&country=eq.FR&status=eq.approved&expires_at=gt." + encodeURIComponent(new Date().toISOString()) + "&order=approved_at.desc&limit=200", { headers: { apikey: PUB } })
+      .then(function (r) { return r.ok ? r.json() : []; }, function () { return []; })
+      .then(function (l) { ownAll = (Array.isArray(l) ? l : []).map(function (o) { return { own: true, oid: o.id, titre: o.title, entreprise: o.company, lieu: o.city, salaire: o.salary || "", desc: o.description, url: o.apply_url || ("mailto:" + o.apply_email + "?subject=" + encodeURIComponent("Candidature : " + o.title)) }; }); return ownAll; });
+  }
+  function ownMatch(l) {
+    var ws = fold(cur.q).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2; }), v = fold(cur.ville).replace(/[^a-z0-9]/g, "");
+    return l.filter(function (o) { return (!ws.length || ws.some(function (w) { return fold(o.titre + " " + o.desc).indexOf(w) > -1; })) && (!v || fold(o.lieu).replace(/[^a-z0-9]/g, "").indexOf(v) > -1); }).slice(0, 10);
+  }
+  function srcName(u) {
+    var h = ""; try { h = new URL(u).hostname.replace(/^www\./, ""); } catch (e) {}
+    var K = { careerjet: "Careerjet", francetravail: "France Travail", "pole-emploi": "France Travail", jooble: "Jooble", labonnealternance: "La bonne alternance", indeed: "Indeed", hellowork: "HelloWork", linkedin: "LinkedIn", welcometothejungle: "Welcome to the Jungle", apec: "Apec", monster: "Monster", meteojob: "Meteojob", jobteaser: "JobTeaser" };
+    for (var k in K) if (h.indexOf(k) > -1) return K[k];
+    return h || "site partenaire";
+  }
+
   /* --- recherche --- */
   var P = lsg("cvlibre.mo", {}), cur = { q: "", ville: "", page: 0 }, list = [], more = false;
   function cands() { var a = lsg("cvl_cand", []); return Array.isArray(a) ? a : []; }
   function search(next) {
     if (!next) { cur.page = 0; list = []; $("#mo-list").innerHTML = '<p class="mo-wait">Recherche des offres' + (cur.q ? " « " + esc(cur.q) + " »" : "") + (cur.ville ? " à " + esc(cur.ville) : "") + "...</p>"; }
     $("#mo-more").hidden = true;
-    fetch(AI + "/jobs", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q: cur.q, ville: cur.ville, page: cur.page }) })
-      .then(function (r) { return r.json(); }).then(function (j) {
-        if (j.error) throw j;
+    Promise.all([
+      fetch(AI + "/jobs", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q: cur.q, ville: cur.ville, page: cur.page }) }).then(function (r) { return r.json(); }).catch(function () { return { offres: [] }; }),
+      next ? Promise.resolve([]) : own().then(ownMatch)
+    ]).then(function (res) {
+        var j = res[0] || {}, mine = res[1] || [];
+        if (j.error && !mine.length) throw j;
         var seen = {}; list.forEach(function (o) { seen[o.url] = 1; });
+        mine.forEach(function (o) { if (!seen[o.url]) { o.s = hasCv ? score(o, cur.q) : null; list.push(o); seen[o.url] = 1; } });
         (j.offres || []).forEach(function (o) { if (o.url && !seen[o.url]) { o.s = hasCv ? score(o, cur.q) : null; list.push(o); } });
-        if (hasCv) list.sort(function (a, b) { return b.s - a.s; });
+        if (hasCv) list.sort(function (a, b) { return (b.own ? 1 : 0) - (a.own ? 1 : 0) || b.s - a.s; });
         more = (j.offres || []).length >= 10 && cur.page < 5; render();
         if (!next) stat("mo_recherche", list.length ? "ok" : "vide");
       }).catch(function () { $("#mo-list").innerHTML = '<p class="mo-err">La recherche n\'a pas marché. Réessayez dans un instant.</p>'; });
@@ -76,7 +100,7 @@
     var done = {}; cands().forEach(function (c) { if (c && !c.del && c.url) done[c.url] = 1; });
     el.innerHTML = list.map(function (o, i) {
       var sc = o.s == null ? "" : '<div class="mo-s' + (o.s >= 70 ? "" : o.s >= 55 ? " m" : " l") + '" title="Correspondance estimée avec votre CV">' + o.s + "</div>";
-      return '<article class="mo-o"' + (o.s == null ? ' style="grid-template-columns:1fr"' : "") + ">" + sc + "<div><h3>" + esc(o.titre) + '</h3><div class="mo-meta">' + esc([o.entreprise, o.lieu, o.salaire].filter(Boolean).join(" · ")) + '</div><p class="mo-ex">' + esc(o.desc) + "</p>" +
+      return '<article class="mo-o"' + (o.s == null ? ' style="grid-template-columns:1fr"' : "") + ">" + sc + "<div>" + (o.own ? '<span class="mo-src own">Publiée sur CVLibre</span>' : '<span class="mo-src">Offre externe · ' + esc(srcName(o.url)) + "</span>") + "<h3>" + esc(o.titre) + '</h3><div class="mo-meta">' + esc([o.entreprise, o.lieu, o.salaire].filter(Boolean).join(" · ")) + '</div><p class="mo-ex">' + esc(o.desc) + "</p>" +
         (done[o.url] ? '<span class="mo-done">✓ Dans Mes candidatures</span>' : '<button class="btn btn-sm" type="button" data-prep="' + i + '">Préparer ma candidature</button>') + "</div></article>";
     }).join("");
     $("#mo-more").hidden = !more;

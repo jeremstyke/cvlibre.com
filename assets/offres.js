@@ -23,10 +23,18 @@
   function handoff(o) {
     try { localStorage.setItem(OK, JSON.stringify({ titre: o.titre, entreprise: o.entreprise, lieu: o.lieu, ad: (o.titre + (o.entreprise ? " - " + o.entreprise : "") + (o.lieu ? " - " + o.lieu : "") + (o.contrat ? " - " + o.contrat : "") + "\n\n" + o.desc).slice(0, 5000), url: o.url, at: Date.now() })); } catch (e) {}
   }
+  /* 30 déc 2026 (Jeremy) : chaque offre indique sa provenance : « Publiée sur CVLibre » ou « Offre externe » et le site. */
+  function srcName(u) {
+    var h = ""; try { h = new URL(u).hostname.replace(/^www\./, ""); } catch (e) {}
+    var K = { "careerjet": "Careerjet", "francetravail": "France Travail", "pole-emploi": "France Travail", "jooble": "Jooble", "labonnealternance": "La bonne alternance", "indeed": "Indeed", "hellowork": "HelloWork", "linkedin": "LinkedIn", "welcometothejungle": "Welcome to the Jungle", "apec": "Apec", "monster": "Monster", "meteojob": "Meteojob", "jobteaser": "JobTeaser" };
+    for (var k in K) if (h.indexOf(k) > -1) return K[k];
+    return h || "site partenaire";
+  }
   function card(o) {
     offres[o.id] = o;
     var c = el("article", "jb-card lt-card");
     if (o.own) { hit(o.id, "view"); c.classList.add("jb-own"); c.dataset.oid = String(o.id).replace(/^cvl-/, ""); c.appendChild(el("p", "jb-badge", "Publiée sur CVLibre · offre vérifiée")); }
+    else c.appendChild(el("p", "jb-badge jb-ext", "Offre externe · " + srcName(o.url)));
     var h = el("h2", "jb-t", o.titre); c.appendChild(h);
     var m = el("p", "jb-meta", [o.entreprise, o.lieu].filter(Boolean).join(" · ") || "Entreprise non précisée"); c.appendChild(m);
     var tags = el("p", "jb-tags");

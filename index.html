@@ -51,7 +51,7 @@
       <a href="/lettre-de-motivation/">Lettre de motivation</a>
       <a href="/offres-emploi/">Offres d'emploi</a>
       <a href="/candidatures/">Mes candidatures</a>
-      <a href="/blog/">Conseils</a>
+      <a href="/mes-offres/">Mes offres</a>
       <a href="/#questions">Questions fréquentes</a>
       <a class="btn btn-ghost btn-sm" id="nav-acc" href="/creer-un-cv/?connexion=1" rel="nofollow">Se connecter</a>
       <a class="btn btn-ghost btn-sm" id="nav-out" href="#" hidden>Se déconnecter</a>
@@ -64,14 +64,14 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div>
-        <p class="hero-kicker">✨ 100 % gratuit, sans inscription</p>
-        <h1>Créez votre CV gratuitement, en quelques minutes.</h1>
-        <p class="lead">Remplissez vos informations, votre CV se met en page en direct. Vous choisissez parmi 4 modèles et vous le téléchargez en PDF ou en Word.</p>
+        <p class="hero-kicker">✨ CV gratuit et offres d'emploi faites pour vous</p>
+        <h1>Créez votre CV gratuit, on vous trouve les offres qui vous correspondent.</h1>
+        <p class="lead">Faites votre CV en quelques minutes, en PDF ou en Word. Ensuite, CVLibre cherche les offres d'emploi des grands sites, les classe selon votre profil et prépare chaque candidature : CV adapté et lettre de motivation.</p>
         <div class="hero-cta">
           <a class="btn" href="/creer-un-cv/">Créer mon CV gratuitement</a>
-          <a class="btn btn-ghost" href="/lettre-de-motivation/">Écrire ma lettre de motivation</a>
+          <a class="btn btn-ghost" href="/mes-offres/?src=accueil">Voir mes offres du jour</a>
         </div>
-        <p class="hero-plus"><a href="/offres-emploi/">💼 Offres d'emploi près de chez vous</a><a href="/candidatures/">🔔 Suivi de candidatures</a><a href="/salaire-brut-net/">💶 Salaire brut en net</a></p>
+        <p class="hero-plus"><a href="/lettre-de-motivation/">✉️ Lettre de motivation</a><a href="/offres-emploi/">💼 Toutes les offres d'emploi</a><a href="/candidatures/">🔔 Suivi de candidatures</a><a href="/salaire-brut-net/">💶 Salaire brut en net</a></p>
         <p class="hero-note"><strong>Gratuit, vraiment :</strong> pas d'inscription, pas d'abonnement, pas de carte bancaire. Et aucune mention CVLibre sur votre CV.</p>
         <p class="hero-note" id="cv-total" hidden></p>
         <script>/* 15 déc 2026 (Jeremy) : compteur réel des CV téléchargés, affiché seulement à partir de 500 */(function(){try{fetch("https://zltqrnflowxkycrjmhbx.supabase.co/rest/v1/rpc/cv_total",{method:"POST",headers:{"apikey":"sb_publishable_KVXGhm7oHvaymjzOZyfp6A_03X6EcXr","Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){if(typeof n==="number"&&n>=500){var e=document.getElementById("cv-total");e.textContent="📄 Déjà "+n.toLocaleString("fr-FR")+" CV téléchargés sur CVLibre.";e.hidden=false}}).catch(function(){})}catch(e){}})();</script>
@@ -86,7 +86,7 @@
       <ol class="pc-g">
         <li><a class="pc-c" href="/creer-un-cv/"><span class="pc-n">1</span><b>Faites votre CV</b><span>4 modèles, 16 couleurs, aperçu en direct. Téléchargez-le en PDF ou en Word, sans filigrane.</span><em>Créer mon CV</em></a></li>
         <li><a class="pc-c" href="/lettre-de-motivation/"><span class="pc-n">2</span><b>Écrivez votre lettre</b><span>Vos coordonnées sont reprises de votre CV. Écrivez-la vous-même ou avec l'aide de l'IA.</span><em>Écrire ma lettre</em></a></li>
-        <li><a class="pc-c" href="/offres-emploi/"><span class="pc-n">3</span><b>Postulez</b><span>Des offres d'emploi par métier et par ville, avec votre CV et votre lettre adaptés à chaque offre.</span><em>Voir les offres</em></a></li>
+        <li><a class="pc-c" href="/mes-offres/?src=etapes"><span class="pc-n">3</span><b>Postulez aux offres faites pour vous</b><span>CVLibre cherche les offres des grands sites, les classe selon votre CV et prépare votre CV adapté et votre lettre pour chacune.</span><em>Voir mes offres du jour</em></a></li>
         <li><a class="pc-c" href="/candidatures/"><span class="pc-n">4</span><b>Suivez vos candidatures</b><span>Retrouvez tous vos envois, vos entretiens et vos réponses. CVLibre vous rappelle quand relancer.</span><em>Suivre mes candidatures</em></a></li>
       </ol>
       <div class="vid-yt" style="max-width:720px;margin:28px auto 0">
@@ -145,7 +145,7 @@
 
   <section class="section" id="metiers">
     <div class="wrap">
-      <h2>Des exemples de CV par métier</h2>
+      <details class="metiers-d"><summary style="cursor:pointer;font-weight:700;font-size:1.05rem">Exemples de CV par métier</summary>
       <p class="lead-s">Un exemple à adapter et des conseils concrets pour votre poste.</p>
       <ul class="jobs">
         <li><a href="/blog/cv-serveur/">CV serveur / serveuse</a></li>
@@ -198,6 +198,7 @@
         <li><a href="/blog/cv-teleconseiller/">CV téléconseiller</a></li>
         <li><a href="/blog/">Tous les conseils CV</a></li>
       </ul>
+      </details>
     </div>
   </section>
 
