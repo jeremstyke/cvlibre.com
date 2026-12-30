@@ -5,7 +5,7 @@
   var A = window.CVAUTH;
   if (!A) { $("#rc-out").hidden = false; return; }
   var F = { company: "#rc-company", siret: "#rc-siret", title: "#rc-title", city: "#rc-city", contract: "#rc-contract", hours: "#rc-hours", salary: "#rc-salary", contact_name: "#rc-contact", description: "#rc-desc", apply_url: "#rc-url", apply_email: "#rc-email" };
-  var msg = $("#rc-msg"), editId = null;
+  var msg = $("#rc-msg"), editId = null, first = true;
   var ST = { pending: "En cours de vérification", approved: "En ligne", rejected: "Refusée", closed: "Retirée" };
   function stat(e) { try { window.CVSTAT && window.CVSTAT(e); } catch (er) {} }
   function val(k) { return $(F[k]).value.trim(); }
@@ -32,20 +32,27 @@
       if (r.error) { msg.textContent = /trop d'offres/.test(r.error.message || "") ? "Vous avez publié beaucoup d'offres aujourd'hui. Réessayez demain." : "L'envoi a échoué. Vérifiez les champs et réessayez."; return; }
       stat(editId ? "rc_edit" : "rc_post");
       msg.textContent = "Merci ! Votre offre est en cours de vérification. Elle sera en ligne dès qu'elle aura été validée.";
-      reset(); load();
+      reset(); load(); tab("offers"); msg.textContent = ""; showDone();
     });
   });
+  function showDone() {
+    var p = document.createElement("p"); p.className = "db-done"; p.setAttribute("role", "status");
+    p.textContent = "Merci ! Votre offre est en cours de vérification. Elle sera en ligne dès qu'elle aura été validée, en général dans la journée.";
+    var l = $("#p-offers"); l.insertBefore(p, l.firstChild); setTimeout(function () { p.remove(); }, 12000);
+  }
   function load() {
     var box = $("#rc-list"); box.textContent = "";
     A.sb.from("job_posts").select("*, job_post_stats(views, clicks)").eq("user_id", A.user().id).order("created_at", { ascending: false }).then(function (r) {
       if (r.error) { box.appendChild(Object.assign(document.createElement("p"), { className: "hint", textContent: "Chargement impossible pour le moment." })); return; }
-      if (!r.data.length) { box.appendChild(Object.assign(document.createElement("p"), { className: "hint", textContent: "Aucune offre pour l'instant." })); return; }
+      kpi(r.data);
+      if (first) { first = false; tab(r.data.length && location.hash !== "#rc-start" ? "offers" : "new"); }
+      if (!r.data.length) { box.appendChild(Object.assign(document.createElement("p"), { className: "hint", textContent: "Aucune offre pour l'instant. Publiez votre première offre, c'est gratuit." })); return; }
       r.data.forEach(function (o) {
         var expired = o.status === "approved" && o.expires_at && new Date(o.expires_at) < new Date();
         var d = document.createElement("div"); d.className = "sp-row";
         var t = document.createElement("div"); t.className = "sp-t";
         var a = document.createElement("strong"); a.textContent = o.title + " · " + o.city;
-        var s = document.createElement("span");
+        var s = document.createElement("span"); s.className = "rc-st rc-st-" + (expired ? "closed" : o.status);
         s.textContent = (expired ? "Expirée" : ST[o.status] || o.status) + (o.status === "approved" && !expired ? " jusqu'au " + new Date(o.expires_at).toLocaleDateString("fr-FR") : "") + (o.status === "rejected" && o.reject_reason ? " : " + o.reject_reason : "");
         t.appendChild(a); t.appendChild(s);
         var js = o.job_post_stats; js = Array.isArray(js) ? js[0] : js;
@@ -61,7 +68,7 @@
           editId = o.id; Object.keys(F).forEach(function (k) { $(F[k]).value = o[k] || (k === "contract" ? "CDI" : ""); });
           $("#rc-legal").checked = false; $("#rc-form-title").textContent = "Modifier l'offre"; $("#rc-send").textContent = "Envoyer la modification";
           $("#rc-cancel").hidden = false; msg.textContent = "Après modification, l'offre repasse en vérification avant d'être de nouveau en ligne.";
-          $("#rc-form").scrollIntoView({ behavior: "smooth", block: "start" });
+          tab("new"); $("#rc-form").scrollIntoView({ behavior: "smooth", block: "start" });
         });
         acts.appendChild(ed);
         var cb = document.createElement("button"); cb.type = "button"; cb.className = "btn btn-sm"; cb.textContent = "Candidatures"; acts.appendChild(cb);
@@ -94,15 +101,9 @@
     if ((c.langs || []).some(function (l) { return l && l.name; })) h += "<p style='margin:8px 0 2px'><b>Langues</b></p><p style='margin:0'>" + (c.langs || []).filter(function (l) { return l && l.name; }).map(function (l) { return esc(l.name) + (l.level ? " (" + esc(l.level) + ")" : ""); }).join(", ") + "</p>";
     return h + "</div>";
   }
-  function cands(o, box, btn) {
-    box.innerHTML = "<p class='hint'>Chargement des candidatures...</p>";
-    A.sb.from("job_applications").select("*").eq("job_post_id", o.id).order("created_at", { ascending: false }).then(function (r) {
-      if (r.error) { box.innerHTML = "<p class='hint'>Chargement impossible pour le moment.</p>"; return; }
-      if (!r.data.length) { box.innerHTML = "<p class='hint'>Aucune candidature pour l'instant. Les candidats postulent avec leur CV CVLibre depuis la page de l'offre.</p>"; return; }
-      box.innerHTML = "";
-      r.data.forEach(function (a) {
-        var c = document.createElement("details"); c.style.cssText = "background:#f6f8fc;border-radius:10px;padding:10px 12px;margin:0 0 8px";
-        c.innerHTML = "<summary style='cursor:pointer'><b>" + esc(a.name) + "</b> · " + new Date(a.created_at).toLocaleDateString("fr-FR") + " · <span class='st'>" + esc(CST[a.status] || a.status) + "</span></summary>" +
+  function appRow(a, o, withJob) {
+        var c = document.createElement("details"); c.className = "rc-app";
+        c.innerHTML = "<summary style='cursor:pointer'><b>" + esc(a.name) + "</b>" + (withJob ? " · " + esc(o.title) : "") + " · " + new Date(a.created_at).toLocaleDateString("fr-FR") + " · <span class='st'>" + esc(CST[a.status] || a.status) + "</span></summary>" +
           "<p style='margin:8px 0'>✉️ <a href='mailto:" + esc(a.email) + "?subject=" + encodeURIComponent("Votre candidature : " + o.title) + "'>" + esc(a.email) + "</a>" + (a.phone ? " · 📞 <a href='tel:" + esc(a.phone.replace(/\s/g, "")) + "'>" + esc(a.phone) + "</a>" : "") + "</p>" +
           (a.message ? "<p style='margin:8px 0;white-space:pre-line'>" + esc(a.message) + "</p>" : "") + cvHtml(a.cv) +
           "<div class='rc-acts'><select aria-label='Statut de la candidature'>" + Object.keys(CST).map(function (k) { return "<option value='" + k + "'" + (k === a.status ? " selected" : "") + ">" + CST[k] + "</option>"; }).join("") + "</select>" +
@@ -111,16 +112,55 @@
         c.querySelector("select").onchange = function () { var v = this.value; A.sb.from("job_applications").update({ status: v }).eq("id", a.id).then(function (x) { if (!x.error) { a.status = v; c.querySelector(".st").textContent = CST[v]; } }); };
         var del = c.querySelector("[data-del]");
         del.onclick = function () { if (del.dataset.arm !== "1") { del.dataset.arm = "1"; del.textContent = "Confirmer la suppression"; return; } A.sb.from("job_applications").delete().eq("id", a.id).then(function (x) { if (!x.error) { c.remove(); } }); };
-        box.appendChild(c);
-      });
+        return c;
+  }
+  function cands(o, box, btn) {
+    box.innerHTML = "<p class='hint'>Chargement des candidatures...</p>";
+    A.sb.from("job_applications").select("*").eq("job_post_id", o.id).order("created_at", { ascending: false }).then(function (r) {
+      if (r.error) { box.innerHTML = "<p class='hint'>Chargement impossible pour le moment.</p>"; return; }
+      if (!r.data.length) { box.innerHTML = "<p class='hint'>Aucune candidature pour l'instant. Les candidats postulent avec leur CV CVLibre depuis la page de l'offre.</p>"; return; }
+      box.innerHTML = "";
+      r.data.forEach(function (a) { box.appendChild(appRow(a, o)); });
       btn.textContent = "Candidatures (" + r.data.length + ")";
+    });
+  }
+  /* 31 déc 2026 (Jeremy) : tableau de bord façon grands sites (onglets, chiffres, toutes les candidatures) */
+  var TABS = ["offers", "cands", "new"];
+  function tab(k) {
+    TABS.forEach(function (t) { $("#t-" + t).setAttribute("aria-selected", String(t === k)); $("#p-" + t).hidden = t !== k; });
+    if (k === "cands") all();
+  }
+  TABS.forEach(function (t) { $("#t-" + t).addEventListener("click", function () { tab(t); }); });
+  [].forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.addEventListener("click", function () { reset(); msg.textContent = ""; tab("new"); }); });
+  window.addEventListener("hashchange", function () { if (location.hash === "#rc-start" && A.user()) tab("new"); });
+  function all() {
+    var box = $("#rc-all"), f = $("#rc-fst").value; box.innerHTML = "<p class='hint'>Chargement des candidatures...</p>";
+    var q = A.sb.from("job_applications").select("*, job_posts!inner(id, title, city, user_id)").eq("job_posts.user_id", A.user().id).order("created_at", { ascending: false });
+    if (f) q = q.eq("status", f);
+    q.then(function (r) {
+      if (r.error) { box.innerHTML = "<p class='hint'>Chargement impossible pour le moment.</p>"; return; }
+      if (!r.data.length) { box.innerHTML = "<p class='hint'>" + (f ? "Aucune candidature avec ce statut." : "Aucune candidature pour l'instant. Les candidats postulent avec leur CV CVLibre depuis la page de votre offre.") + "</p>"; return; }
+      box.innerHTML = ""; r.data.forEach(function (a) { box.appendChild(appRow(a, a.job_posts, true)); });
+    });
+  }
+  $("#rc-fst").addEventListener("change", all);
+  function kpi(posts) {
+    var now = new Date();
+    $("#k-on").textContent = posts.filter(function (o) { return o.status === "approved" && (!o.expires_at || new Date(o.expires_at) > now); }).length;
+    $("#k-pend").textContent = posts.filter(function (o) { return o.status === "pending"; }).length;
+    var ids = posts.map(function (o) { return o.id; });
+    if (!ids.length) { $("#k-cand").textContent = "0"; $("#k-new").textContent = "0"; return; }
+    A.sb.from("job_applications").select("status").in("job_post_id", ids).then(function (r) {
+      if (r.error) return; $("#k-cand").textContent = r.data.length;
+      var n = r.data.filter(function (a) { return a.status === "nouvelle"; }).length; $("#k-new").textContent = n;
+      var t = $("#t-cands"); t.textContent = "Candidatures" + (n ? " (" + n + ")" : "");
     });
   }
   $("#rc-login").addEventListener("click", function () { A.open(); });
   A.on(function (user) {
-    $("#rc-out").hidden = !!user; $("#rc-in").hidden = !user;
+    $("#rc-out").hidden = !!user; $("#rc-in").hidden = !user; document.body.classList.toggle("rc-on", !!user);
     if (!user) return;
-    A.close(); $("#rc-who").textContent = "Connecté : " + (user.email || "");
+    A.close(); $("#rc-who").textContent = user.email || "";
     if (!$("#rc-email").value && user.email) $("#rc-email").placeholder = user.email;
     load();
   });

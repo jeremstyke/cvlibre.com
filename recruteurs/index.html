@@ -4,7 +4,7 @@
 <meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-itunes-app" content="app-id=6846212912"><script src="/assets/consent.js?v=20261228" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3f5f8">
-<link rel="stylesheet" href="/assets/style.css?v=20261218b">
+<link rel="stylesheet" href="/assets/style.css?v=20261231">
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <title>Recruteurs : publiez vos offres d'emploi gratuitement | CVLibre</title>
@@ -34,13 +34,14 @@
 
 <main id="main" class="wrap sp rc">
   <nav class="mode-sw" hidden aria-label="Choisir mon espace"><a href="/mon-espace/">👤 Candidat</a><a href="/recruteurs/" aria-current="page">🏢 Recruteur</a></nav>
+  <div class="rc-mkt">
   <h1>Recrutez gratuitement sur CVLibre</h1>
   <p class="lead">Vos offres d'emploi sont proposées aux candidats dont le CV correspond, dans « Mes offres du jour », et apparaissent dans les recherches d'offres de CVLibre. Chaque candidat peut adapter son CV et sa lettre à votre annonce en un clic.</p>
   <ul class="rc-perks">
-    <li><strong>Visible sur Google</strong> : chaque offre a sa propre page, lisible par Google pour ses résultats emploi.</li>
-    <li><strong>Gratuit</strong> : publication sans frais pour l'instant, en ligne 60 jours.</li>
-    <li><strong>Vérifiée</strong> : chaque offre est relue par CVLibre avant d'être publiée, pour protéger les candidats.</li>
-    <li><strong>Simple</strong> : les candidats postulent avec leur CV CVLibre en un clic, et vous retrouvez leurs candidatures (CV, coordonnées, message) dans votre espace. Vous pouvez aussi indiquer votre propre lien ou e-mail.</li>
+    <li><strong>Visible sur Google</strong>Chaque offre a sa propre page, lisible par Google pour ses résultats emploi.</li>
+    <li><strong>Gratuit</strong>Publication sans frais pour l'instant, en ligne 60 jours.</li>
+    <li><strong>Vérifiée</strong>Chaque offre est relue par CVLibre avant d'être publiée, pour protéger les candidats.</li>
+    <li><strong>Simple</strong>Les candidats postulent avec leur CV CVLibre en un clic, et vous retrouvez leurs candidatures (CV, coordonnées, message) dans votre espace. Vous pouvez aussi indiquer votre propre lien ou e-mail.</li>
   </ul>
   <p><a class="btn" href="#rc-start">Publier une offre gratuitement</a></p>
 
@@ -49,9 +50,19 @@
     <ol style="padding-left:20px;line-height:1.6;margin:0">
       <li><strong>Vous publiez votre offre</strong> en 3 minutes : poste, ville, contrat, salaire et description. Un compte gratuit, sans mot de passe, suffit.</li>
       <li><strong>CVLibre la vérifie</strong> puis la met en ligne pour 60 jours. Elle a sa propre page, visible sur Google.</li>
-      <li><strong>Les bons candidats la voient en premier</strong> : CVLibre la propose aux personnes dont le CV correspond, dans leurs offres du jour, avant les offres des autres sites.</li>
-      <li><strong>Vous recevez les candidatures dans votre espace</strong> : le CV, les coordonnées et le message de chaque candidat, avec un statut (nouvelle, vue, retenue, refusée). Vous répondez par e-mail ou par téléphone.</li>
+      <li><strong>Les bons candidats la voient en premier</strong>CVLibre la propose aux personnes dont le CV correspond, dans leurs offres du jour, avant les offres des autres sites.</li>
+      <li><strong>Vous recevez les candidatures dans votre espace</strong>le CV, les coordonnées et le message de chaque candidat, avec un statut (nouvelle, vue, retenue, refusée). Vous répondez par e-mail ou par téléphone.</li>
     </ol>
+  </section>
+
+  <section class="lt-card sp-sec">
+    <h2>Guides pour recruter</h2>
+    <ul class="rc-gl">
+      <li><a href="/recruteurs/guides/rediger-une-offre-d-emploi/">Rédiger une offre d'emploi qui attire des candidats</a></li>
+      <li><a href="/recruteurs/guides/mentions-obligatoires-interdites-offre-emploi/">Les mentions obligatoires et interdites</a></li>
+      <li><a href="/recruteurs/guides/recruter-sans-service-rh/">Recruter sans service RH</a></li>
+    </ul>
+    <p style="margin:10px 0 0"><a href="/recruteurs/guides/">Tous les guides</a></p>
   </section>
 
   <section class="lt-card sp-sec">
@@ -59,15 +70,38 @@
     <p style="margin:0">Pour les commerces, artisans, restaurants, PME, associations et agences qui recrutent en France, en CDI, CDD, intérim, saisonnier, alternance ou stage. Pas besoin de logiciel de recrutement : tout se passe dans votre espace CVLibre, gratuitement.</p>
   </section>
 
+  </div>
   <div id="rc-start"></div>
   <div id="rc-out" hidden>
     <p>Connectez-vous pour publier une offre. Pas de mot de passe : un lien de connexion arrive par e-mail.</p>
     <p><button type="button" class="btn" id="rc-login">Se connecter ou créer mon compte</button></p>
   </div>
   <div id="rc-in" hidden>
-    <p class="hint" id="rc-who"></p>
-    <section class="lt-card sp-sec">
+    <div class="db-head">
+      <div><h1 class="db-h">Espace recruteur</h1><p class="hint" id="rc-who"></p></div>
+      <button type="button" class="btn" data-go="new">+ Publier une offre</button>
+    </div>
+    <div class="db-kpi">
+      <div><b id="k-on">0</b><span>Offres en ligne</span></div>
+      <div><b id="k-pend">0</b><span>En vérification</span></div>
+      <div><b id="k-cand">0</b><span>Candidatures</span></div>
+      <div class="db-new"><b id="k-new">0</b><span>À lire</span></div>
+    </div>
+    <div class="db-tabs" role="tablist" aria-label="Espace recruteur">
+      <button type="button" role="tab" id="t-offers" aria-controls="p-offers" aria-selected="true">Mes offres</button>
+      <button type="button" role="tab" id="t-cands" aria-controls="p-cands" aria-selected="false">Candidatures</button>
+      <button type="button" role="tab" id="t-new" aria-controls="p-new" aria-selected="false">Publier</button>
+    </div>
+    <section class="db-panel" role="tabpanel" id="p-offers" aria-labelledby="t-offers">
+      <div class="sp-list" id="rc-list"></div>
+    </section>
+    <section class="db-panel" role="tabpanel" id="p-cands" aria-labelledby="t-cands" hidden>
+      <div class="db-filter"><label for="rc-fst">Afficher</label><select id="rc-fst"><option value="">Toutes</option><option value="nouvelle">Nouvelles</option><option value="vue">Vues</option><option value="retenue">Retenues</option><option value="refusee">Refusées</option></select></div>
+      <div id="rc-all"></div>
+    </section>
+    <section class="db-panel lt-card sp-sec" role="tabpanel" id="p-new" aria-labelledby="t-new" hidden>
       <h2 id="rc-form-title">Publier une offre</h2>
+      <p class="hint">Besoin d'aide pour la rédiger ? Lisez <a href="/recruteurs/guides/rediger-une-offre-d-emploi/">comment rédiger une offre qui attire des candidats</a>.</p>
       <form id="rc-form" novalidate>
         <div class="rc-grid">
           <div class="fld"><label for="rc-company">Entreprise *</label><input id="rc-company" maxlength="120" required autocomplete="organization"></div>
@@ -89,13 +123,10 @@
         <p class="hint" id="rc-msg" role="status" aria-live="polite"></p>
       </form>
     </section>
-    <section class="lt-card sp-sec">
-      <h2>Mes offres</h2>
-      <div class="sp-list" id="rc-list"></div>
-    </section>
+    <p class="db-guides">📘 <a href="/recruteurs/guides/">Guides pour recruter</a> : rédiger l'offre, trier les CV, mener l'entretien.</p>
   </div>
 
-  <section class="lt-card sp-sec faq">
+  <section class="lt-card sp-sec faq rc-mkt">
     <h2>Questions des recruteurs</h2>
     <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. La publication d'offres et la réception des candidatures sont gratuites pour l'instant, sans carte bancaire et sans engagement.</p></details>
     <details><summary>Combien de temps mon offre reste-t-elle en ligne ?</summary><p>60 jours après sa validation. Vous pouvez la modifier, la retirer ou la republier à tout moment depuis votre espace.</p></details>
@@ -132,8 +163,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/assets/pass.js?v=20261113q"></script>
 <script src="/assets/auth.js?v=20261215m"></script>
-<script src="/assets/recruteurs.js?v=20261230b"></script>
-<div class="jdj-badge"><style>.jdj-badge{position:relative;display:flex;justify-content:center;padding:22px 16px 18px;font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}.jdj-badge *{box-sizing:border-box}.jdj-pill{display:inline-flex;align-items:center;gap:8px;background:#14161B;color:#fff!important;text-decoration:none!important;font:700 13px/1 system-ui,-apple-system,sans-serif;padding:9px 14px 9px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,22,27,.18)}.jdj-pill b{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#2F5BEA;font-size:11px;color:#fff}.jdj-pop{position:absolute;left:50%;bottom:calc(100% - 14px);transform:translate(-50%,6px);width:min(600px,94vw);max-height:70vh;overflow:auto;background:#fff;color:#14161B;border:1px solid #E4E7EE;border-radius:18px;box-shadow:0 18px 50px rgba(20,22,27,.22);padding:16px 16px 12px;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s;z-index:2147483000;text-align:left}.jdj-badge:hover .jdj-pop,.jdj-badge:focus-within .jdj-pop{opacity:1;visibility:visible;transform:translate(-50%,0)}.jdj-pop h3{margin:0 0 8px;font:700 12.5px/1.2 system-ui,-apple-system,sans-serif;color:#5B6170;letter-spacing:0}.jdj-g{display:grid;gap:4px;margin:0 0 12px;padding:0;list-style:none}.jdj-ga{grid-template-columns:repeat(5,1fr)}.jdj-gs{grid-template-columns:repeat(3,1fr)}.jdj-g a{display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;color:#14161B!important;text-decoration:none!important;font:600 13px/1.2 system-ui,-apple-system,sans-serif}.jdj-g a:hover,.jdj-g a:focus{background:#F1F3F8}.jdj-ga a{flex-direction:column;text-align:center;font-size:12px}.jdj-g img{width:28px;height:28px;border-radius:8px;flex:none;margin:0;border:0}.jdj-ga img{width:44px;height:44px;border-radius:11px}.jdj-all{display:block;text-align:center;font:700 13px/1 system-ui,-apple-system,sans-serif;color:#2F5BEA!important;text-decoration:none!important;padding:6px}@media (max-width:520px){.jdj-ga{grid-template-columns:repeat(3,1fr)}.jdj-gs{grid-template-columns:repeat(2,1fr)}}@media (prefers-reduced-motion:reduce){.jdj-pop{transition:none}}</style><a class="jdj-pill" href="https://jdjweb.app/" title="JDJWeb : toutes nos applis et nos outils web"><b>J</b>JDJ<span style="color:#8FA8FF;margin-left:-6px">Web</span></a><div class="jdj-pop"><h3>Applis iPhone et iPad</h3><ul class="jdj-g jdj-ga"><li><a href="https://jeremstyke.github.io/apps/cvlibre/"><img src="https://jeremstyke.github.io/apps/cvlibre/icon-96.png" alt="" loading="lazy" width="44" height="44">CVLibre</a></li><li><a href="https://jeremstyke.github.io/apps/quioffreaqui/"><img src="https://jeremstyke.github.io/apps/quioffreaqui/icon-96.png" alt="" loading="lazy" width="44" height="44">Qui offre à qui</a></li><li><a href="https://jeremstyke.github.io/apps/qrcodepanda/"><img src="https://jeremstyke.github.io/apps/qrcodepanda/icon-96.png" alt="" loading="lazy" width="44" height="44">QR Code Panda</a></li><li><a href="https://jeremstyke.github.io/apps/jetboxmail/"><img src="https://jeremstyke.github.io/apps/jetboxmail/icon-96.png" alt="" loading="lazy" width="44" height="44">Jetbox Mail</a></li><li><a href="https://jeremstyke.github.io/apps/dailyblocks/"><img src="https://jeremstyke.github.io/apps/dailyblocks/icon-96.png" alt="" loading="lazy" width="44" height="44">Daily Blocks</a></li></ul><h3>Outils web</h3><ul class="jdj-g jdj-gs"><li><a href="https://cvlibre.com/"><img src="https://jeremstyke.github.io/jdjweb/logos/cvlibre.png" alt="" loading="lazy" width="28" height="28">CVLibre</a></li><li><a href="https://qui-offre-a-qui.fr/"><img src="https://jeremstyke.github.io/jdjweb/logos/qoaq.png" alt="" loading="lazy" width="28" height="28">Qui offre à qui</a></li></ul><a class="jdj-all" href="https://jdjweb.app/">Tout voir sur JDJWeb</a></div><!--/jdj-badge--></div><footer class="foot">
+<script src="/assets/recruteurs.js?v=20261231"></script>
+<footer class="foot">
   <div class="wrap foot-in">
     
     <nav aria-label="Pages légales">
@@ -150,7 +181,7 @@
     <div class="foot-social"><a href="https://www.linkedin.com/company/cvlibre/" rel="noopener" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.4H4.6V19h2.5V9.4zM5.9 5a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM19.4 13.7c0-2.6-1.4-4.5-4-4.5-1.3 0-2.2.7-2.6 1.4V9.4h-2.4V19h2.5v-4.8c0-1.3.3-2.5 1.8-2.5s1.6 1.4 1.6 2.6V19h2.5v-5.3z"/></svg>LinkedIn</a><a href="https://fr.trustpilot.com/review/cvlibre.com" rel="noopener" target="_blank"><span class="tp" aria-hidden="true">★</span>Votre avis sur Trustpilot</a></div>
   <p class="freres" style="margin:14px 0 0;font-size:14px">Notre autre site : <a href="https://qui-offre-a-qui.fr/?src=cvlibre">Qui offre à qui</a>, le tirage au sort de cadeaux.</p></div>
 </footer>
-<script src="/assets/nav.js?v=20261216" defer></script>
+<script src="/assets/nav.js?v=20261231" defer></script>
 <script src="/assets/stats.js?v=20261218b" defer></script>
 
 <script src="/assets/push.js?v=20261114c" defer></script>

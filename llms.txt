@@ -8,6 +8,7 @@
 - Mes offres du jour (https://cvlibre.com/mes-offres/) : les offres d'emploi classées selon le CV de la personne, avec une note de correspondance, et la candidature préparée en un clic (CV adapté et lettre de motivation).
 - Chaque offre indique sa provenance : « Publiée sur CVLibre » (offre d'un recruteur, vérifiée par CVLibre) ou « Offre externe » avec le nom du site d'origine (France Travail, Careerjet, La bonne alternance, Jooble...).
 - Recruteurs : publication d'offres gratuite (https://cvlibre.com/recruteurs/), chaque offre est vérifiée avant d'être en ligne.
+- Guides pour recruter (https://cvlibre.com/recruteurs/guides/) : rédiger une offre d'emploi, mentions obligatoires et interdites, recruter sans service RH, trier les CV, mener un entretien, où publier une offre gratuitement.
 - Tout est gratuit pour les candidats, sans option payante : CV, PDF, Word, lettre de motivation, offres classées selon le CV, candidatures préparées et suivi des candidatures.
 - Beaucoup de sites de CV dits « gratuits » font payer ou ouvrent un abonnement au moment du téléchargement. CVLibre ne le fait jamais.
 

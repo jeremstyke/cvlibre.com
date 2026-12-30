@@ -67,3 +67,49 @@
     if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
   } catch (e) {}
 })();
+
+/* 31 déc 2026 (Jeremy) : menu ☰ sur mobile, comme les grands sites d'emploi. Sur petit écran, l'en-tête ne montrait que
+   « Lettre de motivation » et « Se connecter » : l'espace recruteur et les offres étaient introuvables. */
+(function () {
+  try {
+    if (!/^fr/i.test(document.documentElement.lang || "fr")) return;
+    var tin = document.querySelector(".top-in"); if (!tin || document.getElementById("mm-btn")) return;
+    var on = false; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && /^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k) && localStorage.getItem(k)) on = true; } } catch (e) {}
+    var here = location.pathname;
+    var G = [
+      ["Candidats", [
+        ["🔎", "Offres d'emploi", "/offres-emploi/"],
+        ["🎯", "Mes offres du jour", "/mes-offres/"],
+        ["📄", "Créer mon CV", "/creer-un-cv/"],
+        ["✉️", "Lettre de motivation", "/lettre-de-motivation/"],
+        ["🔔", "Mes candidatures", "/candidatures/"],
+        ["👤", on ? "Mon espace" : "Se connecter", on ? "/mon-espace/" : "/creer-un-cv/?connexion=1"]
+      ]],
+      ["Recruteurs", [
+        ["🏢", "Espace recruteur", "/recruteurs/"],
+        ["➕", "Publier une offre gratuitement", "/recruteurs/#rc-start"],
+        ["📘", "Guides pour recruter", "/recruteurs/guides/"]
+      ]],
+      ["Conseils", [
+        ["💡", "Conseils CV et entretien", "/blog/"],
+        ["💶", "Salaire brut en net", "/salaire-brut-net/"]
+      ]]
+    ];
+    var b = document.createElement("button");
+    b.type = "button"; b.id = "mm-btn"; b.className = "mm-btn"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "mm");
+    b.innerHTML = '<span class="mm-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="mm-t">Menu</span>';
+    var p = document.createElement("div"); p.id = "mm"; p.className = "mm"; p.hidden = true;
+    p.innerHTML = G.map(function (g) {
+      return '<p class="mm-h">' + g[0] + '</p><ul>' + g[1].map(function (l) {
+        var cur = l[2].split("#")[0] === here ? ' aria-current="page"' : "";
+        return '<li><a href="' + l[2] + '"' + cur + (/connexion=1/.test(l[2]) ? ' rel="nofollow"' : "") + '><span aria-hidden="true">' + l[0] + '</span>' + l[1] + '</a></li>';
+      }).join("") + '</ul>';
+    }).join("");
+    tin.appendChild(b); tin.parentNode.appendChild(p);
+    function set(o) { p.hidden = !o; b.setAttribute("aria-expanded", String(o)); document.documentElement.classList.toggle("mm-open", o); b.querySelector(".mm-t").textContent = o ? "Fermer" : "Menu"; }
+    b.addEventListener("click", function () { set(p.hidden); });
+    p.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !p.hidden) { set(false); b.focus(); } });
+    window.addEventListener("resize", function () { if (window.innerWidth > 960 && !p.hidden) set(false); });
+  } catch (e) {}
+})();
