@@ -88,7 +88,6 @@ def light_header(cur=""):
 </header>""" % nav
 LIGHT_FOOTER = """<footer class="foot">
   <div class="wrap foot-in">
-    <p class="foot-brand"><strong>CVLibre</strong> is 100% free, paid for by ads.</p>
     <nav aria-label="Site">
       <a class="foot-lm" href="/en/cover-letter/">Cover letter</a>
       <a href="/en/application-tracker/">Application tracker</a>

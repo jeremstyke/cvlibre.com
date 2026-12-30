@@ -65,7 +65,6 @@ HEADER = '''<a class="skip" href="#main">Zum Inhalt springen</a>
 
 FOOTER = f'''<footer class="foot">
   <div class="wrap foot-in">
-    <p class="foot-brand"><strong>CVLibre</strong> ist kostenlos. Die Seite wird durch Werbung und den <a href="/de/mein-konto/?pass=1" data-pass>CVLibre Pass</a> finanziert: ohne Werbung, 50 KI-Nutzungen pro Tag, 4,99 € für 3 Monate.</p>
     <p class="foot-ai">CVLibre nutzt künstliche Intelligenz, um einen Lebenslauf auszufüllen, zu verbessern und an eine Stellenanzeige anzupassen und um Anschreiben zu verfassen. Sie lesen und korrigieren das Ergebnis immer selbst.</p>
     <nav aria-label="Rechtliches">
       <a href="/de/ratgeber/">Bewerbungsratgeber</a>
