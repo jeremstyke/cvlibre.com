@@ -1088,7 +1088,9 @@ ${qPages}`;
     if (url.pathname === "/jobs") {
       const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";
       const d = parisDay(); if (d !== day) { day = d; cost = 0; uses = 0; ips.clear(); sup.clear(); jips.clear(); }
-      const n = jips.get(ip) || 0; if (n >= 80) return out({ error: "limit" }, 429); jips.set(ip, n + 1);
+      // 31 déc 2026 (Jeremy) : les alertes e-mail (fonction Supabase cvlibre-alertes) passent sans limite par adresse IP
+      const amk = Bun.env.ALERT_MAIL_KEY || "", isAlert = !!amk && req.headers.get("x-cvl-key") === amk;
+      const n = jips.get(ip) || 0; if (!isAlert) { if (n >= 80) return out({ error: "limit" }, 429); jips.set(ip, n + 1); }
       if (!CJS && !LBA && !JKEY && (!FT_ID || !FT_SECRET)) return out({ error: "off" }, 503);
       const b: any = await req.json().catch(() => ({}));
       const q = String(b.q || "").replace(/[^\p{L}\p{N} '+-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 80);
