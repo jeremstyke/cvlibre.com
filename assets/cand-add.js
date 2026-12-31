@@ -3,7 +3,9 @@
    au retour sur la page, on demande « Avez-vous postulé ? » ; si oui, l'offre est ajoutée au suivi de candidatures (même stockage que /candidatures/ : localStorage "cvl_cand",
    synchronisé avec le compte à la prochaine ouverture du suivi). Relance prévue à 7 jours. Annulable tout de suite. */
 (function () {
-  var KEY = "cvl_cand";
+  var EN = location.pathname.indexOf("/en/") === 0; /* 31 déc 2026 : aussi sur le site anglais */
+  function T(fr, en) { return EN ? en : fr; }
+  var KEY = EN ? "cvl_cand_en" : "cvl_cand";
   function load() { try { var a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch (e) { return false; } }
   function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -13,10 +15,10 @@
     var t = document.createElement("div"); t.id = "cand-toast"; t.setAttribute("role", "status");
     t.style.cssText = "position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483000;width:min(92vw,460px);box-sizing:border-box;background:#10213f;color:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(16,33,63,.25);font:15px/1.4 inherit;display:flex;gap:12px;align-items:center;flex-wrap:wrap";
     var p = document.createElement("span"); p.style.flex = "1 1 200px";
-    p.textContent = "Candidature ajoutée à votre suivi. Nous vous rappellerons de relancer dans 7 jours.";
-    var v = document.createElement("a"); v.href = "/candidatures/"; v.textContent = "Voir mon suivi"; v.style.cssText = "color:#fff;font-weight:700;text-decoration:underline";
+    p.textContent = T("Candidature ajoutée à votre suivi. Nous vous rappellerons de relancer dans 7 jours.", "Application added to your tracker. We will remind you to follow up in 7 days.");
+    var v = document.createElement("a"); v.href = T("/candidatures/", "/en/application-tracker/"); v.textContent = T("Voir mon suivi", "View my tracker"); v.style.cssText = "color:#fff;font-weight:700;text-decoration:underline";
     v.addEventListener("click", function () { stat("voir"); });
-    var u = document.createElement("button"); u.type = "button"; u.textContent = "Annuler";
+    var u = document.createElement("button"); u.type = "button"; u.textContent = T("Annuler", "Undo");
     u.style.cssText = "background:transparent;color:#cdd8f5;border:1px solid #5a6b8f;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit";
     u.addEventListener("click", function () { save(load().filter(function (x) { return x.id !== item.id; })); t.remove(); stat("annule"); });
     t.appendChild(p); t.appendChild(v); t.appendChild(u); document.body.appendChild(t);
@@ -26,13 +28,13 @@
   function ask() {
     if (!pending) return; var o = pending; pending = null;
     var old = document.getElementById("cand-toast"); if (old) old.remove();
-    var t = document.createElement("div"); t.id = "cand-toast"; t.setAttribute("role", "dialog"); t.setAttribute("aria-label", "Avez-vous postulé ?");
+    var t = document.createElement("div"); t.id = "cand-toast"; t.setAttribute("role", "dialog"); t.setAttribute("aria-label", T("Avez-vous postulé ?", "Did you apply?"));
     t.style.cssText = "position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483000;width:min(92vw,460px);box-sizing:border-box;background:#10213f;color:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(16,33,63,.25);font:15px/1.4 inherit;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
     var p = document.createElement("span"); p.style.flex = "1 1 100%";
-    p.textContent = "Avez-vous postulé" + (o.job ? " à l'offre « " + o.job + " »" : "") + (o.co ? " chez " + o.co : "") + " ? Ajoutez-la à votre suivi pour ne pas oublier de relancer.";
-    var y = document.createElement("button"); y.type = "button"; y.textContent = "Oui, ajouter à mon suivi";
+    p.textContent = EN ? "Did you apply" + (o.job ? " for \u201c" + o.job + "\u201d" : "") + (o.co ? " at " + o.co : "") + "? Add it to your tracker so you remember to follow up." : "Avez-vous postulé" + (o.job ? " à l'offre « " + o.job + " »" : "") + (o.co ? " chez " + o.co : "") + " ? Ajoutez-la à votre suivi pour ne pas oublier de relancer.";
+    var y = document.createElement("button"); y.type = "button"; y.textContent = T("Oui, ajouter à mon suivi", "Yes, add to my tracker");
     y.style.cssText = "background:#fff;color:#10213f;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-weight:700";
-    var n = document.createElement("button"); n.type = "button"; n.textContent = "Non, pas encore";
+    var n = document.createElement("button"); n.type = "button"; n.textContent = T("Non, pas encore", "Not yet");
     n.style.cssText = "background:transparent;color:#cdd8f5;border:1px solid #5a6b8f;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit";
     y.addEventListener("click", function () { t.remove(); window.CVLCAND.add(o); });
     n.addEventListener("click", function () { t.remove(); stat("non"); });
@@ -47,7 +49,7 @@
       var a = load(), url = (o.url || "").slice(0, 500), lim = Date.now() - 30 * 864e5;
       var dup = a.filter(function (x) { return !x.del && url && x.url === url && (x.u || 0) > lim; })[0];
       if (dup) { toast(dup); return; }
-      var item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), co: (o.co || "Entreprise non précisée").slice(0, 120), job: (o.job || "").slice(0, 160), date: iso(new Date()), delay: 7, url: url, note: o.lieu ? "Offre à " + o.lieu : "", st: "envoyee", u: Date.now() };
+      var item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), co: (o.co || T("Entreprise non précisée", "Company not specified")).slice(0, 120), job: (o.job || "").slice(0, 160), date: iso(new Date()), delay: 7, url: url, note: o.lieu ? T("Offre à ", "Job in ") + o.lieu : "", st: "envoyee", u: Date.now() };
       a.unshift(item);
       if (save(a)) { toast(item); stat("ajout"); }
     }

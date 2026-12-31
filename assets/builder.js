@@ -349,7 +349,8 @@
     var ap = $("#after-app");
     if (ap) {
       ap.hidden = !(ios || !mob);
-      if (ios) { if (!logged) $("#after-acc").hidden = true; }
+      /* 31 déc 2026 : sur iPhone aussi, on propose le compte pour ne pas perdre son CV (en plus de l'appli) */
+      if (ios) { }
       else if (!mob) { $("#after-qr").hidden = false; $("#after-app-go").style.display = "none"; $("#after-app-t").textContent = "Vous avez un iPhone ?"; $("#after-app-p").textContent = "Scannez ce code avec l'appareil photo pour installer l'appli CVLibre : votre CV toujours sur vous, gratuit et sans inscription."; }
       /* 31 déc 2026 (Jeremy) : Android, l'appli installable (PWA) au lieu de l'App Store */
       if (/Android/i.test(ua) && !matchMedia("(display-mode: standalone)").matches) {
