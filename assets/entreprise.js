@@ -14,6 +14,7 @@
     .then(function (c) {
       if (!c || !c.name) { fail(L.none); return; }
       document.title = c.name + L.ttl;
+      try { var rb = document.querySelector('meta[name="robots"]'); if (rb) rb.setAttribute("content", "index, follow"); } catch (e) {} /* 31 déc 2026 : la page vide reste en noindex (AdSense, contenu pauvre) */
       var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", (c.about || c.name + L.rec).slice(0, 155));
       box.textContent = "";
       var hd = el("header", "ent-hd"), lg = el("span", "co-logo co-logo-lg");

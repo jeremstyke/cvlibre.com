@@ -33,7 +33,7 @@
       var url = "https://cvlibre.com" + path + "?id=" + o.id;
       document.title = o.title + (o.city ? " - " + o.city : "") + " | " + (o.company || "CVLibre");
       var desc = String(o.description || "").replace(/\s+/g, " ").slice(0, 155);
-      meta("description", desc); meta("og:title", document.title, true); meta("og:description", desc, true); meta("og:url", url, true);
+      meta("robots", "index, follow"); meta("description", desc); meta("og:title", document.title, true); meta("og:description", desc, true); meta("og:url", url, true);
       var c = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" })); c.href = url;
       root.textContent = "";
       var back = el("a", "of-back", T.all); back.href = list; root.appendChild(back);
