@@ -611,7 +611,17 @@ function derToRaw(sig: Buffer) { // in case the runtime returns a DER signature
   const fix = (x: Buffer) => (x.length > 32 ? x.subarray(x.length - 32) : Buffer.concat([Buffer.alloc(32 - x.length), x]));
   return Buffer.concat([fix(r), fix(s)]);
 }
+const EXPO_SEND = "https://exp.host/--/api/v2/push/send";
 async function wpSend(a: any, data: any): Promise<number> {
+  if (String(a.endpoint || "").startsWith(EXPO_SEND + "#")) {
+    const to = String(a.endpoint).slice(EXPO_SEND.length + 1);
+    const r = await fetch(EXPO_SEND, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify([{ to, title: data.title, body: data.body, sound: "default", data: { url: "/offres", q: a.q, ville: a.ville } }]) }).catch(() => null);
+    if (!r) return 0;
+    const j: any = await r.json().catch(() => ({}));
+    const t = Array.isArray(j?.data) ? j.data[0] : null;
+    if (t?.details?.error === "DeviceNotRegistered") return 410;
+    return r.status === 200 && t?.status === "ok" ? 201 : r.status === 200 ? 500 : r.status;
+  }
   if (!vapid) return 0;
   const aud = new URL(a.endpoint).origin;
   const h = b64u(JSON.stringify({ typ: "JWT", alg: "ES256" })), c = b64u(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: VAPID_SUB }));
@@ -1062,9 +1072,12 @@ ${qPages}`;
       if (url.pathname === "/alerts/del") { const ok = await rpc("job_alert_del", { s: CJS, aid: Number(b.id) || 0, t: String(b.tok || "") }).catch(() => false); return out({ ok: !!ok }); }
       const d = parisDay(); if (d !== alDay) { alDay = d; alIps.clear(); }
       const n = alIps.get(ip) || 0; if (n >= 10) return out({ error: "limit" }, 429); alIps.set(ip, n + 1);
-      const sub = b.sub || {}, keys = sub.keys || {};
+      // 31 dec 2026 (Jeremy): appli iPhone CVLibre, notification par Expo (jeton ExponentPushToken) au lieu du web push
+      const EXPO_T = /^Expo(nent)?PushToken\[[A-Za-z0-9_-]{10,80}\]$/;
+      const expo = EXPO_T.test(String(b.expo || "")) ? String(b.expo) : "";
+      const sub = expo ? { endpoint: EXPO_SEND + "#" + expo, keys: { p256dh: "expo", auth: "expo" } } : (b.sub || {}), keys = sub.keys || {};
       let host = ""; try { const u = new URL(String(sub.endpoint || "")); host = u.protocol === "https:" ? u.hostname : ""; } catch (e) {}
-      if (!PUSH_HOSTS.test(host) || !keys.p256dh || !keys.auth || String(sub.endpoint).length > 800) return out({ error: "sub" }, 400);
+      if (!(expo || PUSH_HOSTS.test(host)) || !keys.p256dh || !keys.auth || String(sub.endpoint).length > 800) return out({ error: "sub" }, 400);
       const q = String(b.q || "").replace(/[^\p{L}\p{N} '+-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 80);
       const ville = String(b.ville || "").replace(/[^\p{L}\p{N} '-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60);
       if (!q && !ville) return out({ error: "empty" }, 400);
