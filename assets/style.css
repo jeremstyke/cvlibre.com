@@ -746,3 +746,20 @@ a.hs-card:hover { border-color: var(--blue); box-shadow: 0 10px 24px -18px rgba(
 .am-f input { flex: 1 1 220px; min-height: 48px; border: 1px solid var(--rule); border-radius: 10px; padding: 0 12px; font: inherit; background: #fff; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (max-width: 520px) { .am-f .btn { width: 100%; } }
+/* 31 déc 2026 : Mes entraînements (historique de l'entraînement à l'entretien) */
+.iv-hist { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 18px; margin-top: 20px; }
+.iv-hist h2 { margin: 0 0 12px; }
+.iv-prog { background: var(--paper); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; }
+.iv-prog h3 { font: 700 1rem/1.3 var(--head); margin: 0 0 8px; }
+.iv-bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; }
+.iv-bars i { flex: 1; border-radius: 4px; background: #dc2626; }
+.iv-bars i.ok { background: #16a34a; } .iv-bars i.mid { background: #f59e0b; }
+.iv-small { font-size: .88rem; color: var(--ink-2); margin: 8px 0 0; }
+.iv-h { border-top: 1px solid var(--rule); padding: 10px 0; }
+.iv-h summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; }
+.iv-h summary::-webkit-details-marker { display: none; }
+.iv-h summary .iv-hj { flex: 1; font-weight: 700; }
+.iv-h summary .iv-small { margin: 0; }
+.iv-hq { margin-top: 12px; }
+.iv-hq > p { margin: 0 0 8px; }
+.iv-sum small.iv-small { display: inline-block; margin-top: 4px; }
