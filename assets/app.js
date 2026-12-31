@@ -13,10 +13,10 @@
   var lang = seg === "de" ? "de" : ["en", "us", "ca", "au", "nz"].indexOf(seg) > -1 ? "en" : "fr";
   var cc = { us: "US", ca: "CA", au: "AU", nz: "NZ" }[seg] || "";
   var T = {
-    fr: { ask: function (q, v) { return "🔔 Recevoir les nouvelles offres" + (q ? " « " + q + " »" : "") + (v ? " autour de " + v : "") + "."; }, b: "Créer l'alerte", on: function (w) { return "✅ Alerte active : les nouvelles offres " + (w ? "chaque lundi." : "chaque matin."); }, fd: "Chaque matin", fw: "Chaque lundi", ct: "Contrats (aucun coché = tous) :", del: "Supprimer", mine: "Mes alertes", wait: "Activation...",
+    fr: { ask: function (q, v) { return "🔔 Recevoir les nouvelles offres" + (q ? " « " + q + " »" : "") + (v ? " autour de " + v : "") + "."; }, b: "Créer l'alerte", on: function (f) { return "✅ Alerte active : les nouvelles offres " + (f === "week" ? "chaque lundi." : f === "now" ? "dès qu'elles paraissent." : "chaque matin."); }, fd: "Chaque matin", fw: "Chaque lundi", fn: "À chaque nouvelle offre", ct: "Contrats (aucun coché = tous) :", del: "Supprimer", mine: "Mes alertes", wait: "Activation...",
       ios: "Sur iPhone, les alertes emploi marchent dans l'appli : appuyez sur <strong>Partager</strong> ⬆️ puis <strong>Sur l'écran d'accueil</strong>, ouvrez <strong>Jobs CVLibre</strong> et créez l'alerte.",
       no: "Notifications refusées : activez-les dans les réglages du navigateur pour recevoir les alertes.", err: "L'alerte n'a pas pu être créée. Réessayez plus tard.", many: "Vous avez déjà 5 alertes. Supprimez-en une pour en créer une autre." },
-    en: { ask: function (q, v) { return "🔔 Get new" + (q ? " “" + q + "”" : "") + " jobs" + (v ? " near " + v : "") + "."; }, b: "Create alert", on: function (w) { return "✅ Alert on: new jobs " + (w ? "every Monday." : "every morning."); }, fd: "Every morning", fw: "Every Monday", ct: "Contract types (none ticked = all):", del: "Delete", mine: "My alerts", wait: "Turning on...",
+    en: { ask: function (q, v) { return "🔔 Get new" + (q ? " “" + q + "”" : "") + " jobs" + (v ? " near " + v : "") + "."; }, b: "Create alert", on: function (f) { return "✅ Alert on: new jobs " + (f === "week" ? "every Monday." : f === "now" ? "as soon as they are posted." : "every morning."); }, fd: "Every morning", fw: "Every Monday", fn: "Every new job", ct: "Contract types (none ticked = all):", del: "Delete", mine: "My alerts", wait: "Turning on...",
       ios: "On iPhone, job alerts work in the app: tap <strong>Share</strong> ⬆️ then <strong>Add to Home Screen</strong>, open <strong>Jobs CVLibre</strong> and create the alert.",
       no: "Notifications are blocked: allow them in your browser settings to get alerts.", err: "The alert could not be created. Please try again later.", many: "You already have 5 alerts. Delete one to create another." },
     de: { ask: function (q, v) { return "🔔 Neue Stellenangebote" + (q ? " „" + q + "“" : "") + (v ? " in " + v : "") + " erhalten."; }, b: "Alarm erstellen", on: function (w) { return "✅ Alarm aktiv: neue Angebote " + (w ? "jeden Montag." : "jeden Morgen."); }, fd: "Jeden Morgen", fw: "Jeden Montag", ct: "Vertragsarten (keine Auswahl = alle):", del: "Löschen", mine: "Meine Alarme", wait: "Wird aktiviert...",
@@ -52,13 +52,13 @@
     box.textContent = ""; box.hidden = false;
     var p = document.createElement("p");
     if (has) {
-      p.textContent = T.on(has.freq === "week"); box.appendChild(p);
+      p.textContent = T.on(has.freq); box.appendChild(p);
     } else {
       p.textContent = T.ask(curS.q, curS.ville); box.appendChild(p);
       // 14 nov 2026 (Jeremy): the person chooses how often, and which contracts
       var opt = document.createElement("div"); opt.className = "cval-o";
       var fr = document.createElement("div"); fr.className = "cval-f";
-      [["day", T.fd], ["week", T.fw]].forEach(function (f, i) {
+      [["day", T.fd], ["now", T.fn || T.fd], ["week", T.fw]].forEach(function (f, i) {
         var l = document.createElement("label"), r = document.createElement("input");
         r.type = "radio"; r.name = "cval-freq"; r.value = f[0]; r.checked = i === 0; l.appendChild(r); l.appendChild(document.createTextNode(" " + f[1])); fr.appendChild(l);
       });
@@ -86,7 +86,7 @@
       var h = document.createElement("li"); h.innerHTML = "<strong></strong>"; h.firstChild.textContent = T.mine; ul.appendChild(h);
       mine.forEach(function (a) {
         var li = document.createElement("li"), sp = document.createElement("span"), x = document.createElement("button");
-        sp.textContent = [a.q, a.ville, a.contrat ? a.contrat.replace(/,/g, "/") : "", a.freq === "week" ? T.fw : T.fd].filter(Boolean).join(" · "); x.type = "button"; x.textContent = T.del;
+        sp.textContent = [a.q, a.ville, a.contrat ? a.contrat.replace(/,/g, "/") : "", a.freq === "week" ? T.fw : a.freq === "now" ? (T.fn || T.fd) : T.fd].filter(Boolean).join(" · "); x.type = "button"; x.textContent = T.del;
         x.addEventListener("click", function () { remove(a); });
         li.appendChild(sp); li.appendChild(x); ul.appendChild(li);
       });

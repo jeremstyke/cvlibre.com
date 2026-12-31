@@ -699,12 +699,28 @@ async function alertsDaily() {
     const all: any[] = (await rpc("job_alerts_all", { s: CJS }).catch(() => [])) || [];
     const res: Record<string, number> = {};
     const monday = now.getDay() === 1;
-    for (const a of all) { if (a.freq === "week" && !monday) continue; const r = await alertRun(a); res[r] = (res[r] || 0) + 1; await new Promise((z) => setTimeout(z, 300)); }
+    for (const a of all) { if (a.freq === "now" || (a.freq === "week" && !monday)) continue; const r = await alertRun(a); res[r] = (res[r] || 0) + 1; await new Promise((z) => setTimeout(z, 300)); }
     console.log("job alerts", parisDay(), JSON.stringify(res));
     console.log("relances", parisDay(), JSON.stringify(await relancesDaily().catch((e) => ({ err: String(e) }))));
   } finally { alertsBusy = false; }
 }
 setInterval(() => { alertsDaily().catch((e) => console.log("alerts", String(e))); }, 10 * 60 * 1000);
+// 31 dec 2026 (Jeremy): alerte « à chaque nouvelle offre » : verification toutes les heures, de 8 h a 21 h (heure de Paris)
+let lastHourRun = "", hourBusy = false;
+async function alertsHourly() {
+  if (ALERTS_OFF || hourBusy || !vapid || !CJS) return;
+  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Paris" }));
+  const h = now.getHours(), key = parisDay() + "-" + h;
+  if (h < 8 || h > 21 || key === lastHourRun) return;
+  lastHourRun = key; hourBusy = true;
+  try {
+    const all: any[] = (await rpc("job_alerts_all", { s: CJS }).catch(() => [])) || [];
+    const res: Record<string, number> = {};
+    for (const a of all) { if (a.freq !== "now") continue; const r = await alertRun(a); res[r] = (res[r] || 0) + 1; await new Promise((z) => setTimeout(z, 300)); }
+    if (Object.keys(res).length) console.log("job alerts hourly", key, JSON.stringify(res));
+  } finally { hourBusy = false; }
+}
+setInterval(() => { alertsHourly().catch((e) => console.log("alerts hourly", String(e))); }, 5 * 60 * 1000);
 setTimeout(() => { alertsDaily().catch(() => {}); }, 60 * 1000);
 const alIps = new Map<string, number>(); let alDay = "";
 let qPages = "", qPagesT = 0;
@@ -1055,7 +1071,7 @@ ${qPages}`;
       const lang = b.lang === "en" || b.lang === "de" ? b.lang : "fr", cc = ["US", "CA", "AU", "NZ"].includes(b.cc) ? b.cc : "";
       const OKC = ["CDI", "CDD", "MIS", "SAI", "ALT"];
       const contrat = String(b.contrat || "").split(",").map((x) => x.trim().toUpperCase()).filter((x, i, l) => OKC.includes(x) && l.indexOf(x) === i).join(",");
-      const a: any = { q, ville, contrat, lang, cc, uip: ip, freq: b.freq === "week" ? "week" : "day" };
+      const a: any = { q, ville, contrat, lang, cc, uip: ip, freq: b.freq === "week" ? "week" : b.freq === "now" ? "now" : "day" };
       let seen: string[] = []; try { seen = (await alertSearch(a)).map((o: any) => String(o.id)); } catch (e) {}
       const tok = ncrypto.randomBytes(16).toString("hex");
       try {
