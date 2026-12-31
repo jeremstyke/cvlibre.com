@@ -85,6 +85,7 @@
         ["📄", "Build my resume", "/en/resume-builder/"],
         ["✉️", "Cover letter", "/en/cover-letter/"],
         ["🔔", "Application tracker", "/en/application-tracker/"],
+        ["🎤", "Interview practice", "/en/interview-practice/"],
         on && pro ? null : ["👤", on ? "My account" : "Sign in", "/en/my-account/"]
       ]],
       ["Employers", [
@@ -103,6 +104,7 @@
         ["📄", "Créer mon CV", "/creer-un-cv/"],
         ["✉️", "Lettre de motivation", "/lettre-de-motivation/"],
         ["🔔", "Mes candidatures", "/candidatures/"],
+        ["🎤", "Entraînement à l'entretien", "/entrainement-entretien/"],
         on && pro ? null : ["👤", on ? "Mon espace" : "Se connecter", on ? "/mon-espace/" : "/creer-un-cv/?connexion=1"]
       ]],
       ["Recruteurs", [

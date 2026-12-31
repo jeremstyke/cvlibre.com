@@ -250,6 +250,18 @@ IMPORTANT : la personne a utilisé ses ${3} questions gratuites du jour. Tu peux
 // « propriétaire » ou « diagnostiqueur », puis l'IA répond et l'oriente vers la bonne page. Budget et limites à part.
 const DLA_ORIGINS = ["https://diagnostic-logement.fr", "https://www.diagnostic-logement.fr", "http://localhost:8766"];
 const DLA_IP_JOUR = 15, DLA_DAY_USD = 0.6;
+// 31 déc 2026 (Jeremy) : « Entraînez-vous pour l'entretien » (questions puis retour sur chaque réponse), budget à part
+const INT_IP_JOUR = 60, INT_DAY_USD = 1; let intDay = "", intCost = 0; const intUse = new Map<string, number>();
+const INT_SYS = `Tu es un recruteur bienveillant mais exigeant qui fait passer un entretien d'embauche d'entraînement, en France.
+Tu reponds UNIQUEMENT avec du JSON valide, sans texte autour, sans tiret long ni demi-cadratin.
+Si on te demande des questions ("action":"start"), renvoie {"questions":["...", ...]} : exactement 6 questions courtes et concretes, dans l'ordre d'un vrai entretien pour ce poste : presentation, motivation pour le poste, une experience concrete, une mise en situation propre au metier, un point faible ou une difficulte, et une question sur les conditions (disponibilites, horaires, salaire). Adapte au poste, au niveau (debutant ou experimente) et au CV ou a l'offre s'ils sont fournis. Vouvoie le candidat.
+Si on te donne une reponse a evaluer ("action":"feedback"), renvoie {"score":7,"good":"...","improve":"...","example":"..."} : score de 1 a 10 (honnete, 5 pour une reponse moyenne), good = ce qui est bien en une ou deux phrases, improve = ce qu'il faut ameliorer en une ou deux phrases concretes, example = une meilleure reponse possible de 3 a 5 phrases, a la premiere personne, credible, sans inventer de faits precis que le candidat n'a pas donnes (mets des exemples entre crochets si besoin). Tutoie jamais : vouvoie.
+Si la reponse est vide, hors sujet ou insultante, score 1 et explique simplement.`;
+const INT_SYS_EN = `You are a kind but demanding recruiter running a practice job interview in the United States.
+Reply ONLY with valid JSON, no text around it, no em or en dashes.
+If asked for questions ("action":"start"), return {"questions":["...", ...]}: exactly 6 short, concrete questions in the order of a real interview for this job: introduction, motivation for the job, a concrete past experience, a job-specific scenario, a weakness or difficulty, and a question about logistics (availability, schedule, pay). Adapt to the job, the level (entry-level or experienced) and the resume or job posting if given.
+If given an answer to assess ("action":"feedback"), return {"score":7,"good":"...","improve":"...","example":"..."}: score from 1 to 10 (honest, 5 for an average answer), good = what works in one or two sentences, improve = what to improve in one or two concrete sentences, example = a better possible answer of 3 to 5 sentences, first person, believable, without inventing specific facts the candidate did not give (use brackets for placeholders).
+If the answer is empty, off topic or abusive, score 1 and explain simply.`;
 let dlaDay = "", dlaCost = 0, dlaTxt = "", dlaAt = 0;
 const dlaUse = new Map<string, number>();
 async function dlaIndex(): Promise<string> {
@@ -1172,6 +1184,45 @@ ${qPages}`;
         let text = String(((j.content || []).find((b: any) => b && b.type === "text") || {}).text || "").trim(); const human = /\[HUMAIN\]/.test(text); text = text.replace(/\s*\[HUMAIN\]\s*/g, "").trim();
         return out({ text, human });
       } catch (e) { console.log("support err", e); return out({ error: "server", human: true }, 500); }
+    }
+    if (url.pathname === "/interview") {
+      try {
+        const b: any = await req.json().catch(() => ({}));
+        const d = parisDay(); if (d !== intDay) { intDay = d; intCost = 0; intUse.clear(); }
+        const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";
+        const used = intUse.get(ip) || 0;
+        if (used >= INT_IP_JOUR) return out({ error: "limit" }, 429);
+        if (intCost >= INT_DAY_USD) return out({ error: "busy" }, 503);
+        const en = b.lang === "en", act = b.action === "feedback" ? "feedback" : "start";
+        const job = String(b.job || "").replace(/\s+/g, " ").trim().slice(0, 100);
+        if (job.length < 2) return out({ error: "empty" }, 400);
+        let txt = "";
+        if (act === "start") {
+          txt = JSON.stringify({ action: "start", job, level: String(b.level || "").slice(0, 30), ad: String(b.ad || "").slice(0, 3000), cv: String(b.cv || "").slice(0, 3000) });
+        } else {
+          const q = String(b.question || "").slice(0, 400), a = String(b.answer || "").slice(0, 2500);
+          if (!q) return out({ error: "empty" }, 400);
+          txt = JSON.stringify({ action: "feedback", job, question: q, answer: a });
+        }
+        intUse.set(ip, used + 1);
+        const r = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST", headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+          body: JSON.stringify({ model: "claude-haiku-5-5", thinking: { type: "disabled" }, max_tokens: act === "start" ? 600 : 700, system: [{ type: "text", text: en ? INT_SYS_EN : INT_SYS, cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: txt }] })
+        });
+        if (!r.ok) { console.log("interview anthropic", r.status, (await r.text()).slice(0, 200)); intUse.set(ip, used); return out({ error: "api" }, 502); }
+        const j: any = await r.json();
+        const u = j.usage || {}; intCost += ((u.input_tokens || 0) * 1 + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1 + (u.output_tokens || 0) * 5) / 1e6;
+        const raw = String(((j.content || []).find((x: any) => x && x.type === "text") || {}).text || "").trim().replace(/[\u2014\u2013]/g, ",");
+        let R: any; try { R = pj(raw); } catch { intUse.set(ip, used); return out({ error: "parse" }, 502); }
+        if (act === "start") {
+          const qs = (Array.isArray(R.questions) ? R.questions : []).map((x: any) => String(x).slice(0, 300)).filter((x: string) => x.trim()).slice(0, 8);
+          if (qs.length < 3) return out({ error: "parse" }, 502);
+          rpc("track", { p: "/entretien", e: "int_start", x: en ? "en" : "fr" }).catch(() => {});
+          return out({ questions: qs, left: INT_IP_JOUR - used - 1 });
+        }
+        const sc = Math.max(1, Math.min(10, Math.round(Number(R.score) || 1)));
+        return out({ score: sc, good: String(R.good || "").slice(0, 600), improve: String(R.improve || "").slice(0, 600), example: String(R.example || "").slice(0, 1500), left: INT_IP_JOUR - used - 1 });
+      } catch (e) { console.log("interview err", e); return out({ error: "server" }, 500); }
     }
     const kind = url.pathname === "/rewrite" ? "rewrite" : url.pathname === "/fill" ? "fill" : url.pathname === "/letter" ? "letter" : url.pathname === "/tailor" ? "tailor" : url.pathname === "/courrier" ? "courrier" : url.pathname === "/ats" ? "ats" : url.pathname === "/translate" ? "translate" : "";
     if (!kind) return out({ error: "nf" }, 404);
