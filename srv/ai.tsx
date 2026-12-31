@@ -1098,6 +1098,8 @@ ${qPages}`;
       if (!q && !ville && !(b.recent && CJS)) return out({ error: "empty" }, 400);
       const pg = Math.max(0, Math.min(9, Number(b.page) || 0)), ct = String(b.contrat || ""), ua = (req.headers.get("user-agent") || "").slice(0, 300);
       const tps = ["f", "p", "m"].includes(String(b.temps || "")) ? String(b.temps) : "";
+      // 31 déc 2026 (Jeremy) : rayon choisi (km), passé à Careerjet comme 3e partie du contrat
+      const ray = [5, 10, 20, 30, 50, 100].includes(Number(b.rayon)) ? String(Number(b.rayon)) : "";
       try {
         if (b.lang === "en" || b.lang === "de") {
           if (!CJS) return out({ error: "off" }, 503);
@@ -1105,15 +1107,15 @@ ${qPages}`;
           // 13 nov 2026 (Jeremy): Jooble en secours si Careerjet echoue ou ne renvoie rien
           const jh: Record<string, string> = { de_DE: "de.jooble.org", en_GB: "uk.jooble.org", en_US: "jooble.org", en_CA: "ca.jooble.org", en_AU: "au.jooble.org", en_NZ: "nz.jooble.org" };
           let r: any = null;
-          try { r = await careerjet(q, ville, ct + (tps === "f" || tps === "p" ? ":" + tps : ""), pg, ip, ua, lc); } catch (e) { r = null; }
+          try { r = await careerjet(q, ville, ct + (tps === "f" || tps === "p" || ray ? ":" + (tps === "f" || tps === "p" ? tps : "") + (ray ? ":" + ray : "") : ""), pg, ip, ua, lc); } catch (e) { r = null; }
           if ((!r || !r.offres || !r.offres.length) && JKEY && q) { try { const j = await jooble(q, ville, "", pg, jh[lc] || "jooble.org"); if (j.offres.length) r = j; } catch (e) {} }
           if (!r) throw new Error("jobs");
           return out(r);
         }
         // 20 dec 2026 (Jeremy) : temps de travail (f temps plein, p temps partiel, m mi-temps), passe a careerjet_search apres ":". Mi-temps : temps partiel + mot-cle, et si rien, les offres a temps partiel.
-        if (ct !== "ALT" && CJS && tps) {
-          let r: any = await careerjet(q, ville, ct + ":" + tps, pg, ip, ua);
-          if (tps === "m" && (!r.offres || !r.offres.length)) { r = { ...(await careerjet(q, ville, ct + ":p", pg, ip, ua)), repli: "p" }; }
+        if (ct !== "ALT" && CJS && (tps || ray)) {
+          let r: any = await careerjet(q, ville, ct + ":" + tps + (ray ? ":" + ray : ""), pg, ip, ua);
+          if (tps === "m" && (!r.offres || !r.offres.length)) { r = { ...(await careerjet(q, ville, ct + ":p" + (ray ? ":" + ray : ""), pg, ip, ua)), repli: "p" }; }
           return out(r);
         }
         return out(ct === "ALT" && LBA ? await lba(q, ville, pg) : CJS ? await careerjet(q, ville, ct, pg, ip, ua) : JKEY ? await jooble(q, ville, ct, pg) : await jobs(q, ville, ct, pg));

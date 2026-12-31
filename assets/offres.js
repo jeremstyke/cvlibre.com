@@ -123,9 +123,9 @@
   }
   $("#jb-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    cur.recent = 0; if ($("#jb-count")) $("#jb-count").hidden = true; cur.q = $("#jb-q").value.trim(); cur.ville = $("#jb-ville").value.trim(); cur.contrat = $("#jb-contrat").value; cur.temps = $("#jb-temps") ? $("#jb-temps").value : "";
+    cur.recent = 0; if ($("#jb-count")) $("#jb-count").hidden = true; cur.q = $("#jb-q").value.trim(); cur.ville = $("#jb-ville").value.trim(); cur.contrat = $("#jb-contrat").value; cur.rayon = $("#jb-rayon") ? $("#jb-rayon").value : ""; cur.temps = $("#jb-temps") ? $("#jb-temps").value : "";
     if (!cur.q && !cur.ville) { msg.textContent = "Indiquez un métier ou une ville."; return; }
-    try { localStorage.setItem(LAST, JSON.stringify({ q: cur.q, ville: cur.ville, contrat: cur.contrat, temps: cur.temps })); } catch (er) {}
+    try { localStorage.setItem(LAST, JSON.stringify({ q: cur.q, ville: cur.ville, contrat: cur.contrat, temps: cur.temps, rayon: cur.rayon })); } catch (er) {}
     try { history.replaceState(null, "", "?" + new URLSearchParams({ q: cur.q, ville: cur.ville }).toString()); } catch (er) {}
     run(true);
   });
@@ -134,7 +134,7 @@
   var p = new URLSearchParams(location.search), pre = {};
   try { pre = JSON.parse(localStorage.getItem(LAST) || "{}") || {}; } catch (e) {}
   if (!pre.q && !pre.ville) { try { var cvd = JSON.parse(localStorage.getItem("cvlibre.v1") || "{}") || {}; pre = { q: cvd.title || "", ville: cvd.city || "" }; } catch (e) {} }
-  $("#jb-q").value = p.get("q") || pre.q || ""; $("#jb-ville").value = p.get("ville") || pre.ville || ""; if (pre.contrat && !p.get("q")) $("#jb-contrat").value = pre.contrat; if (pre.temps && !p.get("q") && $("#jb-temps")) $("#jb-temps").value = pre.temps;
+  $("#jb-q").value = p.get("q") || pre.q || ""; $("#jb-ville").value = p.get("ville") || pre.ville || ""; if (pre.contrat && !p.get("q")) $("#jb-contrat").value = pre.contrat; if (pre.rayon && $("#jb-rayon")) $("#jb-rayon").value = pre.rayon; if (pre.temps && !p.get("q") && $("#jb-temps")) $("#jb-temps").value = pre.temps;
   /* Toujours des offres à l'arrivée : la recherche pré-remplie, sinon les dernières offres en France. */
   if ($("#jb-q").value.trim() || $("#jb-ville").value.trim()) $("#jb-form").dispatchEvent(new Event("submit", { cancelable: true }));
   else { cur = { q: "", ville: "", contrat: "", page: 0, recent: 1 }; run(true); }
