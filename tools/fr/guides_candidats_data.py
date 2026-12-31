@@ -188,5 +188,158 @@ GUIDES = [
 <h2>Ne plus oublier de relancer</h2>
 <p>Notez chaque candidature dans <a href="/candidatures/">Mes candidatures</a> sur CVLibre : vous recevez un rappel le jour où relancer. L'appli iPhone CVLibre fait la même chose, avec une notification.</p>
 """
+},{
+"slug": "entretien-en-visio",
+"h1": "Réussir un entretien d'embauche en visio",
+"title": "Entretien en visio : préparation, matériel et conseils",
+"desc": "Connexion, cadrage, lumière, regard caméra, tenue : tout pour réussir un entretien d'embauche en visioconférence sur Teams, Zoom ou Google Meet.",
+"body": """
+<p>De plus en plus d'entretiens commencent en visio, surtout pour le premier échange. Le fond compte autant qu'en face à face, mais quelques détails techniques peuvent tout changer.</p>
+<h2>La veille : tester le matériel</h2>
+<ul>
+<li><strong>Installez l'outil demandé</strong> (Teams, Zoom, Google Meet) et ouvrez le lien une fois pour vérifier qu'il marche.</li>
+<li><strong>Testez le micro et la caméra</strong>, et chargez votre ordinateur ou votre téléphone.</li>
+<li><strong>Prévoyez une solution de secours</strong> : le partage de connexion du téléphone, et le numéro du recruteur en cas de coupure.</li>
+</ul>
+<h2>Le cadre : lumière et arrière-plan</h2>
+<p>Placez-vous face à une fenêtre ou une lampe, jamais dos à la lumière. Choisissez un fond simple et rangé, ou un flou léger. Posez l'écran à hauteur des yeux : une pile de livres sous l'ordinateur suffit. Un téléphone se pose sur un support, à l'horizontale, jamais tenu à la main.</p>
+<h2>Le calme</h2>
+<p>Isolez-vous dans une pièce calme, coupez les notifications et prévenez votre entourage. Des écouteurs avec micro donnent un son bien plus clair.</p>
+<h2>Pendant l'entretien</h2>
+<ul>
+<li><strong>Regardez la caméra</strong> quand vous parlez, pas votre propre image : c'est ainsi que le recruteur a l'impression d'être regardé.</li>
+<li><strong>Parlez un peu plus lentement</strong> qu'en face à face, et laissez une seconde avant de répondre pour éviter de couper la parole.</li>
+<li><strong>Gardez vos notes à côté de l'écran</strong> : quelques mots clés, pas un texte à lire.</li>
+<li><strong>Habillez-vous comme pour un entretien en personne</strong>, du haut jusqu'en bas.</li>
+</ul>
+<h2>En cas de coupure</h2>
+<p>Pas de panique : reconnectez-vous ou appelez le recruteur, puis reprenez simplement là où vous en étiez. Ça arrive à tout le monde.</p>
+<h2>S'entraîner</h2>
+<p>Répondez à voix haute à quelques questions avant le jour J. L'<a href="/entrainement-entretien/">entraînement à l'entretien de CVLibre</a> vous pose de vraies questions et vous donne un avis sur chaque réponse. Pour les questions les plus fréquentes, voir aussi <a href="/blog/reussir-entretien-embauche/">réussir son entretien d'embauche</a>.</p>
+"""
+},
+{
+"slug": "trouver-premier-emploi",
+"h1": "Trouver son premier emploi sans expérience",
+"title": "Premier emploi sans expérience : la méthode pour être embauché",
+"desc": "Stages, jobs d'été, bénévolat, qualités : comment valoriser un profil sans expérience et décrocher son premier emploi plus vite.",
+"body": """
+<p>« Pas d'expérience, pas d'emploi ; pas d'emploi, pas d'expérience » : le cercle paraît sans fin. En réalité, beaucoup d'employeurs recrutent des débutants. Il faut simplement montrer ce que vous savez déjà faire.</p>
+<h2>Vous avez plus d'expérience que vous ne le pensez</h2>
+<p>Stages, jobs d'été, baby-sitting, bénévolat, club de sport, projets scolaires : tout cela montre des qualités concrètes (ponctualité, sens du contact, organisation). Mettez-les sur votre CV avec ce que vous y avez fait, comme pour un emploi.</p>
+<h2>Viser les bons postes</h2>
+<ul>
+<li>Les offres marquées « débutant accepté » ou « sans expérience ».</li>
+<li>Les métiers qui recrutent beaucoup : vente, restauration, logistique, aide à la personne, accueil.</li>
+<li>L'alternance, qui permet d'être payé en se formant.</li>
+<li>L'intérim, qui ouvre souvent la porte d'une embauche.</li>
+</ul>
+<h2>Un CV d'une page, centré sur vos atouts</h2>
+<p>Commencez par un titre clair (le poste visé) et un profil de trois lignes. Placez la formation en haut si vous n'avez pas d'emploi à montrer, puis vos expériences même courtes. Le <a href="/creer-un-cv/">créateur de CV gratuit</a> propose des modèles adaptés aux débutants.</p>
+<h2>Une lettre qui montre votre motivation</h2>
+<p>Sans expérience, la motivation fait la différence : dites pourquoi ce métier, pourquoi cette entreprise, et ce que vous avez déjà fait qui s'en rapproche. Voir notre modèle de <a href="/lettre-de-motivation-sans-experience/">lettre de motivation sans expérience</a>.</p>
+<h2>En entretien</h2>
+<p>Le recruteur sait que vous débutez. Il cherche surtout de l'envie, de la fiabilité et la capacité à apprendre. Préparez deux ou trois exemples tirés de vos études ou de vos activités, et une question sur la formation au poste.</p>
+<h2>Les aides pour démarrer</h2>
+<p>Les missions locales accompagnent les 16 à 25 ans, et France Travail aide tous les demandeurs d'emploi. Notre guide <a href="/blog/inscription-france-travail/">s'inscrire à France Travail</a> explique les démarches.</p>
+"""
+},
+{
+"slug": "negocier-son-salaire",
+"h1": "Négocier son salaire à l'embauche",
+"title": "Négocier son salaire à l'embauche : méthode et phrases",
+"desc": "Se renseigner, donner une fourchette, répondre à « Quelles sont vos prétentions ? » et négocier les avantages : la méthode simple.",
+"body": """
+<p>La question du salaire arrive souvent en entretien : « Quelles sont vos prétentions salariales ? ». Une réponse préparée vous évite de vous sous-estimer, ou de fermer la porte avec un chiffre trop élevé.</p>
+<h2>Se renseigner avant</h2>
+<p>Regardez les salaires affichés dans les offres du même métier, dans la même région et pour le même niveau d'expérience. Notez le minimum, le salaire courant et le haut de la fourchette. Pensez aussi aux minimums de votre convention collective et au Smic.</p>
+<h2>Brut ou net, annuel ou mensuel</h2>
+<p>En France, on parle le plus souvent en brut annuel. Précisez toujours de quoi vous parlez pour éviter les malentendus.</p>
+<h2>Donner une fourchette</h2>
+<p>Annoncez une fourchette réaliste, dont le bas correspond à ce que vous accepteriez vraiment. Par exemple : « Pour ce poste et mon expérience, je vise entre 26 000 et 28 000 euros brut par an. »</p>
+<h2>Si on vous demande en premier</h2>
+<p>Vous pouvez retourner la question poliment : « Quelle est la fourchette prévue pour ce poste ? ». Si le recruteur insiste, donnez votre fourchette avec assurance, sans vous justifier longuement.</p>
+<h2>Négocier plus que le salaire</h2>
+<ul>
+<li>Le télétravail ou les horaires.</li>
+<li>Les primes, le treizième mois, les tickets restaurant.</li>
+<li>La prise en charge des transports, la mutuelle.</li>
+<li>Une revue de salaire après la période d'essai.</li>
+</ul>
+<h2>Le bon moment</h2>
+<p>La vraie négociation se fait quand l'employeur veut vous embaucher, en fin de processus. Avant, restez sur une fourchette. Pour préparer l'ensemble de l'entretien, voir <a href="/blog/reussir-entretien-embauche/">réussir son entretien d'embauche</a>.</p>
+"""
+},
+{
+"slug": "reconversion-professionnelle",
+"h1": "Réussir sa reconversion professionnelle",
+"title": "Reconversion professionnelle : les étapes pour changer de métier",
+"desc": "Faire le point, tester un métier, se former et trouver son premier poste : les étapes d'une reconversion réussie, et les aides possibles.",
+"body": """
+<p>Changer de métier fait peur, mais beaucoup de gens le font chaque année, à tout âge. Une reconversion réussie se prépare par étapes, sans tout quitter du jour au lendemain.</p>
+<h2>1. Faire le point</h2>
+<p>Listez ce que vous aimez faire, ce que vous savez faire et ce que vous ne voulez plus. Un bilan de compétences peut vous aider à y voir clair et à trouver des métiers qui vous correspondent.</p>
+<h2>2. Découvrir le métier visé</h2>
+<p>Parlez à des personnes qui l'exercent, lisez des fiches métiers, et testez si possible : une immersion en entreprise de quelques jours permet de voir le quotidien réel avant de vous engager.</p>
+<h2>3. Se former</h2>
+<p>Selon le métier, une formation courte peut suffire, ou il faut un diplôme. Renseignez-vous sur les financements : votre compte personnel de formation (sur moncompteformation.gouv.fr), France Travail si vous êtes demandeur d'emploi, ou votre employeur.</p>
+<h2>4. Valoriser votre parcours</h2>
+<p>Vos années d'expérience ne disparaissent pas : rigueur, relation client, gestion d'équipe, résistance au stress. Mettez en avant ces compétences transférables. Notre guide du <a href="/blog/cv-reconversion-professionnelle/">CV de reconversion</a> montre comment présenter un parcours qui change de cap.</p>
+<h2>5. Décrocher le premier poste</h2>
+<ul>
+<li>Ciblez les entreprises qui recrutent des profils en reconversion.</li>
+<li>Pensez aux stages de fin de formation, qui débouchent souvent sur une embauche.</li>
+<li>En entretien, racontez votre changement comme un choix réfléchi, pas comme une fuite.</li>
+</ul>
+<p>Pour la présentation en entretien, voir notre exemple dans <a href="/blog/se-presenter-en-entretien/">« Présentez-vous »</a>.</p>
+"""
+},
+{
+"slug": "apres-un-refus",
+"h1": "Après un refus d'embauche : rebondir et progresser",
+"title": "Refus après un entretien : comment réagir et rebondir",
+"desc": "Répondre à un refus, demander un retour, garder le contact et repartir plus fort : quoi faire après une réponse négative.",
+"body": """
+<p>Recevoir un refus après un entretien est toujours décevant. C'est pourtant une étape normale : la plupart des candidats en reçoivent plusieurs avant de signer. La façon de réagir peut même ouvrir une porte pour la suite.</p>
+<h2>Répondre, toujours</h2>
+<p>Un court mail poli fait bonne impression : remerciez pour l'entretien, dites que vous restez intéressé par l'entreprise, et souhaitez bonne continuation. Il arrive qu'un candidat retenu se désiste ou qu'un autre poste s'ouvre quelques semaines plus tard.</p>
+<h2>Demander un retour</h2>
+<p>Demandez simplement ce qui vous a manqué pour être retenu. Tous les recruteurs ne répondent pas, mais un retour honnête vaut de l'or pour le prochain entretien.</p>
+<h2>Faire son propre bilan</h2>
+<ul>
+<li>Quelles questions vous ont mis en difficulté ?</li>
+<li>Aviez-vous des exemples concrets pour chaque compétence ?</li>
+<li>Le poste vous correspondait-il vraiment ?</li>
+</ul>
+<p>Notez vos réponses et retravaillez les points faibles. L'<a href="/entrainement-entretien/">entraînement à l'entretien</a> permet de s'exercer sur les questions difficiles.</p>
+<h2>Ne pas tout arrêter</h2>
+<p>Gardez plusieurs candidatures en cours en même temps : un refus pèse moins quand d'autres pistes avancent. Suivez-les dans <a href="/candidatures/">Mes candidatures</a>.</p>
+<h2>Garder le moral</h2>
+<p>Un refus juge une candidature à un moment donné, pas votre valeur. Fixez-vous des objectifs que vous maîtrisez, et parlez de votre recherche autour de vous : le réseau est souvent ce qui débloque la situation.</p>
+"""
+},
+{
+"slug": "trouver-une-alternance",
+"h1": "Trouver une alternance : la méthode et le calendrier",
+"title": "Trouver une alternance : où chercher, quand postuler",
+"desc": "Apprentissage ou contrat de professionnalisation, calendrier, où chercher et comment convaincre une entreprise : le guide pour trouver son alternance.",
+"body": """
+<p>L'alternance permet de se former tout en travaillant et en étant payé. La principale difficulté : trouver l'entreprise. Plus vous vous y prenez tôt, plus vous avez de choix.</p>
+<h2>Apprentissage ou contrat de professionnalisation</h2>
+<p>Le contrat d'apprentissage prépare un diplôme et s'adresse surtout aux 16 à 29 ans. Le contrat de professionnalisation vise une qualification, et peut aussi concerner des demandeurs d'emploi plus âgés. Dans les deux cas, l'école ou le centre de formation vous accompagne.</p>
+<h2>Le calendrier</h2>
+<p>Pour une rentrée en septembre, commencez à chercher dès le début de l'année. Beaucoup d'entreprises recrutent leurs alternants au printemps. Il reste des places jusqu'à la rentrée, et parfois au-delà.</p>
+<h2>Où chercher</h2>
+<ul>
+<li>Les offres d'alternance : sur <a href="/offres-emploi/">CVLibre</a>, filtrez le contrat « Alternance ».</li>
+<li>Votre école ou CFA, qui reçoit des offres d'entreprises partenaires.</li>
+<li>Les candidatures spontanées auprès des entreprises proches : voir notre guide de la <a href="/blog/candidature-spontanee/">candidature spontanée</a>.</li>
+<li>Les salons et forums de l'alternance.</li>
+</ul>
+<h2>Un CV et une lettre adaptés</h2>
+<p>Mettez en avant la formation visée, le rythme (par exemple 3 jours en entreprise et 2 jours en cours) et vos premières expériences. Voir notre guide du <a href="/blog/cv-alternance/">CV pour une alternance</a>.</p>
+<h2>Convaincre en entretien</h2>
+<p>Montrez que vous avez choisi ce métier, que vous connaissez le rythme de l'alternance et que vous êtes prêt à vous investir. Préparez-vous avec l'<a href="/entrainement-entretien/">entraînement à l'entretien</a>.</p>
+"""
 },
 ]
