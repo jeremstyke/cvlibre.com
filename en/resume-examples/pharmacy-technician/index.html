@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f5f8">
-<link rel="stylesheet" href="/assets/style.css?v=20261231b">
+<link rel="stylesheet" href="/assets/style.css?v=20261231d">
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,6 +43,7 @@
       <a href="/en/application-tracker/">Application tracker</a>
       <a href="/en/resume-examples/" aria-current="page">Resume examples</a>
       <a href="/en/resume-tips/">Tips</a>
+      <a href="/en/employers/">Employers</a>
       <a class="btn btn-ghost btn-sm" id="nav-acc" href="/en/my-account/" rel="nofollow">Sign in</a>
       <a class="btn btn-ghost btn-sm" id="nav-out" href="#" hidden>Sign out</a>
       <a class="btn btn-sm" href="/en/resume-builder/">Build my resume</a>
@@ -153,12 +154,13 @@
   </div>
 </footer>
 <script src="/assets/stats.js?v=20261218b" defer></script>
-<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
+<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";var pro=false;try{pro=localStorage.getItem("cvl_role")==="pro"}catch(e){}a.textContent=x?(pro?"Employer space":"My account"):"Sign in";a.setAttribute("href",x&&pro?"/en/employers/":"/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{localStorage.removeItem("cvl_role");for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
 <script src="/assets/en/render.js?v=20261224"></script>
 <script>(function(){var S={"name": "Daniel Brooks", "title": "Certified Pharmacy Technician", "email": "daniel.brooks@example.com", "phone": "(555) 018-2271", "city": "Columbus, OH", "link": "", "summary": "Certified pharmacy technician with 4 years of experience in a high-volume retail pharmacy. Accurate with prescriptions and insurance claims, calm with busy customers, and comfortable with inventory and pharmacy software.", "exp": [{"role": "Pharmacy Technician", "company": "Riverside Community Pharmacy", "city": "Columbus, OH", "from": "Feb 2022", "to": "Present", "desc": "- Enter prescriptions and patient information into the pharmacy system\n- Count, measure, package and label medications for pharmacist review\n- Process insurance claims and resolve rejected claims with insurers\n- Manage inventory, receive orders and report shortages to the pharmacist\n- Answer phone calls and direct clinical questions to the pharmacist"}, {"role": "Pharmacy Clerk", "company": "Main Street Drug Store", "city": "Dublin, OH", "from": "Jun 2020", "to": "Jan 2022", "desc": "- Checked out customers at the pharmacy counter\n- Helped restock shelves and organize the stockroom\n- Trained on pharmacy software before moving to a technician role"}], "edu": [{"degree": "Pharmacy Technician Certificate Program", "school": "Columbus, OH", "from": "2021", "to": "2022", "desc": ""}], "skills": "Prescription data entry, Medication counting and labeling, Insurance claims, Inventory management, Pharmacy software, Customer service, Attention to detail, Pharmacy math, HIPAA privacy", "langs": ["English (native)"], "hobbies": ""};S.tpl="classique";S.accent="#1f4fd8";S.photo="";if(!S.langs||!S.langs.length)S.langs=[{name:"",level:""}];
 var f=document.getElementById("exr"),sh=document.createElement("div");sh.className="sheet t-classique";sh.style.setProperty("--acc",S.accent);sh.innerHTML=CVR.render(S);f.appendChild(sh);
 function fit(){sh.style.transform="scale("+(f.clientWidth/sh.offsetWidth)+")"}fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 var u=document.getElementById("use-ex");if(u)u.addEventListener("click",function(e){e.preventDefault();try{var o=JSON.parse(localStorage.getItem("cvlibre.en.v1")||"null");if(o&&(o.name||"").trim()&&u.dataset.arm!=="1"){u.dataset.arm="1";u.textContent="This replaces your current draft. Click again";return}localStorage.setItem("cvlibre.en.v1",JSON.stringify(S))}catch(x){}try{window.cvlHit&&window.cvlHit("ex_use","exr")}catch(x){}location.href="/en/resume-builder/"})})();</script>
 <script src="/assets/en/nl.js?v=20261224" defer></script>
+<script src="/assets/nav.js?v=20261231c" defer></script>
 </body>
 </html>

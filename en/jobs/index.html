@@ -20,13 +20,13 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f5f8">
-<link rel="stylesheet" href="/assets/style.css?v=20261231b">
+<link rel="stylesheet" href="/assets/style.css?v=20261231d">
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>@media (max-width:760px){.nav a[href="/en/cover-letter/"]:not(.btn){display:inline;font-size:.9rem;white-space:nowrap}}@media (max-width:360px){.nav a[href="/en/cover-letter/"]:not(.btn){display:none}}</style>
 <link rel="stylesheet" href="/assets/letter.css?v=20261113b">
-<link rel="stylesheet" href="/assets/offres.css?v=20261220">
+<link rel="stylesheet" href="/assets/offres.css?v=20261230">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,6 +39,7 @@
       <a href="/en/application-tracker/">Application tracker</a>
       <a href="/en/resume-examples/">Resume examples</a>
       <a href="/en/resume-tips/">Tips</a>
+      <a href="/en/employers/">Employers</a>
       <a class="btn btn-ghost btn-sm" id="nav-acc" href="/en/my-account/" rel="nofollow">Sign in</a>
       <a class="btn btn-ghost btn-sm" id="nav-out" href="#" hidden>Sign out</a>
       <a class="btn btn-sm" href="/en/resume-builder/">Build my resume</a>
@@ -98,7 +99,8 @@
   </div>
 </footer>
 <script src="/assets/stats.js?v=20261218b" defer></script>
-<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
-<script src="/assets/en/offres.js?v=20261224"></script><script src="/assets/app.js?v=20261218r" defer></script><script src="/assets/retour.js?v=20261218r" defer></script>
+<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";var pro=false;try{pro=localStorage.getItem("cvl_role")==="pro"}catch(e){}a.textContent=x?(pro?"Employer space":"My account"):"Sign in";a.setAttribute("href",x&&pro?"/en/employers/":"/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{localStorage.removeItem("cvl_role");for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
+<script src="/assets/en/offres.js?v=20261231"></script><script src="/assets/app.js?v=20261218r" defer></script><script src="/assets/retour.js?v=20261218r" defer></script>
+<script src="/assets/nav.js?v=20261231c" defer></script>
 </body>
 </html>

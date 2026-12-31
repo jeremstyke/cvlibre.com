@@ -23,10 +23,17 @@
   function handoff(o) {
     try { localStorage.setItem(OK, JSON.stringify({ titre: o.titre, entreprise: o.entreprise, lieu: o.lieu, ad: (o.titre + (o.entreprise ? " - " + o.entreprise : "") + (o.lieu ? " - " + o.lieu : "") + (o.contrat ? " - " + o.contrat : "") + "\n\n" + o.desc).slice(0, 5000), url: o.url, at: Date.now() })); } catch (e) {}
   }
+  function srcName(u) {
+    var h = ""; try { h = new URL(u).hostname.replace(/^www\./, ""); } catch (e) {}
+    var K = { careerjet: "Careerjet", jooble: "Jooble", indeed: "Indeed", linkedin: "LinkedIn", ziprecruiter: "ZipRecruiter", glassdoor: "Glassdoor", monster: "Monster", simplyhired: "SimplyHired" };
+    for (var k in K) if (h.indexOf(k) > -1) return K[k];
+    return h || "partner site";
+  }
   function card(o) {
     offres[o.id] = o;
     var c = el("article", "jb-card lt-card");
-    if (o.own) { hit(o.id, "view"); c.classList.add("jb-own"); c.dataset.oid = String(o.id).replace(/^cvl-/, ""); c.appendChild(el("p", "jb-badge", "Posted on CVLibre")); }
+    if (o.own) { hit(o.id, "view"); c.classList.add("jb-own"); c.dataset.oid = String(o.id).replace(/^cvl-/, ""); c.appendChild(el("p", "jb-badge", "Posted on CVLibre · verified employer")); }
+    else c.appendChild(el("p", "jb-badge jb-ext", "External job · " + srcName(o.url)));
     var h = el("h2", "jb-t", o.titre); c.appendChild(h);
     var m = el("p", "jb-meta", [o.entreprise, o.lieu].filter(Boolean).join(" · ") || "Company not given"); c.appendChild(m);
     var tags = el("p", "jb-tags");
@@ -39,7 +46,7 @@
       c.appendChild(tg);
     }
     var a = el("div", "jb-act");
-    var see = el("a", "btn btn-sm", "See the job and apply"); see.href = o.url; see.target = "_blank"; see.rel = "noopener nofollow";
+    var see = el("a", "btn btn-sm", "See the job and apply"); see.href = o.url; if (!o.own) { see.target = "_blank"; see.rel = "noopener nofollow"; }
     see.addEventListener("click", function () { stat("job_open", o.id); if (o.own) hit(o.id, "click"); try { window.CVLCAND && window.CVLCAND.later({ co: o.entreprise, job: o.titre, url: o.url, lieu: o.lieu }); } catch (e) {} });
     var cv = el("a", "btn btn-sm btn-ghost", "Tailor my resume"); cv.href = "/en/resume-builder/?offre=1";
     cv.addEventListener("click", function () { handoff(o); stat("job_tailor", o.id); });
@@ -70,7 +77,7 @@
     if (ownAll) return Promise.resolve(ownAll);
     return fetch(SB + "?select=id,company,title,city,contract,hours,salary,description,apply_url,apply_email,approved_at&country=eq.US&status=eq.approved&expires_at=gt." + encodeURIComponent(new Date().toISOString()) + "&order=approved_at.desc&limit=200", { headers: { apikey: KEY } })
       .then(function (r) { return r.ok ? r.json() : []; }, function () { return []; })
-      .then(function (l) { ownAll = (l || []).map(function (o) { return { id: "cvl-" + o.id, own: true, titre: o.title, entreprise: o.company, lieu: o.city, contrat: o.contract, duree: o.hours || "", salaire: o.salary || "", date: o.approved_at, desc: o.description, url: o.apply_url || ("mailto:" + o.apply_email + "?subject=" + encodeURIComponent("Application: " + o.title)) }; }); return ownAll; });
+      .then(function (l) { ownAll = (l || []).map(function (o) { return { id: "cvl-" + o.id, own: true, titre: o.title, entreprise: o.company, lieu: o.city, contrat: o.contract, duree: o.hours || "", salaire: o.salary || "", date: o.approved_at, desc: o.description, url: "/en/jobs/job/?id=" + o.id }; }); return ownAll; });
   }
   function ownMatch(list) {
     var ws = fold(cur.q).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2; }), v = fold(cur.ville).replace(/[^a-z0-9]/g, "");

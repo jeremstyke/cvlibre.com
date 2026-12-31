@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f5f8">
-<link rel="stylesheet" href="/assets/style.css?v=20261231b">
+<link rel="stylesheet" href="/assets/style.css?v=20261231d">
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,6 +43,7 @@
       <a href="/en/application-tracker/">Application tracker</a>
       <a href="/en/resume-examples/" aria-current="page">Resume examples</a>
       <a href="/en/resume-tips/">Tips</a>
+      <a href="/en/employers/">Employers</a>
       <a class="btn btn-ghost btn-sm" id="nav-acc" href="/en/my-account/" rel="nofollow">Sign in</a>
       <a class="btn btn-ghost btn-sm" id="nav-out" href="#" hidden>Sign out</a>
       <a class="btn btn-sm" href="/en/resume-builder/">Build my resume</a>
@@ -155,12 +156,13 @@
   </div>
 </footer>
 <script src="/assets/stats.js?v=20261218b" defer></script>
-<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
+<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";var pro=false;try{pro=localStorage.getItem("cvl_role")==="pro"}catch(e){}a.textContent=x?(pro?"Employer space":"My account"):"Sign in";a.setAttribute("href",x&&pro?"/en/employers/":"/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{localStorage.removeItem("cvl_role");for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
 <script src="/assets/en/render.js?v=20261224"></script>
 <script>(function(){var S={"name": "Kevin Nguyen", "title": "Software Engineer", "email": "kevin.nguyen@example.com", "phone": "(555) 014-7720", "city": "Austin, TX", "link": "github.com/kevin-nguyen-dev", "summary": "Software engineer with 4 years of experience building web applications and APIs in Python and TypeScript. Writes clean, tested code, works closely with product and design, and cares about fast, reliable software.", "exp": [{"role": "Software Engineer", "company": "Lonestar Freight Systems", "city": "Austin, TX", "from": "Jun 2022", "to": "Present", "desc": "- Build and maintain REST APIs in Python for the shipment tracking platform\n- Develop React and TypeScript features used by dispatchers every day\n- Cut page load time of the main dashboard by rewriting slow database queries\n- Write unit and integration tests and review pull requests for a team of 6\n- Set up automated deployments with a CI/CD pipeline"}, {"role": "Junior Software Developer", "company": "Bluebonnet Health Apps", "city": "Round Rock, TX", "from": "Aug 2021", "to": "May 2022", "desc": "- Fixed bugs and added small features to a patient scheduling web app\n- Wrote documentation for internal APIs\n- Took part in daily stand-ups and sprint planning"}], "edu": [{"degree": "Bachelor of Science in Computer Science", "school": "Austin, TX", "from": "2017", "to": "2021", "desc": ""}], "skills": "Python, TypeScript, JavaScript, React, Node.js, SQL, PostgreSQL, REST APIs, Git, Docker, CI/CD, Unit testing, AWS", "langs": [], "hobbies": ""};S.tpl="classique";S.accent="#1f4fd8";S.photo="";if(!S.langs||!S.langs.length)S.langs=[{name:"",level:""}];
 var f=document.getElementById("exr"),sh=document.createElement("div");sh.className="sheet t-classique";sh.style.setProperty("--acc",S.accent);sh.innerHTML=CVR.render(S);f.appendChild(sh);
 function fit(){sh.style.transform="scale("+(f.clientWidth/sh.offsetWidth)+")"}fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 var u=document.getElementById("use-ex");if(u)u.addEventListener("click",function(e){e.preventDefault();try{var o=JSON.parse(localStorage.getItem("cvlibre.en.v1")||"null");if(o&&(o.name||"").trim()&&u.dataset.arm!=="1"){u.dataset.arm="1";u.textContent="This replaces your current draft. Click again";return}localStorage.setItem("cvlibre.en.v1",JSON.stringify(S))}catch(x){}try{window.cvlHit&&window.cvlHit("ex_use","exr")}catch(x){}location.href="/en/resume-builder/"})})();</script>
 <script src="/assets/en/nl.js?v=20261224" defer></script>
+<script src="/assets/nav.js?v=20261231c" defer></script>
 </body>
 </html>

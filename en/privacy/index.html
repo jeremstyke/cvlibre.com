@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f5f8">
-<link rel="stylesheet" href="/assets/style.css?v=20261231b">
+<link rel="stylesheet" href="/assets/style.css?v=20261231d">
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,6 +37,7 @@
       <a href="/en/application-tracker/">Application tracker</a>
       <a href="/en/resume-examples/">Resume examples</a>
       <a href="/en/resume-tips/">Tips</a>
+      <a href="/en/employers/">Employers</a>
       <a class="btn btn-ghost btn-sm" id="nav-acc" href="/en/my-account/" rel="nofollow">Sign in</a>
       <a class="btn btn-ghost btn-sm" id="nav-out" href="#" hidden>Sign out</a>
       <a class="btn btn-sm" href="/en/resume-builder/">Build my resume</a>
@@ -53,6 +54,10 @@
 <p>If you use "Import my old resume", "Tailor to a job" or "Improve with AI", the file or text is sent to our service, which passes it to an Anthropic AI model only to give you the answer. We do not keep the file or its content. To limit abuse, we count how many times the features are used per day and per device or IP address, and keep nothing else. Nothing is sent if you do not use these features.</p>
 <h2>Your account</h2>
 <p>A free account is optional: it keeps your resumes, cover letters and applications online. To sign in, we email you a 6-digit code (sent by our email provider Resend). We store your email address and the documents you choose to save, in a database hosted by Supabase in the European Union. Only you can see them. You can delete each document, or your whole account with everything in it, at any time from My account: deletion is immediate and permanent.</p>
+<h2>Applying to a job posted on CVLibre</h2>
+<p>When you click "Apply with my CVLibre resume" and tick the consent box, we send the employer who posted the job your name, email, phone if you give it, your message and the content of your resume (without photo). This is stored in our database (Supabase, European Union) and only that employer can see it, in their space. They can delete it at any time; it is also deleted if the job is deleted. To withdraw an application, write to contact@cvlibre.com.</p>
+<h2>Employers</h2>
+<p>To post a job, an employer creates an employer space (email) and gives the legal name of the business and its EIN, which we check before the first job goes live. The employer can add a profile (logo, description, industry, size, city, website) shown on their jobs and company page, and a hiring contact (name, email, phone) that is never shown publicly. This information is deleted with the account. Employers agree to use the applications they receive only for the hiring concerned.</p>
 <h2>Emails</h2>
 <p>You only get emails you asked for: the sign-in code; resume tips if you tick the box when you sign in; the CVLibre newsletter if you sign up for it (we first email you to confirm, then at most two emails a month); and follow-up reminders if you turn them on in the application tracker. Every newsletter, tips or reminder email has a one-click unsubscribe link. When you agree to receive tips, we may share your email address with Trustpilot (Trustpilot A/S, Denmark), which may invite you once to review CVLibre; leaving a review is never required.</p>
 <h2>"Near me" on the jobs page</h2>
@@ -87,6 +92,7 @@
   </div>
 </footer>
 <script src="/assets/stats.js?v=20261218b" defer></script>
-<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
+<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";var pro=false;try{pro=localStorage.getItem("cvl_role")==="pro"}catch(e){}a.textContent=x?(pro?"Employer space":"My account"):"Sign in";a.setAttribute("href",x&&pro?"/en/employers/":"/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{localStorage.removeItem("cvl_role");for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
+<script src="/assets/nav.js?v=20261231c" defer></script>
 </body>
 </html>

@@ -97,3 +97,6 @@ for u in [BASE] + [BASE + g["slug"] + "/" for g in GUIDES]:
         x = x.replace("</urlset>", "  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n</urlset>" % (u, DATE), 1)
 open(sm, "w", encoding="utf-8").write(x)
 print("hub ok")
+
+sys.path.insert(0, os.path.join(ROOT, "tools/fr"))
+import guides_hreflang; guides_hreflang.run()

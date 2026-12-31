@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f5f8">
-<link rel="stylesheet" href="/assets/style.css?v=20261231b">
+<link rel="stylesheet" href="/assets/style.css?v=20261231d">
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -50,6 +50,7 @@
       <a href="/en/application-tracker/">Application tracker</a>
       <a href="/en/resume-examples/">Resume examples</a>
       <a href="/en/resume-tips/">Tips</a>
+      <a href="/en/employers/">Employers</a>
       <a class="btn btn-ghost btn-sm" id="nav-acc" href="/en/my-account/" rel="nofollow">Sign in</a>
       <a class="btn btn-ghost btn-sm" id="nav-out" href="#" hidden>Sign out</a>
       <a class="btn btn-sm" href="/en/resume-builder/">Build my resume</a>
@@ -57,73 +58,56 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero-in">
+  <section class="hs">
+    <div class="wrap">
+      <h1>Build your free resume, then find the jobs that fit you</h1>
+      <p class="hs-lead">Make your resume in 5 minutes. Then CVLibre finds job openings for your job title and city, and AI helps you apply: a resume tailored to each job and a cover letter.</p>
+      <p class="hs-btns hs-top"><a class="btn" href="/en/resume-builder/">Build my resume for free</a></p>
+      <p class="hs-or">Or search for a job:</p>
+      <form class="hs-form" action="/en/jobs/" method="get" role="search" aria-label="Search for a job">
+        <label class="hs-f"><span>What</span><input id="hs-q" name="q" maxlength="80" placeholder="Job title, keyword" autocomplete="off" enterkeyhint="search"></label>
+        <label class="hs-f"><span>Where</span><input id="hs-v" name="where" maxlength="60" placeholder="City, state or ZIP" autocomplete="address-level2" enterkeyhint="search"></label>
+        <button class="btn hs-go" type="submit">Search</button>
+      </form>
+      <p class="hs-chips" aria-label="Popular searches"><a href="/en/jobs/?q=cashier">Cashier</a><a href="/en/jobs/?q=warehouse">Warehouse</a><a href="/en/jobs/?q=caregiver">Caregiver</a><a href="/en/jobs/?q=server">Server</a><a href="/en/jobs/?q=driver">Driver</a><a href="/en/jobs/?q=customer+service">Customer service</a></p>
+    </div>
+  </section>
+
+  <section class="hs-how" aria-labelledby="hs-how-t">
+    <div class="wrap">
+      <h2 id="hs-how-t">Your resume, then the right jobs</h2>
+      <ol class="hs-steps">
+        <li><b>Build your resume</b><span>In 5 minutes, or import your old resume. Free PDF and Word.</span></li>
+        <li><b>See jobs for you</b><span>CVLibre searches openings from big job sites and employers for the job title and city on your resume.</span></li>
+        <li><b>Apply in one click</b><span>For each job, AI tailors your resume and writes your cover letter. You review, you send.</span></li>
+      </ol>
+      <p class="hs-btns"><a class="btn" href="/en/resume-builder/?src=steps">Build my resume</a><a class="btn btn-ghost" href="/en/jobs/?src=steps">I have a resume: see jobs</a></p>
+    </div>
+  </section>
+
+  <section class="hs-sec" aria-labelledby="hs-t">
+    <div class="wrap">
+      <div class="hs-head"><h2 id="hs-t">Latest jobs</h2><a id="hs-all" href="/en/jobs/">All jobs</a></div>
+      <div class="hs-list" id="hs-list" aria-live="polite"><span class="hs-card hs-sk"></span><span class="hs-card hs-sk"></span><span class="hs-card hs-sk"></span></div>
+    </div>
+  </section>
+
+  <section class="hs-sec">
+    <div class="wrap hs-cv">
       <div>
-        <p class="hero-kicker">✨ 100% free, no sign-up</p>
-        <h1>Make your resume for free, in minutes.</h1>
-        <p class="lead">Fill in your details and your resume lays itself out as you type. Pick a template, choose a color and download it as a PDF or a Word file.</p>
-        <div class="hero-cta">
-          <a class="btn" href="/en/resume-builder/">Build my resume for free</a>
-          <a class="btn btn-ghost" href="/en/cover-letter/">Write my cover letter</a>
-        </div>
-        <p class="hero-plus"><a href="/en/jobs/">💼 Job openings near you</a><a href="/en/application-tracker/">🔔 Application tracker</a></p>
-        <p class="hero-note"><strong>Free, for real:</strong> no sign-up, no subscription, no credit card. And no CVLibre logo or watermark on your resume.</p>
+        <h2>A clean resume employers can read</h2>
+        <p>Simple templates, 16 colors, PDF with no watermark and a Word file. Your resume is yours: send it to anyone, on any site. And if you like, CVLibre also shows you the jobs that match your profile.</p>
+        <p class="hs-btns"><a class="btn" href="/en/resume-builder/">Build my resume for free</a><a class="btn btn-ghost" href="/en/cover-letter/">Write my cover letter</a></p>
       </div>
       <div class="hero-shot"><div class="shot-frame" id="shot" aria-label="Sample resume made with CVLibre" role="img"><div class="sheet-scale"><div class="sheet t-moderne" id="shot-sheet"></div></div></div></div>
     </div>
   </section>
 
-  <section class="section gal-sec" id="templates">
+  <section class="hs-rec">
     <div class="wrap">
-      <h2>Free resume templates</h2>
-      <p class="lead-s">Classic or colorful, all checked for printing. Click a template to start with it, you can switch anytime.</p>
-      <div class="gal" id="gal">
-        <a class="gal-card" href="/en/resume-builder/?modele=classique" data-tpl="classique"><span class="gal-thumb"></span><span class="gal-name">Classic</span></a>
-        <a class="gal-card" href="/en/resume-builder/?modele=moderne" data-tpl="moderne"><span class="gal-thumb"></span><span class="gal-name">Modern</span></a>
-        <a class="gal-card" href="/en/resume-builder/?modele=sobre" data-tpl="sobre"><span class="gal-thumb"></span><span class="gal-name">Simple</span></a>
-        <a class="gal-card" href="/en/resume-builder/?modele=chrono" data-tpl="chrono"><span class="gal-thumb"></span><span class="gal-name">Timeline</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="how">
-    <div class="wrap">
-      <h2>Three steps, ten minutes</h2>
-      <ol class="steps">
-        <li><h3>Fill in your details</h3><p>Work experience, education, skills, languages: each field shows up live in the preview. Already have a resume? Import it and the fields fill themselves.</p></li>
-        <li><h3>Pick a template and a color</h3><p>Clean templates, from classic to colorful. The change is instant and your text stays put.</p></li>
-        <li><h3>Download as PDF or Word</h3><p>A PDF with real text that you can attach to an application or upload to a job site, or a Word file (.docx) you can edit in Word.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section apres" id="next">
-    <div class="wrap">
-      <h2>After the resume: get the job</h2>
-      <p class="lead-s">CVLibre helps you all the way to the interview, still free and with no sign-up.</p>
-      <div class="apres-g">
-        <a class="apres-c" href="/en/resume-builder/#tailor"><span class="ic">🎯</span><b>Tailor your resume to each job</b><span>Paste a job posting: the AI suggests changes to your title, summary and skills, and lists the keywords you are missing. You choose what to keep.</span><em>Tailor my resume</em></a>
-        <a class="apres-c" href="/en/cover-letter/"><span class="ic">✉️</span><b>A cover letter for each job</b><span>Your name and contact details come from your resume. Add the job and your strengths, and the letter is ready to edit.</span><em>Write my letter</em></a>
-        <a class="apres-c" href="/en/jobs/"><span class="ic">💼</span><b>Job openings near you</b><span>Search by job title and city, and apply with your new resume.</span><em>See job openings</em></a>
-        <a class="apres-c" href="/en/application-tracker/"><span class="ic">🔔</span><b>Application tracker</b><span>Log each application, see where you stand, and know when to follow up.</span><em>Track my applications</em></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap split">
-      <div>
-        <h2>Built to get past applicant tracking systems</h2>
-        <p>Many employers run applications through software (an ATS) before a person reads them. A badly built resume can be misread, or not read at all.</p>
-        <p>CVLibre templates stay simple: the PDF contains real text, not an image, and each section has a clear heading.</p>
-      </div>
-      <ul class="checks">
-        <li><b>Selectable text.</b> Nothing is turned into an image.</li>
-        <li><b>Standard headings.</b> Work experience, Education, Skills.</li>
-        <li><b>Common fonts</b> and readable sizes, with no effects that confuse the software.</li>
-        <li><b>One page by default,</b> with a warning when your resume runs longer.</li>
-      </ul>
+      <h2>Hiring?</h2>
+      <p>Post your job for free and get applications, with resumes, in your employer space.</p>
+      <p class="hs-btns"><a class="btn" href="/en/employers/">Post a job for free</a><a class="btn btn-ghost" href="/en/employers/guides/">Hiring guides</a></p>
     </div>
   </section>
 
@@ -165,12 +149,6 @@
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap">
-      <h2>Your free resume, ready before your next coffee.</h2>
-      <a class="btn" href="/en/resume-builder/">Build my resume for free</a>
-    </div>
-  </section>
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
@@ -191,7 +169,7 @@
   </div>
 </footer>
 <script src="/assets/stats.js?v=20261218b" defer></script>
-<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
+<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";var pro=false;try{pro=localStorage.getItem("cvl_role")==="pro"}catch(e){}a.textContent=x?(pro?"Employer space":"My account"):"Sign in";a.setAttribute("href",x&&pro?"/en/employers/":"/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{localStorage.removeItem("cvl_role");for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
 <script src="/assets/en/render.js?v=20261224"></script><script src="/assets/retour.js?v=20261218r" defer></script>
 <script>
 (function () {
@@ -202,20 +180,9 @@
   function fit() { var k = frame.clientWidth / sheet.offsetWidth; scaler.style.transform = "scale(" + k + ")"; }
   fit(); window.addEventListener("resize", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  var gal = document.getElementById("gal"), drawn = false;
-  function draw() {
-    if (drawn) return; drawn = true;
-    var html = CVR.render(CVR.sample);
-    [].forEach.call(gal.querySelectorAll(".gal-card"), function (c) {
-      var th = c.querySelector(".gal-thumb"), sh = document.createElement("div");
-      sh.className = "sheet t-" + c.getAttribute("data-tpl"); sh.style.setProperty("--acc", CVR.sample.accent); sh.setAttribute("aria-hidden", "true"); sh.innerHTML = html; th.appendChild(sh);
-    });
-    gfit();
-  }
-  function gfit() { [].forEach.call(gal.querySelectorAll(".gal-thumb"), function (th) { var sh = th.firstChild; if (sh) sh.style.transform = "scale(" + (th.clientWidth / sh.offsetWidth) + ")"; }); }
-  if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { draw(); io.disconnect(); } }, { rootMargin: "400px" }); io.observe(gal); } else draw();
-  window.addEventListener("resize", function () { if (drawn) gfit(); });
 })();
 </script>
+<script src="/assets/nav.js?v=20261231c" defer></script>
+<script src="/assets/home.js?v=20261231b" defer></script>
 </body>
 </html>

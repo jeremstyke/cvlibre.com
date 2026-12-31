@@ -706,3 +706,5 @@ a.hs-card:hover { border-color: var(--blue); box-shadow: 0 10px 24px -18px rgba(
 .hs-steps b { font: 700 1.08rem/1.25 var(--head); }
 .hs-steps span { color: var(--ink-2); font-size: .97rem; line-height: 1.45; }
 @media (max-width: 760px) { .hs-steps { grid-template-columns: 1fr; gap: 10px; } .hs-how { padding: 28px 0; } }
+.sp [hidden], .ent [hidden] { display: none !important; }
+@media (max-width: 960px) { .nav a:not(.btn) { display: none !important; } }

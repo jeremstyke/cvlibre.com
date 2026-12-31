@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f5f8">
-<link rel="stylesheet" href="/assets/style.css?v=20261231b">
+<link rel="stylesheet" href="/assets/style.css?v=20261231d">
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,6 +37,7 @@
       <a href="/en/application-tracker/">Application tracker</a>
       <a href="/en/resume-examples/">Resume examples</a>
       <a href="/en/resume-tips/">Tips</a>
+      <a href="/en/employers/">Employers</a>
       <a class="btn btn-ghost btn-sm" id="nav-acc" href="/en/my-account/" rel="nofollow">Sign in</a>
       <a class="btn btn-ghost btn-sm" id="nav-out" href="#" hidden>Sign out</a>
       <a class="btn btn-sm" href="/en/resume-builder/">Build my resume</a>
@@ -50,6 +51,8 @@
 <p>CVLibre lets you make a resume and a cover letter and download them as PDFs, for free, with no credit card. This includes the templates, 16 colors, customization (fonts, size, spacing) and the PDF, with no watermark on your resume. There is no paid option and no subscription. The site is paid for by ads.</p>
 <h2>Optional AI features</h2>
 <p>You write your resume and cover letter yourself. Optional features use AI: "Import my old resume" reads your old resume to fill in the form, "Tailor to a job" suggests changes based on a job posting, and "Improve with AI" polishes a text you wrote. They are free and limited per day. Automatic reading can make mistakes: always check the result. You remain responsible for what you send to employers.</p>
+<h2>Jobs and employers</h2>
+<p>Jobs marked "Posted on CVLibre" are posted by employers who created an employer space and gave their business details; each job is reviewed before going live. Jobs marked "External job" come from other job sites, shown with their name: you apply on that site. Employers must post only real, open jobs that follow the law (no discrimination, no fees charged to candidates), and use applications only for the hiring concerned. CVLibre may reject or remove any job. Posting is free for now.</p>
 <h2>Fair use</h2>
 <p>Do not use CVLibre to create misleading documents, or documents in someone else's name without their consent, and do not upload files that are not a resume (such as ID documents). We may limit access in case of abuse.</p>
 <h2>Liability</h2>
@@ -76,6 +79,7 @@
   </div>
 </footer>
 <script src="/assets/stats.js?v=20261218b" defer></script>
-<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";a.setAttribute("href","/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
+<script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";var pro=false;try{pro=localStorage.getItem("cvl_role")==="pro"}catch(e){}a.textContent=x?(pro?"Employer space":"My account"):"Sign in";a.setAttribute("href",x&&pro?"/en/employers/":"/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{localStorage.removeItem("cvl_role");for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
+<script src="/assets/nav.js?v=20261231c" defer></script>
 </body>
 </html>

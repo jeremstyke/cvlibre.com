@@ -117,6 +117,8 @@
   });
   A.on(function (user) {
     $("#sp-out").hidden = !!user; $("#sp-in").hidden = !user;
+    /* 31 Dec 2026 (Jeremy): employer accounts have their own space */
+    if (user) A.sb.from("companies").select("country").eq("user_id", user.id).maybeSingle().then(function (x) { if (x && x.data) { try { localStorage.setItem("cvl_role", "pro"); } catch (e) {} location.replace(x.data.country === "FR" ? "/recruteurs/" : "/en/employers/"); } });
     if (!user) { $("#sp-who").textContent = "You are not signed in."; A.open(); return; }
     $("#sp-who").textContent = "Signed in: " + (user.email || "");
     A.close();
