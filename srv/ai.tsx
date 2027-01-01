@@ -252,6 +252,8 @@ const DLA_ORIGINS = ["https://diagnostic-logement.fr", "https://www.diagnostic-l
 const DLA_IP_JOUR = 15, DLA_DAY_USD = 0.6;
 // 31 déc 2026 (Jeremy) : « Entraînez-vous pour l'entretien » (questions puis retour sur chaque réponse), budget à part
 const INT_IP_JOUR = 60, INT_DAY_USD = 1; let intDay = "", intCost = 0; const intUse = new Map<string, number>();
+// 1er janv. 2027 (Jeremy) : sur le site (src "web"), 1 entraînement d'entretien par jour et par visiteur (adresse IP). L'appli garde la limite générale.
+const INT_WEB_JOUR = 1; const intWeb = new Map<string, number>();
 const INT_SYS = `Tu es un recruteur bienveillant mais exigeant qui fait passer un entretien d'embauche d'entraînement, en France.
 Tu reponds UNIQUEMENT avec du JSON valide, sans texte autour, sans tiret long ni demi-cadratin.
 Si on te demande des questions ("action":"start"), renvoie {"questions":["...", ...]} : exactement 6 questions courtes et concretes, dans l'ordre d'un vrai entretien pour ce poste : presentation, motivation pour le poste, une experience concrete, une mise en situation propre au metier, un point faible ou une difficulte, et une question sur les conditions (disponibilites, horaires, salaire). Adapte au poste, au niveau (debutant ou experimente) et au CV ou a l'offre s'ils sont fournis. Vouvoie le candidat.
@@ -1221,12 +1223,14 @@ ${qPages}`;
     if (url.pathname === "/interview") {
       try {
         const b: any = await req.json().catch(() => ({}));
-        const d = parisDay(); if (d !== intDay) { intDay = d; intCost = 0; intUse.clear(); }
+        const d = parisDay(); if (d !== intDay) { intDay = d; intCost = 0; intUse.clear(); intWeb.clear(); }
         const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";
         const used = intUse.get(ip) || 0;
         if (used >= INT_IP_JOUR) return out({ error: "limit" }, 429);
         if (intCost >= INT_DAY_USD) return out({ error: "busy" }, 503);
         const en = b.lang === "en", act = b.action === "feedback" ? "feedback" : "start";
+        const web = b.src === "web";
+        if (web && act === "start" && (intWeb.get(ip) || 0) >= INT_WEB_JOUR) return out({ error: "daily" }, 429);
         const job = String(b.job || "").replace(/\s+/g, " ").trim().slice(0, 100);
         if (job.length < 2) return out({ error: "empty" }, 400);
         let txt = "";
@@ -1250,6 +1254,7 @@ ${qPages}`;
         if (act === "start") {
           const qs = (Array.isArray(R.questions) ? R.questions : []).map((x: any) => String(x).slice(0, 300)).filter((x: string) => x.trim()).slice(0, 8);
           if (qs.length < 3) return out({ error: "parse" }, 502);
+          if (web) intWeb.set(ip, (intWeb.get(ip) || 0) + 1);
           rpc("track", { p: "/entretien", e: "int_start", x: en ? "en" : "fr" }).catch(() => {});
           return out({ questions: qs, left: INT_IP_JOUR - used - 1 });
         }

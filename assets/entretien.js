@@ -10,7 +10,7 @@
     needJob: "Enter the job you are preparing for.", loading: "Preparing your interview...", qOf: function (i, n) { return "Question " + i + " of " + n; },
     send: "Check my answer", skip: "Skip", next: "Next question", finish: "See my results", checking: "Reading your answer...", empty: "Write or say your answer first.",
     mic: "🎤 Answer out loud", stop: "⏹ Stop", good: "What works", improve: "To improve", example: "A stronger answer", score: "Score",
-    err: { limit: "You have practiced a lot today. Come back tomorrow.", busy: "The practice is very busy right now. Try again in a little while.", def: "Something went wrong. Try again." },
+    err: { daily: "You have already done today's free practice interview. Come back tomorrow for a new one.", limit: "You have practiced a lot today. Come back tomorrow.", busy: "The practice is very busy right now. Try again in a little while.", def: "Something went wrong. Try again." },
     done: function (m) { return "Average score: " + m + "/10"; }, doneTxt: function (m) { return m >= 7 ? "Great job, you are ready. Keep your answers this concrete on the day." : m >= 5 ? "Good start. Work on the points to improve, then practice once more." : "Keep practicing: use the example answers to build your own, then try again."; },
     again: "Practice again", hist: "My practice sessions", prog: "Your progress", progUp: function (x) { return "+" + x + " since your first sessions. Keep going!"; }, progN: function (n) { return "Your last " + n + " sessions."; }, redo: "Practice this interview again", del: "Delete", back: "Close", saved: "This summary is saved in “My practice sessions”, in this browser only.", work: "To work on: ", jobs: "See jobs", jobsUrl: "/en/jobs/", skipped: "Skipped", dictHint: "Tip: on a phone, you can also tap the microphone on your keyboard."
   } : {
@@ -18,7 +18,7 @@
     needJob: "Indiquez le poste pour lequel vous vous préparez.", loading: "Préparation de votre entretien...", qOf: function (i, n) { return "Question " + i + " sur " + n; },
     send: "Valider ma réponse", skip: "Passer", next: "Question suivante", finish: "Voir mon résultat", checking: "Lecture de votre réponse...", empty: "Écrivez ou dites d'abord votre réponse.",
     mic: "🎤 Répondre à voix haute", stop: "⏹ Arrêter", good: "Ce qui va", improve: "À améliorer", example: "Une réponse plus forte", score: "Note",
-    err: { limit: "Vous vous êtes beaucoup entraîné aujourd'hui. Revenez demain.", busy: "L'entraînement est très demandé en ce moment. Réessayez un peu plus tard.", def: "Un problème est survenu. Réessayez." },
+    err: { daily: "Vous avez déjà fait votre entraînement gratuit du jour. Revenez demain pour un nouvel entretien.", limit: "Vous vous êtes beaucoup entraîné aujourd'hui. Revenez demain.", busy: "L'entraînement est très demandé en ce moment. Réessayez un peu plus tard.", def: "Un problème est survenu. Réessayez." },
     done: function (m) { return "Note moyenne : " + m + "/10"; }, doneTxt: function (m) { return m >= 7 ? "Très bien, vous êtes prêt. Le jour J, gardez des réponses aussi concrètes." : m >= 5 ? "Bon début. Travaillez les points à améliorer, puis entraînez-vous encore une fois." : "Continuez à vous entraîner : inspirez-vous des exemples pour construire vos réponses, puis recommencez."; },
     again: "Recommencer", hist: "Mes entraînements", prog: "Votre progression", progUp: function (x) { return "+" + x + " point depuis vos premiers entraînements. Continuez !"; }, progN: function (n) { return "Vos " + n + " derniers entraînements."; }, redo: "Refaire cet entretien", del: "Supprimer", back: "Fermer", saved: "Ce bilan est enregistré dans « Mes entraînements », dans ce navigateur seulement.", work: "À travailler : ", jobs: "Voir mes offres du jour", jobsUrl: "/mes-offres/?src=entretien", skipped: "Passée", dictHint: "Astuce : sur téléphone, vous pouvez aussi toucher le micro du clavier."
   };
@@ -41,7 +41,7 @@
     return t.slice(0, 3000);
   }
   function call(b) {
-    return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({ lang: EN ? "en" : "fr" }, b)) })
+    return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({ lang: EN ? "en" : "fr", src: "web" }, b)) })
       .then(function (r) { return r.json().catch(function () { return { error: "def" }; }); }, function () { return { error: "def" }; });
   }
   var S = { job: "", qs: [], i: 0, res: [] };

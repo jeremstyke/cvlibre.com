@@ -65,7 +65,7 @@
   <section class="lt-card sp-sec faq">
     <h2>Frequently asked questions</h2>
     <details><summary>How does the practice work?</summary><p>The AI asks 6 questions in the order of a real interview: introduction, motivation, experience, a job scenario, a weakness and logistics. After each answer, it tells you what works, what to improve, and suggests a stronger answer.</p></details>
-    <details><summary>Is it free?</summary><p>Yes, with no sign-up. A daily limit prevents abuse.</p></details>
+    <details><summary>Is it free?</summary><p>Yes, with no sign-up: one full practice interview (6 questions) per day.</p></details>
     <details><summary>Are my answers saved?</summary><p>No. Your answers are sent to the AI to be assessed, then not kept. Nothing is stored on our servers.</p></details>
     <details><summary>Can I answer out loud?</summary><p>Yes, with the "Answer out loud" button when your browser supports it, or with the microphone on your phone keyboard. Speaking out loud is the best practice.</p></details>
   </section>
@@ -106,7 +106,7 @@
 <script src="/assets/stats.js?v=20270101" defer></script>
 <script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";var pro=false;try{pro=localStorage.getItem("cvl_role")==="pro"}catch(e){}a.textContent=x?(pro?"Employer space":"My account"):"Sign in";a.setAttribute("href",x&&pro?"/en/employers/":"/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{localStorage.removeItem("cvl_role");for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
 <script src="/assets/app.js?v=20261231" defer></script><script src="/assets/retour.js?v=20261218r" defer></script>
-<script src="/assets/entretien.js?v=20261231h" defer></script>
+<script src="/assets/entretien.js?v=20270101" defer></script>
 <script src="/assets/nav.js?v=20261231d" defer></script>
 </body>
 </html>
