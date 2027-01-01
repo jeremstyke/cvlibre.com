@@ -1142,7 +1142,7 @@ ${qPages}`;
     // Offres France Travail seulement (réutilisation autorisée avec mention de la source). Seules les paires métier + ville de data/emploi.json
     // sont acceptées, et chaque réponse est gardée 12 h : l'appel ne peut servir qu'à ces pages.
     if (url.pathname === "/seo-jobs") {
-      if (!FT_ID || !FT_SECRET) return out({ error: "off" }, 503);
+      if (!CJS && (!FT_ID || !FT_SECRET)) return out({ error: "off" }, 503);
       const b: any = await req.json().catch(() => ({}));
       const W = await seoList();
       const m = W.metiers.find((x: any) => x.slug === String(b.metier || "")), v = W.villes.find((x: any) => x.slug === String(b.ville || ""));
@@ -1150,9 +1150,14 @@ ${qPages}`;
       const ck = m.slug + "|" + v.slug, c = seoCache.get(ck);
       if (c && Date.now() - c.at < 43_200_000) return out(c.v);
       try {
-        const r: any = await jobs(m.q, v.q || v.nom, "", 0);
+        // 1er janv. 2027 (Jeremy) : offres Careerjet (liens suivis du programme partenaire), France Travail en secours
+        const sip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "127.0.0.1";
+        let r: any = null;
+        if (CJS) { try { r = await careerjet(m.q, v.q || v.nom, "", 0, sip, "Mozilla/5.0 (cvlibre.com pages emploi)"); } catch (e) { r = null; } }
+        if (!r && FT_ID && FT_SECRET) r = await jobs(m.q, v.q || v.nom, "", 0);
+        if (!r) throw new Error("jobs");
         const offres = (r.offres || []).map((o: any) => ({ id: o.id, titre: o.titre, entreprise: o.entreprise, lieu: o.lieu, contrat: o.contrat, duree: o.duree, salaire: o.salaire, date: o.date, desc: String(o.desc || "").slice(0, 320), url: o.url }));
-        const res = { total: r.total || 0, lieu: r.lieu, offres };
+        const res = { total: r.total || 0, lieu: r.lieu, src: r.src || "ft", offres };
         seoCache.set(ck, { at: Date.now(), v: res }); if (seoCache.size > 3000) seoCache.clear();
         return out(res);
       } catch (e) { console.log("seo-jobs err", String(e)); return out({ error: "api" }, 502); }

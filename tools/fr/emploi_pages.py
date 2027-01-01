@@ -1,5 +1,5 @@
 """Pages « emploi <métier> à <ville> » de CVLibre (1er janv. 2027, Jeremy : « des pages genre offre aide-soignant Lyon, faut mettre le paquet »).
-Lancé chaque jour par .github/workflows/emploi.yml. Offres France Travail (réutilisation autorisée, source citée), via le serveur cvlibre-ai (/seo-jobs).
+Lancé chaque jour par .github/workflows/emploi.yml. Offres Careerjet (France Travail en secours), via le serveur cvlibre-ai (/seo-jobs).
 Pages : /emploi/ , /emploi/<métier>/ , /emploi/<métier>/<ville>/ , /emploi/ville/<ville>/ , et sitemap-emploi.xml.
 Une page métier + ville avec moins de 3 offres est en noindex et hors du sitemap (pas de page vide dans Google).
 Usage : python3 tools/fr/emploi_pages.py            (vraies offres)
@@ -40,7 +40,7 @@ def fetch(m, v):
     body = json.dumps({"metier": m["slug"], "ville": v["slug"]}).encode()
     for essai in range(3):
         try:
-            req = urllib.request.Request(API, data=body, headers={"content-type": "application/json", "user-agent": "cvlibre-emploi-pages"})
+            req = urllib.request.Request(API, data=body, headers={"content-type": "application/json", "user-agent": "cvlibre-emploi-pages", "origin": "https://cvlibre.com"})
             with urllib.request.urlopen(req, timeout=40) as r:
                 j = json.loads(r.read().decode())
                 if "total" in j: return j
@@ -109,7 +109,7 @@ def n_txt(n): return f"{n:,}".replace(",", " ")
 def contrats(offres):
     c = {}
     for o in offres:
-        t = str(o.get("contrat") or "").lower()
+        t = str(o.get("contrat") or "").lower() or (str(o.get("titre") or "") + " " + str(o.get("desc") or "")[:400]).lower()
         k = "CDI" if "cdi" in t or "indétermin" in t else "CDD" if "cdd" in t or "déterm" in t else "Intérim" if "intérim" in t or "interim" in t or "mis" == t else "Saisonnier" if "saison" in t else "Alternance" if "apprenti" in t or "profession" in t else "Autre"
         c[k] = c.get(k, 0) + 1
     return sorted(c.items(), key=lambda x: -x[1])
@@ -118,7 +118,11 @@ def card(o, m):
     tags = [x for x in (o.get("contrat"), o.get("duree"), o.get("salaire")) if x]
     dt = ""
     try: dt = "Publiée le " + jour(datetime.date.fromisoformat(str(o.get("date", ""))[:10]))
-    except Exception: pass
+    except Exception:
+        try:
+            import email.utils
+            dt = "Publiée le " + jour(email.utils.parsedate_to_datetime(str(o.get("date", ""))).date())
+        except Exception: pass
     meta = " · ".join(x for x in (o.get("entreprise"), o.get("lieu")) if x)
     u = str(o.get("url") or "")
     if not u.startswith("https://"): u = "https://candidat.francetravail.fr/offres/recherche/detail/" + urllib.parse.quote(str(o.get("id", "")))
@@ -184,19 +188,21 @@ def build():
                    f'<p class="lt-card" style="padding:16px">Aucune offre {E(dl(m["lib"]))} {E(a(v["nom"]))} en ce moment. Créez une alerte pour être prévenu dès qu\'une offre paraît.</p>')
             proches = sorted((w for w in VILLES if w["slug"] != v["slug"]), key=lambda w: dist(v, w))[:6]
             autres = sorted((x for x in METIERS if x["slug"] != m["slug"]), key=lambda x: -tot(x["slug"], v["slug"]))[:10]
-            qs = [(f"Combien y a-t-il d'offres d'emploi {dl(m['lib'])} {a(v['nom'])} ?", f"Le {DATE_TXT}, France Travail recense {n_txt(n)} offres {dl(m['lib'])} {zone} autour de {v['nom']}. La liste est mise à jour chaque jour sur CVLibre.")]
+            qs = [(f"Combien y a-t-il d'offres d'emploi {dl(m['lib'])} {a(v['nom'])} ?", f"Le {DATE_TXT}, on compte {n_txt(n)} offres {dl(m['lib'])} {zone} autour de {v['nom']}. La liste est mise à jour chaque jour sur CVLibre.")]
             if offres: qs.append((f"Quels contrats sont proposés aux {m['plu']} {a(v['nom'])} ?", "Parmi les offres les plus récentes : " + ", ".join(f"{c} en {k}" if k != "Autre" else f"{c} autre(s)" for k, c in cs) + "."))
             if ents: qs.append((f"Quelles entreprises recrutent des {m['plu']} {a(v['nom'])} ?", "Dans les offres du moment, par exemple : " + ", ".join(ents[:6]) + ". Les offres sans nom d'employeur sont souvent publiées par des agences ou des particuliers."))
             if sal: qs.append((f"Quel salaire pour un poste {dl(m['lib'])} {a(v['nom'])} ?", f"{len(sal)} des {len(offres)} offres les plus récentes indiquent un salaire, par exemple : « {sal[0]['salaire']} ». Le salaire dépend du contrat, de l'expérience et de la convention collective."))
             qs.append(("Comment postuler avec CVLibre ?", f"Créez votre CV gratuitement, préparez une lettre de motivation {dl(m['lib'])} en quelques minutes, puis cliquez sur « Voir l'offre » pour postuler chez l'employeur. Vous pouvez aussi recevoir les nouvelles offres par e-mail."))
             fv, fld = faq(qs)
+            src = ('Offres fournies par <a href="https://www.careerjet.fr/" target="_blank" rel="noopener">Careerjet</a>, moteur de recherche d\'emploi.' if r.get("src") == "careerjet"
+                   else 'Offres fournies par <a href="https://www.francetravail.fr/" target="_blank" rel="noopener">France Travail</a>.')
             main = (cb + f"<h1>Emploi {E(low(m['nom']))} {E(a(v['nom']))}</h1>" +
                     f'<p class="lead">{n_txt(n)} offres d\'emploi {E(dl(m["lib"]))} {E(zone)} autour de {E(v["nom"])}, à jour le {DATE_TXT}. Pour chaque offre, CVLibre vous aide à préparer un CV et une lettre de motivation, gratuitement.</p>' +
                     kpi + f'<div class="em-cta"><a class="btn" href="/offres-emploi/?{q}">Voir toutes les offres et créer une alerte</a><a class="btn btn-ghost" href="/creer-un-cv/">Créer mon CV</a></div>' +
                     lst + bars + prep(m) +
                     f'<section class="em-sec"><h2>{E(m["nom"])} dans les villes proches</h2><ul class="em-grid">' + "".join(f'<li><a href="/emploi/{m["slug"]}/{w["slug"]}/">{E(w["nom"])}<small>{n_txt(tot(m["slug"], w["slug"]))}</small></a></li>' for w in proches) + "</ul></section>" +
                     f'<section class="em-sec"><h2>Autres métiers qui recrutent {E(a(v["nom"]))}</h2><ul class="em-grid">' + "".join(f'<li><a href="/emploi/{x["slug"]}/{v["slug"]}/">{E(x["nom"])}<small>{n_txt(tot(x["slug"], v["slug"]))}</small></a></li>' for x in autres) + "</ul></section>" +
-                    fv + '<p class="jb-src">Offres fournies par <a href="https://www.francetravail.fr/" target="_blank" rel="noopener">France Travail</a>. CVLibre n\'est pas l\'employeur : vous postulez directement auprès de l\'entreprise.</p>')
+                    fv + '<p class="jb-src">' + src + ' CVLibre n\'est pas l\'employeur : vous postulez directement auprès de l\'entreprise ou du site qui publie l\'offre.</p>')
             page(path, title, desc, main, idx, (cld, fld))
             if idx: sm.append(path)
     # hubs métier
@@ -205,7 +211,7 @@ def build():
         s = sum(tot(m["slug"], v["slug"]) for v in VILLES)
         cb, cld = crumbs([("Accueil", "/"), ("Emploi", "/emploi/"), (m["nom"], None)])
         qs = [(f"Où trouver un emploi {dl(m['lib'])} ?", f"Le {DATE_TXT}, les villes avec le plus d'offres {dl(m['lib'])} sont " + ", ".join(v["nom"] for v in rows[:3]) + ". Choisissez votre ville pour voir les offres du jour."),
-              ("Les offres sont-elles à jour ?", "Oui. Les offres viennent de France Travail et les pages sont mises à jour chaque jour.")]
+              ("Les offres sont-elles à jour ?", "Oui. Les pages sont mises à jour chaque jour avec les offres publiées en ligne.")]
         fv, fld = faq(qs)
         main = (cb + f"<h1>Emploi {E(low(m['nom']))} : les offres par ville</h1>" +
                 f'<p class="lead">{n_txt(s)} offres {E(dl(m["lib"]))} dans les {len(VILLES)} plus grandes villes de France, à jour le {DATE_TXT}. Choisissez votre ville.</p>' +
