@@ -71,7 +71,7 @@
 
 <main id="main" class="wrap doc iv">
   <h1>Entraînez-vous pour l'entretien d'embauche</h1>
-  <p class="lead">L'IA joue le recruteur&nbsp;: elle vous pose les vraies questions d'un entretien pour votre poste. Vous répondez au clavier ou à voix haute, et pour chaque réponse vous recevez une note, des conseils et un exemple de réponse. Gratuit, sans inscription.</p>
+  <p class="lead">L'IA joue le recruteur&nbsp;: elle vous pose les vraies questions d'un entretien pour votre poste. Vous répondez au clavier ou à voix haute, et pour chaque réponse vous recevez une note, des conseils et un exemple de réponse. Gratuit, avec un compte CVLibre (sans mot de passe) : un entraînement complet par jour.</p>
   <section class="lt-card sp-sec" id="iv-setup">
     <form id="iv-form" novalidate>
       <div class="fld"><label for="iv-job">Poste visé *</label><input id="iv-job" maxlength="100" placeholder="Ex. vendeur, aide-soignant, comptable" autocomplete="organization-title" required></div>
@@ -86,7 +86,7 @@
   <section class="lt-card sp-sec faq">
     <h2>Questions fréquentes</h2>
     <details><summary>Comment se passe l'entraînement ?</summary><p>L'IA vous pose 6 questions dans l'ordre d'un vrai entretien&nbsp;: présentation, motivation, expérience, mise en situation, point faible et conditions. Après chaque réponse, elle vous dit ce qui va, ce qu'il faut améliorer et propose une réponse plus forte.</p></details>
-    <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription : un entraînement complet (6 questions) par jour.</p></details>
+    
     <details><summary>Mes réponses sont-elles enregistrées ?</summary><p>Non. Vos réponses sont envoyées à l'IA pour être évaluées, puis ne sont pas conservées. Rien n'est gardé sur nos serveurs.</p></details>
     <details><summary>Puis-je répondre à voix haute ?</summary><p>Oui, avec le bouton «&nbsp;Répondre à voix haute&nbsp;» quand votre navigateur le permet, ou avec le micro du clavier de votre téléphone. Parler à voix haute est le meilleur entraînement.</p></details>
   </section>
@@ -104,11 +104,37 @@
 <h3>Questions fréquentes</h3>
 <details><summary>Mes réponses sont-elles conservées ?</summary><p>Non. Elles sont envoyées à l'IA pour être évaluées, puis ne sont pas gardées.</p></details>
 <details><summary>Puis-je répondre à voix haute ?</summary><p>Oui : sur ordinateur et sur téléphone, utilisez le micro de votre clavier ou de l'appli iPhone CVLibre.</p></details>
-<details><summary>Est-ce gratuit ?</summary><p>Oui, l'entraînement est gratuit et sans inscription.</p></details>
+<details><summary>Est-ce gratuit ?</summary><p>Oui. Il suffit d'un compte CVLibre gratuit, sans mot de passe (un lien par e-mail ou Google) : vous avez droit à un entraînement complet de 6 questions par jour.</p></details>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mes réponses sont-elles conservées ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Elles sont envoyées à l'IA pour être évaluées, puis ne sont pas gardées."}}, {"@type": "Question", "name": "Puis-je répondre à voix haute ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : sur ordinateur et sur téléphone, utilisez le micro de votre clavier ou de l'appli iPhone CVLibre."}}, {"@type": "Question", "name": "Est-ce gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, l'entraînement est gratuit et sans inscription."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mes réponses sont-elles conservées ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Elles sont envoyées à l'IA pour être évaluées, puis ne sont pas gardées."}}, {"@type": "Question", "name": "Puis-je répondre à voix haute ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : sur ordinateur et sur téléphone, utilisez le micro de votre clavier ou de l'appli iPhone CVLibre."}}, {"@type": "Question", "name": "Est-ce gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Il suffit d'un compte CVLibre gratuit, sans mot de passe (un lien par e-mail ou Google) : vous avez droit à un entraînement complet de 6 questions par jour."}}]}</script>
 </main>
 <div class="mo-dlg" id="mo-dlg" role="dialog" aria-modal="true" aria-labelledby="mo-t" hidden><div class="mo-in" id="mo-in"></div></div>
+<dialog class="pass-dlg" id="acc-dlg" aria-labelledby="acc-title">
+  <button type="button" class="dlg-x" id="acc-close" aria-label="Fermer">&times;</button>
+  <div id="acc-out">
+    <p class="acc-brand" aria-hidden="true"><span class="b1">CV</span><span class="b2">libre</span></p>
+    <h2 id="acc-title">Créer mon compte gratuit</h2>
+    <ul class="acc-perks" id="acc-intro">
+      <li>Gardez vos documents et retrouvez-les sur tous vos appareils</li>
+      <li>Gratuit, sans mot de passe : une adresse e-mail suffit</li>
+      <li>Déjà inscrit ? Reconnectez-vous de la même façon</li>
+    </ul>
+    <div id="acc-step1">
+      <button type="button" class="btn btn-ghost acc-big" id="acc-google">Continuer avec Google</button>
+      <button type="button" class="btn acc-big" id="acc-mail-open">Continuer avec mon e-mail</button>
+    </div>
+    <div id="acc-step2" hidden>
+      <label for="acc-email" class="acc-lab">Adresse e-mail</label>
+      <input type="email" id="acc-email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr">
+      <button type="button" class="btn acc-big" id="acc-mail-go">Recevoir mon lien de connexion</button>
+      <button type="button" class="link-btn" id="acc-back">Retour</button>
+    </div>
+    <p class="acc-legal">En continuant, vous acceptez les <a href="/conditions-utilisation/">conditions d'utilisation</a> et la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+    <p class="pass-note" id="acc-note" role="status"></p>
+  </div>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/auth.js?v=20261215m"></script>
 <script src="/assets/entretien.js?v=20270101" defer></script>
 <footer class="foot">
   <div class="wrap foot-in">

@@ -50,7 +50,7 @@
 </header>
 <main id="main" class="wrap doc iv">
   <h1>Practice for your job interview</h1>
-  <p class="lead">AI plays the recruiter: it asks you the real questions of an interview for your job. Answer by typing or out loud, and for each answer you get a score, tips and an example answer. Free, no sign-up.</p>
+  <p class="lead">AI plays the recruiter: it asks you the real questions of an interview for your job. Answer by typing or out loud, and for each answer you get a score, tips and an example answer. Free with a CVLibre account (no password): one full practice interview per day.</p>
   <section class="lt-card sp-sec" id="iv-setup">
     <form id="iv-form" novalidate>
       <div class="fld"><label for="iv-job">Job you are applying for *</label><input id="iv-job" maxlength="100" placeholder="e.g. cashier, CNA, accountant" autocomplete="organization-title" required></div>
@@ -65,7 +65,7 @@
   <section class="lt-card sp-sec faq">
     <h2>Frequently asked questions</h2>
     <details><summary>How does the practice work?</summary><p>The AI asks 6 questions in the order of a real interview: introduction, motivation, experience, a job scenario, a weakness and logistics. After each answer, it tells you what works, what to improve, and suggests a stronger answer.</p></details>
-    <details><summary>Is it free?</summary><p>Yes, with no sign-up: one full practice interview (6 questions) per day.</p></details>
+    
     <details><summary>Are my answers saved?</summary><p>No. Your answers are sent to the AI to be assessed, then not kept. Nothing is stored on our servers.</p></details>
     <details><summary>Can I answer out loud?</summary><p>Yes, with the "Answer out loud" button when your browser supports it, or with the microphone on your phone keyboard. Speaking out loud is the best practice.</p></details>
   </section>
@@ -80,9 +80,9 @@
 <p>A convincing answer has three parts: the situation, what you did, and the result. Prepare three or four real examples: they work for almost every question.</p>
 <h3>Frequently asked questions</h3>
 <details><summary>Are my answers stored?</summary><p>No. They are sent to the AI to be assessed, then not kept.</p></details>
-<details><summary>Is it free?</summary><p>Yes, interview practice is free and needs no sign-up.</p></details>
+<details><summary>Is it free?</summary><p>Yes. You just need a free CVLibre account, with no password (an email code or Google): you get one full practice interview of 6 questions per day.</p></details>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my answers stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are sent to the AI to be assessed, then not kept."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, interview practice is free and needs no sign-up."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my answers stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are sent to the AI to be assessed, then not kept."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You just need a free CVLibre account, with no password (an email code or Google): you get one full practice interview of 6 questions per day."}}]}</script>
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
@@ -106,6 +106,38 @@
 <script src="/assets/stats.js?v=20270101" defer></script>
 <script>/* en-tete : Sign in / My account selon la session */(function(){var a=document.getElementById("nav-acc"),o=document.getElementById("nav-out");function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))return true}}catch(e){}return false}function show(x){if(a){a.textContent=x?"My account":"Sign in";var pro=false;try{pro=localStorage.getItem("cvl_role")==="pro"}catch(e){}a.textContent=x?(pro?"Employer space":"My account"):"Sign in";a.setAttribute("href",x&&pro?"/en/employers/":"/en/my-account/")}if(o)o.hidden=!x}window.CVNAV={show:show};show(on());if(o)o.addEventListener("click",function(e){e.preventDefault();var A=window.CVAUTH;if(A)A.signOut().then(function(){show(false)});else{try{localStorage.removeItem("cvl_role");for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&/^sb-zltqrnflowxkycrjmhbx-auth-token/.test(k))localStorage.removeItem(k)}}catch(x){}show(false)}})})();</script>
 <script src="/assets/app.js?v=20261231" defer></script><script src="/assets/retour.js?v=20261218r" defer></script>
+<dialog class="pass-dlg" id="acc-dlg" aria-labelledby="acc-title">
+  <button type="button" class="dlg-x" id="acc-close" aria-label="Close">&times;</button>
+  <div id="acc-out">
+    <p class="acc-brand" aria-hidden="true"><span class="b1">CV</span><span class="b2">libre</span></p>
+    <h2 id="acc-title">Create my free account</h2>
+    <ul class="acc-perks" id="acc-intro">
+      <li>Keep your documents and find them on all your devices</li>
+      <li>Free, no password: we email you a 6-digit code</li>
+      <li>Already signed up? Sign in the same way</li>
+    </ul>
+    <div id="acc-step1">
+      <button type="button" class="btn btn-ghost acc-big" id="acc-google">Continue with Google</button>
+      <button type="button" class="btn acc-big" id="acc-mail-open">Continue with my email</button>
+    </div>
+    <div id="acc-step2" hidden>
+      <label for="acc-email" class="acc-lab">Email address</label>
+      <input type="email" id="acc-email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <button type="button" class="btn acc-big" id="acc-mail-go">Email me a code</button>
+      <button type="button" class="link-btn" id="acc-back">Back</button>
+    </div>
+    <div id="acc-step3" hidden>
+      <label for="acc-code" class="acc-lab">6-digit code</label>
+      <input type="text" id="acc-code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" placeholder="123456" style="font-size:22px;letter-spacing:6px;text-align:center">
+      <button type="button" class="btn acc-big" id="acc-code-go">Sign in</button>
+      <button type="button" class="link-btn" id="acc-code-back">Use another email</button>
+    </div>
+    <p class="acc-legal">By continuing, you accept the <a href="/en/terms/">terms of use</a> and the <a href="/en/privacy/">privacy policy</a>.</p>
+    <p class="pass-note" id="acc-note" role="status"></p>
+  </div>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/en/auth.js?v=20261224"></script>
 <script src="/assets/entretien.js?v=20270101" defer></script>
 <script src="/assets/nav.js?v=20261231d" defer></script>
 </body>
