@@ -330,5 +330,5 @@ body.pv-big[data-tab="edit"] .preview-col::after{content:"Aperçu en direct";pos
 <script>(function(){var T=0,mq=window.matchMedia("(max-width:960px)");
 function big(){if(!mq.matches)return;var ab=document.querySelector(".app-bar"),r=ab?ab.getBoundingClientRect():null,top=r&&r.bottom>0?r.bottom+8:12;document.body.style.setProperty("--pvtop",top+"px");document.body.classList.add("pv-big");window.dispatchEvent(new Event("resize"));setTimeout(function(){window.dispatchEvent(new Event("resize"))},120);clearTimeout(T);T=setTimeout(function(){document.body.classList.remove("pv-big");window.dispatchEvent(new Event("resize"))},4000)}
 document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target:null;if(!t)return;if(t.closest("#swatches button,#tpls button[data-tpl],.tpl-card,.tpl-pick"))setTimeout(big,30)},true)})();</script>
-<script src="/assets/app-ios.js?v=20261231" defer></script><script src="/assets/app-android.js?v=20261231" defer></script><script src="/assets/nl.js?v=20261217b" defer></script></body>
+<script src="/assets/app-ios.js?v=20270101" defer></script><script src="/assets/app-android.js?v=20270101" defer></script><script src="/assets/nl.js?v=20261217b" defer></script></body>
 </html>

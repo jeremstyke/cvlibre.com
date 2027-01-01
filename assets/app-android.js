@@ -70,7 +70,7 @@
     try { if (Date.now() - (+localStorage.getItem(K) || 0) < 7 * 864e5) return; } catch (e) {}
     if (document.querySelector(".aand-sab")) return;
     var b = document.createElement("div"); b.className = "aand-sab"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Appli CVLibre pour Android");
-    b.innerHTML = '<button type="button" class="x" aria-label="Fermer">×</button><img src="' + ICON + '" alt=""><div class="t"><b>CVLibre - CV et lettre</b><span>Plus simple que le site sur téléphone</span><span>GRATUIT - installation en 1 clic</span></div><button type="button" class="i">Installer</button>';
+    b.innerHTML = '<button type="button" class="x" aria-label="Fermer">×</button><img src="' + ICON + '" alt=""><div class="t"><b>CVLibre - CV et lettre</b><span>Encore plus simple sur Android</span><span>GRATUIT - installation en 1 clic</span></div><button type="button" class="i">Installer</button>';
     document.body.insertBefore(b, document.body.firstChild); stat("vu:banniere");
     b.querySelector(".i").addEventListener("click", function () { installer("banniere"); });
     b.querySelector(".x").addEventListener("click", function () { b.remove(); try { localStorage.setItem(K, String(Date.now())); } catch (e) {} stat("non:banniere"); });
