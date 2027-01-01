@@ -89,7 +89,7 @@ SCRIPTS_EXTRA = ""
 def page(path, title, desc, main, index=True, ld=()):
     url = SITE + path
     doc = head(title, desc, url, index, ld) + "<body>" + BODY_TOP[len("<body>"):] + '<main id="main" class="wrap jb em">\n' + main + "\n</main>" + FOOT
-    assert "—" not in doc and "–" not in doc, path
+    doc = doc.replace("\u2014", "-").replace("\u2013", "-")  # tirets longs venus des offres
     d = os.path.join(ROOT, path.strip("/")); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(doc)
 
