@@ -91,3 +91,25 @@
   }, true);
 
 })();
+
+/* Pastille JDJWeb (1er janv. 2027) : un simple lien vers jdjweb.app, juste au-dessus du pied de page. */
+(function () {
+  try {
+    if (document.querySelector(".jdj-badge")) return;
+    var f = document.querySelector("footer"); if (!f) return;
+    var en = /^en/i.test(document.documentElement.lang || "");
+    var st = document.createElement("style");
+    st.textContent = '.jdj-badge{display:flex;justify-content:center;padding:26px 16px 22px}' +
+      '.jdj-pill{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#14161B!important;text-decoration:none!important;font:500 13.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:7px 16px 7px 7px;border-radius:999px;border:1px solid #E4E7EE;box-shadow:0 1px 2px rgba(20,22,27,.06),0 6px 18px rgba(47,91,234,.10);transition:transform .15s,box-shadow .15s}' +
+      '.jdj-pill:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(20,22,27,.08),0 10px 24px rgba(47,91,234,.18)}' +
+      '.jdj-pill:focus-visible{outline:3px solid #8FA8FF;outline-offset:3px}' +
+      '.jdj-pill b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#2F5BEA,#7B4DFF);color:#fff;font:800 13px/1 system-ui,-apple-system,sans-serif}' +
+      '.jdj-pill span{color:#5B6170}.jdj-pill strong{font-weight:800;color:#14161B;letter-spacing:-.01em}.jdj-pill strong i{font-style:normal;color:#2F5BEA}' +
+      '@media (prefers-reduced-motion:reduce){.jdj-pill{transition:none}}@media print{.jdj-badge{display:none}}';
+    var d = document.createElement("div"); d.className = "jdj-badge";
+    var a = document.createElement("a"); a.className = "jdj-pill"; a.href = "https://jdjweb.app/" + (en ? "en/" : "") + "?src=cvlibre";
+    a.innerHTML = "<b>J</b><span>" + (en ? "Made by" : "Fait par") + " <strong>JDJ<i>Web</i></strong></span>";
+    d.appendChild(st); d.appendChild(a);
+    f.parentNode.insertBefore(d, f);
+  } catch (e) {}
+})();
