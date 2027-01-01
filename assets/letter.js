@@ -22,6 +22,8 @@
       store(); fillFields();
     }
   } catch (e) {}
+  /* 1er janv. 2027 : arrivée depuis un article « lettre de motivation <métier> » (?poste=...) : le poste est pré-rempli. */
+  try { var PQ = new URLSearchParams(location.search).get("poste"); if (PQ && PQ.trim()) S.job = PQ.trim().slice(0, 100); } catch (e) {}
   /* Arrivée depuis une offre d'emploi (/offres-emploi/) : poste, entreprise et annonce pré-remplis. */
   var FROM = null;
   if (/[?&]offre=1/.test(location.search)) {
