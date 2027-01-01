@@ -1,0 +1,30 @@
+# Pages « emploi <métier> à <ville> » mises à jour chaque jour (1er janv. 2027, Jeremy).
+name: Pages emploi
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: emploi-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Générer les pages
+        run: python3 tools/fr/emploi_pages.py
+      - name: Publier
+        run: |
+          git config user.name "cvlibre-bot"
+          git config user.email "bot@cvlibre.com"
+          git add emploi sitemap-emploi.xml
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Pages emploi du $(date +%Y-%m-%d)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

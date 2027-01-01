@@ -543,6 +543,14 @@ async function lba(q: string, ville: string, page: number): Promise<any> {
   return { offres: all.offres.slice(page * 20, page * 20 + 20), total: all.offres.length, lieu: all.lieu, src: "lba" };
 }
 const PLM: Record<string, string> = { "75056": "75", "69123": "69", "13055": "13" };
+const seoCache = new Map<string, { at: number; v: any }>();
+let seoW: any = null, seoAt = 0;
+async function seoList(): Promise<any> {
+  if (seoW && Date.now() - seoAt < 3_600_000) return seoW;
+  const j: any = await fetch("https://raw.githubusercontent.com/jeremstyke/CVLibre.com/main/data/emploi.json?t=" + Date.now(), { signal: AbortSignal.timeout(10000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (j && Array.isArray(j.metiers) && Array.isArray(j.villes)) { seoW = j; seoAt = Date.now(); }
+  return seoW || { metiers: [], villes: [] };
+}
 async function jobs(q: string, ville: string, contrat: string, page: number): Promise<any> {
   const key = [q, ville, contrat, page].join("|").toLowerCase();
   const c = jcache.get(key); if (c && Date.now() - c.at < 1_800_000) return c.v;
@@ -1129,6 +1137,25 @@ ${qPages}`;
       const all: any[] = (await rpc("job_alerts_all", { s: CJS }).catch(() => [])) || [];
       const a = all.find((x) => String(x.id) === url.searchParams.get("id"));
       return out(a ? { r: await alertRun(a, true) } : { error: "id" });
+    }
+    // 1er janv. 2027 (Jeremy) : pages « emploi <métier> <ville> » générées chaque jour par GitHub Actions (tools/fr/emploi_pages.py).
+    // Offres France Travail seulement (réutilisation autorisée avec mention de la source). Seules les paires métier + ville de data/emploi.json
+    // sont acceptées, et chaque réponse est gardée 12 h : l'appel ne peut servir qu'à ces pages.
+    if (url.pathname === "/seo-jobs") {
+      if (!FT_ID || !FT_SECRET) return out({ error: "off" }, 503);
+      const b: any = await req.json().catch(() => ({}));
+      const W = await seoList();
+      const m = W.metiers.find((x: any) => x.slug === String(b.metier || "")), v = W.villes.find((x: any) => x.slug === String(b.ville || ""));
+      if (!m || !v) return out({ error: "nf" }, 404);
+      const ck = m.slug + "|" + v.slug, c = seoCache.get(ck);
+      if (c && Date.now() - c.at < 43_200_000) return out(c.v);
+      try {
+        const r: any = await jobs(m.q, v.q || v.nom, "", 0);
+        const offres = (r.offres || []).map((o: any) => ({ id: o.id, titre: o.titre, entreprise: o.entreprise, lieu: o.lieu, contrat: o.contrat, duree: o.duree, salaire: o.salaire, date: o.date, desc: String(o.desc || "").slice(0, 320), url: o.url }));
+        const res = { total: r.total || 0, lieu: r.lieu, offres };
+        seoCache.set(ck, { at: Date.now(), v: res }); if (seoCache.size > 3000) seoCache.clear();
+        return out(res);
+      } catch (e) { console.log("seo-jobs err", String(e)); return out({ error: "api" }, 502); }
     }
     if (url.pathname === "/jobs") {
       const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";

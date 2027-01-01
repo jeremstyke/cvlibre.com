@@ -1,0 +1,687 @@
+{
+ "metiers": [
+  {
+   "slug": "aide-soignant",
+   "nom": "Aide-soignant",
+   "q": "aide-soignant",
+   "lib": "aide-soignant ou aide-soignante",
+   "plu": "aides-soignants",
+   "cv": "/blog/cv-aide-soignant/",
+   "lettre": "/blog/lettre-de-motivation-aide-soignant/"
+  },
+  {
+   "slug": "infirmier",
+   "nom": "Infirmier",
+   "q": "infirmier",
+   "lib": "infirmier ou infirmière",
+   "plu": "infirmiers",
+   "cv": "/blog/cv-infirmier/"
+  },
+  {
+   "slug": "auxiliaire-de-vie",
+   "nom": "Auxiliaire de vie",
+   "q": "auxiliaire de vie",
+   "lib": "auxiliaire de vie",
+   "plu": "auxiliaires de vie",
+   "cv": "/blog/cv-auxiliaire-de-vie/"
+  },
+  {
+   "slug": "aide-a-domicile",
+   "nom": "Aide à domicile",
+   "q": "aide à domicile",
+   "lib": "aide à domicile",
+   "plu": "aides à domicile",
+   "cv": "/blog/cv-aide-a-domicile/"
+  },
+  {
+   "slug": "agent-de-service-hospitalier",
+   "nom": "Agent de service hospitalier",
+   "q": "agent de service hospitalier",
+   "lib": "agent de service hospitalier (ASH)",
+   "plu": "agents de service hospitalier",
+   "cv": "/blog/cv-agent-de-service-hospitalier/"
+  },
+  {
+   "slug": "agent-entretien",
+   "nom": "Agent d'entretien",
+   "q": "agent d'entretien",
+   "lib": "agent d'entretien",
+   "plu": "agents d'entretien",
+   "cv": "/blog/cv-agent-entretien/"
+  },
+  {
+   "slug": "agent-de-securite",
+   "nom": "Agent de sécurité",
+   "q": "agent de sécurité",
+   "lib": "agent de sécurité",
+   "plu": "agents de sécurité",
+   "cv": "/blog/cv-agent-de-securite/"
+  },
+  {
+   "slug": "cariste",
+   "nom": "Cariste",
+   "q": "cariste",
+   "lib": "cariste",
+   "plu": "caristes",
+   "cv": "/blog/cv-cariste/"
+  },
+  {
+   "slug": "preparateur-commandes",
+   "nom": "Préparateur de commandes",
+   "q": "préparateur de commandes",
+   "lib": "préparateur ou préparatrice de commandes",
+   "plu": "préparateurs de commandes",
+   "cv": "/blog/cv-preparateur-commandes/"
+  },
+  {
+   "slug": "magasinier",
+   "nom": "Magasinier",
+   "q": "magasinier",
+   "lib": "magasinier ou magasinière",
+   "plu": "magasiniers",
+   "cv": "/blog/cv-magasinier/"
+  },
+  {
+   "slug": "manutentionnaire",
+   "nom": "Manutentionnaire",
+   "q": "manutentionnaire",
+   "lib": "manutentionnaire",
+   "plu": "manutentionnaires",
+   "cv": "/blog/cv-manutentionnaire/"
+  },
+  {
+   "slug": "agent-de-production",
+   "nom": "Agent de production",
+   "q": "agent de production",
+   "lib": "agent de production",
+   "plu": "agents de production",
+   "cv": "/blog/cv-agent-de-production/"
+  },
+  {
+   "slug": "chauffeur-livreur",
+   "nom": "Chauffeur livreur",
+   "q": "chauffeur livreur",
+   "lib": "chauffeur livreur ou chauffeuse livreuse",
+   "plu": "chauffeurs livreurs",
+   "cv": "/blog/cv-chauffeur-livreur/"
+  },
+  {
+   "slug": "chauffeur-poids-lourd",
+   "nom": "Chauffeur poids lourd",
+   "q": "chauffeur poids lourd",
+   "lib": "chauffeur poids lourd",
+   "plu": "chauffeurs poids lourd",
+   "cv": "/blog/cv-chauffeur-poids-lourd/"
+  },
+  {
+   "slug": "serveur",
+   "nom": "Serveur",
+   "q": "serveur",
+   "lib": "serveur ou serveuse",
+   "plu": "serveurs",
+   "cv": "/blog/cv-serveur/"
+  },
+  {
+   "slug": "cuisinier",
+   "nom": "Cuisinier",
+   "q": "cuisinier",
+   "lib": "cuisinier ou cuisinière",
+   "plu": "cuisiniers",
+   "cv": "/blog/cv-cuisinier/"
+  },
+  {
+   "slug": "commis-de-cuisine",
+   "nom": "Commis de cuisine",
+   "q": "commis de cuisine",
+   "lib": "commis de cuisine",
+   "plu": "commis de cuisine",
+   "cv": "/blog/cv-commis-de-cuisine/"
+  },
+  {
+   "slug": "plongeur",
+   "nom": "Plongeur",
+   "q": "plongeur",
+   "lib": "plongeur ou plongeuse",
+   "plu": "plongeurs",
+   "cv": "/blog/cv-plongeur/"
+  },
+  {
+   "slug": "vendeur",
+   "nom": "Vendeur",
+   "q": "vendeur",
+   "lib": "vendeur ou vendeuse",
+   "plu": "vendeurs",
+   "cv": "/blog/cv-vendeur/"
+  },
+  {
+   "slug": "caissier",
+   "nom": "Caissier",
+   "q": "caissier",
+   "lib": "caissier ou caissière",
+   "plu": "caissiers",
+   "cv": "/blog/cv-caissier/"
+  },
+  {
+   "slug": "employe-libre-service",
+   "nom": "Employé libre-service",
+   "q": "employé libre service",
+   "lib": "employé ou employée libre-service",
+   "plu": "employés libre-service",
+   "cv": "/blog/cv-employe-libre-service/"
+  },
+  {
+   "slug": "assistant-administratif",
+   "nom": "Assistant administratif",
+   "q": "assistant administratif",
+   "lib": "assistant ou assistante administrative",
+   "plu": "assistants administratifs",
+   "cv": "/blog/cv-assistant-administratif/"
+  },
+  {
+   "slug": "comptable",
+   "nom": "Comptable",
+   "q": "comptable",
+   "lib": "comptable",
+   "plu": "comptables",
+   "cv": "/blog/cv-comptable/"
+  },
+  {
+   "slug": "secretaire-medicale",
+   "nom": "Secrétaire médicale",
+   "q": "secrétaire médicale",
+   "lib": "secrétaire médical ou médicale",
+   "plu": "secrétaires médicales",
+   "cv": "/blog/cv-secretaire-medicale/"
+  },
+  {
+   "slug": "agent-d-accueil",
+   "nom": "Agent d'accueil",
+   "q": "agent d'accueil",
+   "lib": "agent d'accueil",
+   "plu": "agents d'accueil",
+   "cv": "/blog/cv-agent-d-accueil/"
+  },
+  {
+   "slug": "teleconseiller",
+   "nom": "Téléconseiller",
+   "q": "téléconseiller",
+   "lib": "téléconseiller ou téléconseillère",
+   "plu": "téléconseillers",
+   "cv": "/blog/cv-teleconseiller/"
+  },
+  {
+   "slug": "commercial",
+   "nom": "Commercial",
+   "q": "commercial",
+   "lib": "commercial ou commerciale",
+   "plu": "commerciaux",
+   "cv": "/blog/cv-commercial/"
+  },
+  {
+   "slug": "electricien",
+   "nom": "Électricien",
+   "q": "électricien",
+   "lib": "électricien ou électricienne",
+   "plu": "électriciens",
+   "cv": "/blog/cv-electricien/"
+  },
+  {
+   "slug": "plombier",
+   "nom": "Plombier",
+   "q": "plombier",
+   "lib": "plombier",
+   "plu": "plombiers",
+   "cv": "/blog/cv-plombier/"
+  },
+  {
+   "slug": "macon",
+   "nom": "Maçon",
+   "q": "maçon",
+   "lib": "maçon",
+   "plu": "maçons",
+   "cv": "/blog/cv-macon/"
+  },
+  {
+   "slug": "peintre-en-batiment",
+   "nom": "Peintre en bâtiment",
+   "q": "peintre bâtiment",
+   "lib": "peintre en bâtiment",
+   "plu": "peintres en bâtiment",
+   "cv": "/blog/cv-peintre-en-batiment/"
+  },
+  {
+   "slug": "mecanicien-auto",
+   "nom": "Mécanicien auto",
+   "q": "mécanicien automobile",
+   "lib": "mécanicien ou mécanicienne auto",
+   "plu": "mécaniciens auto",
+   "cv": "/blog/cv-mecanicien-auto/"
+  },
+  {
+   "slug": "technicien-de-maintenance",
+   "nom": "Technicien de maintenance",
+   "q": "technicien de maintenance",
+   "lib": "technicien ou technicienne de maintenance",
+   "plu": "techniciens de maintenance",
+   "cv": "/blog/cv-technicien-de-maintenance/"
+  },
+  {
+   "slug": "soudeur",
+   "nom": "Soudeur",
+   "q": "soudeur",
+   "lib": "soudeur ou soudeuse",
+   "plu": "soudeurs",
+   "cv": "/blog/cv-soudeur/"
+  },
+  {
+   "slug": "boulanger",
+   "nom": "Boulanger",
+   "q": "boulanger",
+   "lib": "boulanger ou boulangère",
+   "plu": "boulangers",
+   "cv": "/blog/cv-boulanger/"
+  },
+  {
+   "slug": "coiffeur",
+   "nom": "Coiffeur",
+   "q": "coiffeur",
+   "lib": "coiffeur ou coiffeuse",
+   "plu": "coiffeurs",
+   "cv": "/blog/cv-coiffeur/"
+  },
+  {
+   "slug": "educateur-specialise",
+   "nom": "Éducateur spécialisé",
+   "q": "éducateur spécialisé",
+   "lib": "éducateur ou éducatrice spécialisée",
+   "plu": "éducateurs spécialisés",
+   "cv": "/blog/cv-educateur-specialise/"
+  },
+  {
+   "slug": "auxiliaire-de-puericulture",
+   "nom": "Auxiliaire de puériculture",
+   "q": "auxiliaire de puériculture",
+   "lib": "auxiliaire de puériculture",
+   "plu": "auxiliaires de puériculture",
+   "cv": "/blog/cv-auxiliaire-de-puericulture/"
+  },
+  {
+   "slug": "receptionniste-hotel",
+   "nom": "Réceptionniste",
+   "q": "réceptionniste hôtel",
+   "lib": "réceptionniste",
+   "plu": "réceptionnistes",
+   "cv": "/blog/cv-receptionniste-hotel/"
+  },
+  {
+   "slug": "barman",
+   "nom": "Barman",
+   "q": "barman",
+   "lib": "barman ou barmaid",
+   "plu": "barmans",
+   "cv": "/blog/cv-barman/"
+  }
+ ],
+ "villes": [
+  {
+   "slug": "paris",
+   "nom": "Paris",
+   "q": "Paris",
+   "dep": "75",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  {
+   "slug": "marseille",
+   "nom": "Marseille",
+   "q": "Marseille",
+   "dep": "13",
+   "lat": 43.296,
+   "lon": 5.37
+  },
+  {
+   "slug": "lyon",
+   "nom": "Lyon",
+   "q": "Lyon",
+   "dep": "69",
+   "lat": 45.764,
+   "lon": 4.836
+  },
+  {
+   "slug": "toulouse",
+   "nom": "Toulouse",
+   "q": "Toulouse",
+   "dep": "31",
+   "lat": 43.605,
+   "lon": 1.444
+  },
+  {
+   "slug": "nice",
+   "nom": "Nice",
+   "q": "Nice",
+   "dep": "06",
+   "lat": 43.71,
+   "lon": 7.262
+  },
+  {
+   "slug": "nantes",
+   "nom": "Nantes",
+   "q": "Nantes",
+   "dep": "44",
+   "lat": 47.218,
+   "lon": -1.554
+  },
+  {
+   "slug": "montpellier",
+   "nom": "Montpellier",
+   "q": "Montpellier",
+   "dep": "34",
+   "lat": 43.611,
+   "lon": 3.877
+  },
+  {
+   "slug": "strasbourg",
+   "nom": "Strasbourg",
+   "q": "Strasbourg",
+   "dep": "67",
+   "lat": 48.573,
+   "lon": 7.752
+  },
+  {
+   "slug": "bordeaux",
+   "nom": "Bordeaux",
+   "q": "Bordeaux",
+   "dep": "33",
+   "lat": 44.838,
+   "lon": -0.579
+  },
+  {
+   "slug": "lille",
+   "nom": "Lille",
+   "q": "Lille",
+   "dep": "59",
+   "lat": 50.629,
+   "lon": 3.057
+  },
+  {
+   "slug": "rennes",
+   "nom": "Rennes",
+   "q": "Rennes",
+   "dep": "35",
+   "lat": 48.117,
+   "lon": -1.678
+  },
+  {
+   "slug": "toulon",
+   "nom": "Toulon",
+   "q": "Toulon",
+   "dep": "83",
+   "lat": 43.124,
+   "lon": 5.928
+  },
+  {
+   "slug": "reims",
+   "nom": "Reims",
+   "q": "Reims",
+   "dep": "51",
+   "lat": 49.258,
+   "lon": 4.032
+  },
+  {
+   "slug": "saint-etienne",
+   "nom": "Saint-Étienne",
+   "q": "Saint-Étienne",
+   "dep": "42",
+   "lat": 45.44,
+   "lon": 4.387
+  },
+  {
+   "slug": "le-havre",
+   "nom": "Le Havre",
+   "q": "Le Havre",
+   "dep": "76",
+   "lat": 49.494,
+   "lon": 0.108
+  },
+  {
+   "slug": "dijon",
+   "nom": "Dijon",
+   "q": "Dijon",
+   "dep": "21",
+   "lat": 47.322,
+   "lon": 5.041
+  },
+  {
+   "slug": "grenoble",
+   "nom": "Grenoble",
+   "q": "Grenoble",
+   "dep": "38",
+   "lat": 45.188,
+   "lon": 5.724
+  },
+  {
+   "slug": "angers",
+   "nom": "Angers",
+   "q": "Angers",
+   "dep": "49",
+   "lat": 47.478,
+   "lon": -0.563
+  },
+  {
+   "slug": "nimes",
+   "nom": "Nîmes",
+   "q": "Nîmes",
+   "dep": "30",
+   "lat": 43.837,
+   "lon": 4.36
+  },
+  {
+   "slug": "aix-en-provence",
+   "nom": "Aix-en-Provence",
+   "q": "Aix-en-Provence",
+   "dep": "13",
+   "lat": 43.53,
+   "lon": 5.447
+  },
+  {
+   "slug": "clermont-ferrand",
+   "nom": "Clermont-Ferrand",
+   "q": "Clermont-Ferrand",
+   "dep": "63",
+   "lat": 45.778,
+   "lon": 3.087
+  },
+  {
+   "slug": "le-mans",
+   "nom": "Le Mans",
+   "q": "Le Mans",
+   "dep": "72",
+   "lat": 48.006,
+   "lon": 0.2
+  },
+  {
+   "slug": "brest",
+   "nom": "Brest",
+   "q": "Brest",
+   "dep": "29",
+   "lat": 48.39,
+   "lon": -4.486
+  },
+  {
+   "slug": "tours",
+   "nom": "Tours",
+   "q": "Tours",
+   "dep": "37",
+   "lat": 47.394,
+   "lon": 0.685
+  },
+  {
+   "slug": "amiens",
+   "nom": "Amiens",
+   "q": "Amiens",
+   "dep": "80",
+   "lat": 49.894,
+   "lon": 2.296
+  },
+  {
+   "slug": "limoges",
+   "nom": "Limoges",
+   "q": "Limoges",
+   "dep": "87",
+   "lat": 45.834,
+   "lon": 1.261
+  },
+  {
+   "slug": "annecy",
+   "nom": "Annecy",
+   "q": "Annecy",
+   "dep": "74",
+   "lat": 45.899,
+   "lon": 6.129
+  },
+  {
+   "slug": "perpignan",
+   "nom": "Perpignan",
+   "q": "Perpignan",
+   "dep": "66",
+   "lat": 42.699,
+   "lon": 2.895
+  },
+  {
+   "slug": "metz",
+   "nom": "Metz",
+   "q": "Metz",
+   "dep": "57",
+   "lat": 49.12,
+   "lon": 6.176
+  },
+  {
+   "slug": "besancon",
+   "nom": "Besançon",
+   "q": "Besançon",
+   "dep": "25",
+   "lat": 47.238,
+   "lon": 6.024
+  },
+  {
+   "slug": "orleans",
+   "nom": "Orléans",
+   "q": "Orléans",
+   "dep": "45",
+   "lat": 47.903,
+   "lon": 1.909
+  },
+  {
+   "slug": "rouen",
+   "nom": "Rouen",
+   "q": "Rouen",
+   "dep": "76",
+   "lat": 49.443,
+   "lon": 1.1
+  },
+  {
+   "slug": "mulhouse",
+   "nom": "Mulhouse",
+   "q": "Mulhouse",
+   "dep": "68",
+   "lat": 47.75,
+   "lon": 7.336
+  },
+  {
+   "slug": "caen",
+   "nom": "Caen",
+   "q": "Caen",
+   "dep": "14",
+   "lat": 49.182,
+   "lon": -0.371
+  },
+  {
+   "slug": "nancy",
+   "nom": "Nancy",
+   "q": "Nancy",
+   "dep": "54",
+   "lat": 48.692,
+   "lon": 6.184
+  },
+  {
+   "slug": "poitiers",
+   "nom": "Poitiers",
+   "q": "Poitiers",
+   "dep": "86",
+   "lat": 46.58,
+   "lon": 0.34
+  },
+  {
+   "slug": "pau",
+   "nom": "Pau",
+   "q": "Pau",
+   "dep": "64",
+   "lat": 43.295,
+   "lon": -0.371
+  },
+  {
+   "slug": "la-rochelle",
+   "nom": "La Rochelle",
+   "q": "La Rochelle",
+   "dep": "17",
+   "lat": 46.16,
+   "lon": -1.151
+  },
+  {
+   "slug": "avignon",
+   "nom": "Avignon",
+   "q": "Avignon",
+   "dep": "84",
+   "lat": 43.949,
+   "lon": 4.806
+  },
+  {
+   "slug": "valence",
+   "nom": "Valence",
+   "q": "Valence",
+   "dep": "26",
+   "lat": 44.933,
+   "lon": 4.892
+  },
+  {
+   "slug": "troyes",
+   "nom": "Troyes",
+   "q": "Troyes",
+   "dep": "10",
+   "lat": 48.297,
+   "lon": 4.074
+  },
+  {
+   "slug": "chambery",
+   "nom": "Chambéry",
+   "q": "Chambéry",
+   "dep": "73",
+   "lat": 45.564,
+   "lon": 5.918
+  },
+  {
+   "slug": "lorient",
+   "nom": "Lorient",
+   "q": "Lorient",
+   "dep": "56",
+   "lat": 47.748,
+   "lon": -3.37
+  },
+  {
+   "slug": "bayonne",
+   "nom": "Bayonne",
+   "q": "Bayonne",
+   "dep": "64",
+   "lat": 43.493,
+   "lon": -1.475
+  },
+  {
+   "slug": "niort",
+   "nom": "Niort",
+   "q": "Niort",
+   "dep": "79",
+   "lat": 46.323,
+   "lon": -0.464
+  }
+ ]
+}
